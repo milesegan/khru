@@ -15,7 +15,9 @@
     "test": "vitest",
     "test:run": "vitest run",
     "audio:generate": "node scripts/generate-thai-audio.mjs",
-    "audio:list-voices": "node scripts/generate-thai-audio.mjs --list-voices"
+    "audio:list-voices": "node scripts/generate-thai-audio.mjs --list-voices",
+    "audio:manifest": "node scripts/build-deck-data.mjs --manifest-only",
+    "data:build": "node scripts/build-deck-data.mjs"
   },
   "dependencies": {
     "react": "^19.3.0",

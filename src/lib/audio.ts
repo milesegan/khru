@@ -1,9 +1,209 @@
-import type { StudyMode } from "../types";
+import audioManifestData from "../data/audio-manifest.json";
+import type { AudioManifest, StudyMode } from "../types";
+
+const audioManifest = audioManifestData as AudioManifest;
 
 export function getStudyAudioSrc(mode: StudyMode, itemId: string) {
-  return `/audio/th/${mode}/${itemId}.opus`;
+  const hash = audioManifest[mode]?.[itemId];
+  const basePath = `/audio/th/${mode}/${itemId}.opus`;
+  return hash ? `${basePath}?v=${hash}` : basePath;
 }
 
 export function getRewardAudioSrc() {
-  return "/audio/ui/reward-known.opus";
+  const hash = audioManifest.ui?.["reward-known"];
+  const basePath = "/audio/ui/reward-known.opus";
+  return hash ? `${basePath}?v=${hash}` : basePath;
 }
+
+export type PlaySpeechResult =
+  | { status: "playing" }
+  | { status: "aborted" }
+  | { status: "missing" }
+  | { status: "transient-error" };
+
+/**
+ * Dedicated audio controller:
+ * - Uses Web Audio API for instant, overlapping UI reward chimes (avoiding Safari
+ *   `<audio>` cloneNode hacks while respecting the iOS hardware mute switch).
+ * - Uses a managed HTMLAudioElement for Thai pronunciation playback with
+ *   playbackRate control, next-card preloading, and retryable error handling.
+ */
+export class AudioController {
+  private speechElement: HTMLAudioElement | null = null;
+  private preloadElement: HTMLAudioElement | null = null;
+  private currentSrc = "";
+  private missingSrcs = new Set<string>();
+  private audioContext: AudioContext | null = null;
+  private rewardBufferPromise: Promise<AudioBuffer | null> | null = null;
+  private activeEndedListeners = new Set<() => void>();
+
+  private ensureSpeechElement(): HTMLAudioElement | null {
+    if (typeof Audio === "undefined") {
+      return null;
+    }
+
+    if (!this.speechElement) {
+      this.speechElement = new Audio();
+      this.speechElement.preload = "auto";
+      this.speechElement.addEventListener("ended", () => {
+        this.notifyEnded();
+      });
+    }
+
+    return this.speechElement;
+  }
+
+  private notifyEnded() {
+    for (const listener of this.activeEndedListeners) {
+      listener();
+    }
+  }
+
+  onSpeechEnded(listener: () => void): () => void {
+    this.activeEndedListeners.add(listener);
+    return () => {
+      this.activeEndedListeners.delete(listener);
+    };
+  }
+
+  isKnownMissing(src: string): boolean {
+    return this.missingSrcs.has(src);
+  }
+
+  preload(src: string) {
+    if (!src || this.missingSrcs.has(src) || typeof Audio === "undefined") {
+      return;
+    }
+
+    if (!this.preloadElement) {
+      this.preloadElement = new Audio();
+      this.preloadElement.preload = "auto";
+    }
+
+    if (this.preloadElement.getAttribute("src") !== src) {
+      this.preloadElement.src = src;
+    }
+  }
+
+  stopSpeech() {
+    if (!this.speechElement) {
+      return;
+    }
+
+    try {
+      this.speechElement.pause();
+      this.speechElement.currentTime = 0;
+    } catch {
+      // jsdom does not implement full HTMLMediaElement controls.
+    }
+    this.notifyEnded();
+  }
+
+  async playSpeech(
+    src: string,
+    playbackRate: number = 1,
+  ): Promise<PlaySpeechResult> {
+    if (this.missingSrcs.has(src)) {
+      return { status: "missing" };
+    }
+
+    const element = this.ensureSpeechElement();
+    if (!element) {
+      return { status: "transient-error" };
+    }
+
+    try {
+      if (this.currentSrc !== src) {
+        this.currentSrc = src;
+        element.src = src;
+      }
+
+      element.playbackRate = playbackRate;
+      element.currentTime = 0;
+      await element.play();
+      return { status: "playing" };
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return { status: "aborted" };
+      }
+
+      // Distinguish genuine missing/unsupported sources from transient errors
+      // (such as NotAllowedError or network hiccups) so transient errors stay retryable.
+      const mediaErrorCode = element.error?.code;
+      const isMissing =
+        mediaErrorCode === 4 /* MEDIA_ERR_SRC_NOT_SUPPORTED */ ||
+        (error instanceof DOMException && error.name === "NotSupportedError");
+
+      if (isMissing) {
+        this.missingSrcs.add(src);
+        return { status: "missing" };
+      }
+
+      return { status: "transient-error" };
+    }
+  }
+
+  async playRewardChime(): Promise<void> {
+    const src = getRewardAudioSrc();
+    const AudioCtx =
+      typeof window !== "undefined"
+        ? (window.AudioContext ??
+          (window as Window & { webkitAudioContext?: typeof AudioContext })
+            .webkitAudioContext)
+        : undefined;
+
+    if (AudioCtx && typeof fetch === "function") {
+      try {
+        if (!this.audioContext) {
+          this.audioContext = new AudioCtx();
+        }
+        if (this.audioContext.state === "suspended") {
+          await this.audioContext.resume();
+        }
+
+        if (!this.rewardBufferPromise) {
+          const ctx = this.audioContext;
+          this.rewardBufferPromise = fetch(src)
+            .then((response) => {
+              if (!response.ok) return null;
+              return response.arrayBuffer();
+            })
+            .then((data) => (data ? ctx.decodeAudioData(data) : null))
+            .catch(() => null);
+        }
+
+        const buffer = await this.rewardBufferPromise;
+        if (buffer && this.audioContext) {
+          const source = this.audioContext.createBufferSource();
+          source.buffer = buffer;
+          source.connect(this.audioContext.destination);
+          source.start(0);
+          return;
+        }
+      } catch {
+        // Fall through to HTMLAudioElement fallback.
+      }
+    }
+
+    if (typeof Audio === "undefined") {
+      return;
+    }
+
+    try {
+      const element = new Audio(src);
+      await element.play();
+    } catch {
+      // Ignore blocked or unavailable UI reward audio.
+    }
+  }
+
+  resetForTesting() {
+    this.stopSpeech();
+    this.currentSrc = "";
+    this.missingSrcs.clear();
+    this.rewardBufferPromise = null;
+    this.activeEndedListeners.clear();
+  }
+}
+
+export const audioController = new AudioController();

@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import ts from "typescript";
+import { writeAudioManifest } from "./build-deck-data.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,12 +18,10 @@ const apiBaseUrl = "https://api.elevenlabs.io/v1";
 
 export const DATASET_CONFIG = {
   words: {
-    filePath: path.join(repoRoot, "src/data/words.ts"),
-    exportName: "words",
+    filePath: path.join(repoRoot, "src/data/words.json"),
   },
   conversation: {
-    filePath: path.join(repoRoot, "src/data/conversation.ts"),
-    exportName: "conversation",
+    filePath: path.join(repoRoot, "src/data/conversation.json"),
   },
 };
 
@@ -144,62 +142,17 @@ export function getModesForOption(mode) {
   return mode === "all" ? ["words", "conversation"] : [mode];
 }
 
-async function readStudyItems(mode) {
-  const { filePath, exportName } = DATASET_CONFIG[mode];
-  const sourceText = await fs.readFile(filePath, "utf8");
-  const sourceFile = ts.createSourceFile(
-    filePath,
-    sourceText,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TS,
-  );
-  const items = [];
+export async function readStudyItems(mode) {
+  const { filePath } = DATASET_CONFIG[mode];
+  const raw = await fs.readFile(filePath, "utf8");
+  const parsed = JSON.parse(raw);
 
-  for (const statement of sourceFile.statements) {
-    if (
-      !ts.isVariableStatement(statement) ||
-      !statement.modifiers?.some(
-        (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
-      )
-    ) {
-      continue;
-    }
-
-    for (const declaration of statement.declarationList.declarations) {
-      if (
-        !ts.isIdentifier(declaration.name) ||
-        declaration.name.text !== exportName ||
-        !declaration.initializer ||
-        !ts.isArrayLiteralExpression(declaration.initializer)
-      ) {
-        continue;
-      }
-
-      for (const element of declaration.initializer.elements) {
-        if (!ts.isCallExpression(element)) {
-          continue;
-        }
-
-        const [idNode, thaiNode] = element.arguments;
-        if (
-          idNode &&
-          thaiNode &&
-          ts.isStringLiteralLike(idNode) &&
-          ts.isStringLiteralLike(thaiNode)
-        ) {
-          items.push({
-            mode,
-            id: idNode.text,
-            thai: thaiNode.text,
-            charCount: [...thaiNode.text].length,
-          });
-        }
-      }
-    }
-  }
-
-  return items;
+  return parsed.map((entry) => ({
+    mode,
+    id: entry.id,
+    thai: entry.thai,
+    charCount: [...entry.thai].length,
+  }));
 }
 
 export function getOutputPath(mode, itemId) {
@@ -371,6 +324,11 @@ async function main() {
         `failed ${item.id}: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
+  }
+
+  if (summary.generated > 0) {
+    await writeAudioManifest();
+    console.log("Updated src/data/audio-manifest.json.");
   }
 
   console.log(

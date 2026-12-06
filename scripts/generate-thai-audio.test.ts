@@ -4,6 +4,7 @@ import {
   getModesForOption,
   getOutputPath,
   parseArguments,
+  readStudyItems,
 } from "./generate-thai-audio.mjs";
 
 describe("generate-thai-audio", () => {
@@ -27,5 +28,18 @@ describe("generate-thai-audio", () => {
         "public/audio/th/conversation/conv-sawasdee-khrap.opus",
       ),
     );
+  });
+
+  it("reads items directly from the canonical JSON deck files", async () => {
+    const wordItems = await readStudyItems("words");
+    const convItems = await readStudyItems("conversation");
+
+    expect(wordItems).toHaveLength(547);
+    expect(convItems).toHaveLength(152);
+    expect(wordItems[0]).toMatchObject({
+      mode: "words",
+      id: "chan",
+      thai: "ฉัน",
+    });
   });
 });

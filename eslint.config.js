@@ -49,6 +49,14 @@ export default [
     },
   },
   {
+    files: ["public/sw.js"],
+    languageOptions: {
+      globals: {
+        ...globals.serviceworker,
+      },
+    },
+  },
+  {
     files: ["src/test/setup.ts", "**/*.test.{ts,tsx}"],
     languageOptions: {
       globals: {

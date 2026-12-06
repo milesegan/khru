@@ -1,7 +1,6 @@
 import type {
   ConversationStudyCategory,
   StudyCategory,
-  StudyDecks,
   StudyEntry,
   StudyMode,
   StudyProgress,
@@ -15,52 +14,52 @@ export const STUDY_MODE_OPTIONS: { value: StudyMode; label: string }[] = [
   { value: "conversation", label: "Conversation" },
 ];
 
-export const STUDY_CATEGORY_OPTIONS: Record<
-  StudyMode,
-  { value: StudyCategory; label: string }[]
-> = {
-  words: [
-    { value: "all", label: "All words" },
-    { value: "age-6", label: "Age 6" },
-    { value: "age-7", label: "Age 7" },
-    { value: "age-8", label: "Age 8" },
-    { value: "age-9", label: "Age 9" },
-    { value: "age-10", label: "Age 10" },
-    { value: "age-11", label: "Age 11" },
-    { value: "basics", label: "Basics" },
-    { value: "people", label: "People" },
-    { value: "food", label: "Food & drink" },
-    { value: "places", label: "Places & travel" },
-    { value: "time", label: "Time & numbers" },
-    { value: "actions", label: "Actions" },
-    { value: "describing", label: "Describing" },
-    { value: "home", label: "Home & things" },
-    { value: "body", label: "Body" },
-    { value: "signs", label: "Signs" },
-  ],
-  conversation: [
-    { value: "all", label: "All cards" },
-    { value: "practice", label: "Compounds & phrases" },
-    { value: "greetings", label: "Greetings" },
-    { value: "courtesy", label: "Courtesy" },
-    { value: "introductions", label: "Introductions" },
-    { value: "needs", label: "Needs & requests" },
-    { value: "directions", label: "Directions" },
-    { value: "time", label: "Time & days" },
-  ],
+export type StudyCategoryOption = {
+  value: StudyCategory;
+  label: string;
+  group?: "age" | "topic";
 };
 
-const RATING_INTERVALS: Record<StudyRating, number> = {
-  again: 5 * 60 * 1000,
-  okay: 12 * 60 * 60 * 1000,
-  known: 3 * 24 * 60 * 60 * 1000,
-};
+export const STUDY_CATEGORY_OPTIONS: Record<StudyMode, StudyCategoryOption[]> =
+  {
+    words: [
+      { value: "all", label: "All words" },
+      { value: "age-6", label: "Age 6", group: "age" },
+      { value: "age-7", label: "Age 7", group: "age" },
+      { value: "age-8", label: "Age 8", group: "age" },
+      { value: "age-9", label: "Age 9", group: "age" },
+      { value: "age-10", label: "Age 10", group: "age" },
+      { value: "age-11", label: "Age 11", group: "age" },
+      { value: "basics", label: "Basics", group: "topic" },
+      { value: "people", label: "People", group: "topic" },
+      { value: "food", label: "Food & drink", group: "topic" },
+      { value: "places", label: "Places & travel", group: "topic" },
+      { value: "time", label: "Time & numbers", group: "topic" },
+      { value: "actions", label: "Actions", group: "topic" },
+      { value: "describing", label: "Describing", group: "topic" },
+      { value: "home", label: "Home & things", group: "topic" },
+      { value: "body", label: "Body", group: "topic" },
+      { value: "signs", label: "Signs", group: "topic" },
+    ],
+    conversation: [
+      { value: "all", label: "All sentences" },
+      { value: "practice", label: "Compounds & phrases", group: "topic" },
+      { value: "greetings", label: "Greetings", group: "topic" },
+      { value: "courtesy", label: "Courtesy", group: "topic" },
+      { value: "introductions", label: "Introductions", group: "topic" },
+      { value: "needs", label: "Needs & requests", group: "topic" },
+      { value: "directions", label: "Directions", group: "topic" },
+      { value: "time", label: "Time & days", group: "topic" },
+    ],
+  };
 
-const FAMILIARITY_SHIFT: Record<StudyRating, number> = {
-  again: -1,
-  okay: 1,
-  known: 2,
-};
+const MINUTE_MS = 60 * 1000;
+const DAY_MS = 24 * 60 * MINUTE_MS;
+const AGAIN_DELAY_MINUTES = 5;
+const DEFAULT_EASE = 2.5;
+const MIN_EASE = 1.3;
+const MAX_EASE = 3.0;
+const MASTERED_INTERVAL_DAYS = 14;
 
 const WORD_CATEGORY_TAGS: Record<
   Exclude<WordStudyCategory, "all">,
@@ -111,48 +110,158 @@ const CATEGORY_TAGS_BY_MODE = {
   conversation: CONVERSATION_CATEGORY_TAGS,
 } satisfies Record<StudyMode, Record<string, string[]>>;
 
-function normalizeSearchText(value: string) {
+export function normalizeSearchText(value: string) {
   return value
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
 }
 
-export function createInitialProgress(decks: StudyDecks): StudyProgress {
+export function createEmptyProgress(): StudyProgress {
   return {
-    words: createInitialModeProgress(decks.words),
-    conversation: createInitialModeProgress(decks.conversation),
+    words: {},
+    conversation: {},
   };
 }
 
-export function createInitialProgressEntry(): StudyProgressEntry {
+export function createDefaultProgressEntry(): StudyProgressEntry {
   return {
-    familiarity: 0,
-    exposureCount: 0,
+    state: "learning",
+    intervalDays: 0,
+    ease: DEFAULT_EASE,
+    reps: 0,
+    lapses: 0,
     lastRating: null,
     lastReviewedAt: null,
     dueAt: null,
   };
 }
 
-export function normalizeProgress(
-  decks: StudyDecks,
-  progress: StudyProgress | null | undefined,
-): StudyProgress {
-  const fallback = createInitialProgress(decks);
+export function getProgressEntry(
+  progress: StudyProgress,
+  mode: StudyMode,
+  itemId: string,
+): StudyProgressEntry | undefined {
+  return progress[mode][itemId];
+}
 
-  if (!progress) {
-    return fallback;
+export function isSuspendedEntry(entry: StudyProgressEntry | undefined) {
+  return entry?.suspended === true;
+}
+
+export function isMasteredEntry(entry: StudyProgressEntry | undefined) {
+  return Boolean(entry && !entry.suspended && entry.state === "mastered");
+}
+
+export function isDueEntry(
+  entry: StudyProgressEntry | undefined,
+  now: Date = new Date(),
+) {
+  if (!entry || entry.suspended) {
+    return false;
+  }
+  if (!entry.dueAt) {
+    return true;
+  }
+  return new Date(entry.dueAt).getTime() <= now.getTime();
+}
+
+function roundEase(ease: number) {
+  return Math.max(MIN_EASE, Math.min(MAX_EASE, Math.round(ease * 100) / 100));
+}
+
+export function computeNextEntry(
+  current: StudyProgressEntry | undefined,
+  rating: StudyRating,
+  now: Date = new Date(),
+): StudyProgressEntry {
+  const base = current ?? createDefaultProgressEntry();
+
+  if (rating === "again") {
+    return {
+      ...base,
+      state: "learning",
+      intervalDays: 0,
+      ease: roundEase(base.ease - 0.2),
+      reps: 0,
+      lapses: base.reps > 0 || base.lastReviewedAt ? base.lapses + 1 : 0,
+      lastRating: rating,
+      lastReviewedAt: now.toISOString(),
+      dueAt: new Date(
+        now.getTime() + AGAIN_DELAY_MINUTES * MINUTE_MS,
+      ).toISOString(),
+      suspended: false,
+    };
   }
 
+  if (rating === "okay") {
+    const nextReps = base.reps + 1;
+    let intervalDays: number;
+
+    if (base.reps === 0) {
+      intervalDays = 0.5;
+    } else if (base.reps === 1) {
+      intervalDays = 2;
+    } else {
+      intervalDays = Math.min(
+        180,
+        Math.max(3, Math.round(Math.max(1, base.intervalDays) * base.ease)),
+      );
+    }
+
+    return {
+      ...base,
+      state: intervalDays >= MASTERED_INTERVAL_DAYS ? "mastered" : "review",
+      intervalDays,
+      ease: roundEase(base.ease),
+      reps: nextReps,
+      lastRating: rating,
+      lastReviewedAt: now.toISOString(),
+      dueAt: new Date(now.getTime() + intervalDays * DAY_MS).toISOString(),
+      suspended: false,
+    };
+  }
+
+  // rating === "known" (Easy): longer interval + marks card mastered while still
+  // scheduling future spaced reviews instead of hiding it forever.
+  const nextReps = base.reps + 1;
+  const intervalDays =
+    base.reps === 0
+      ? 4
+      : Math.min(
+          365,
+          Math.max(
+            7,
+            Math.round(Math.max(2, base.intervalDays) * base.ease * 1.4),
+          ),
+        );
+
   return {
-    words: normalizeModeProgress(decks.words, progress.words, fallback.words),
-    conversation: normalizeModeProgress(
-      decks.conversation,
-      progress.conversation,
-      fallback.conversation,
-    ),
+    ...base,
+    state: "mastered",
+    intervalDays,
+    ease: roundEase(base.ease + 0.15),
+    reps: nextReps,
+    lastRating: rating,
+    lastReviewedAt: now.toISOString(),
+    dueAt: new Date(now.getTime() + intervalDays * DAY_MS).toISOString(),
+    suspended: false,
   };
+}
+
+export function formatIntervalLabel(
+  current: StudyProgressEntry | undefined,
+  rating: StudyRating,
+): string {
+  if (rating === "again") {
+    return `${AGAIN_DELAY_MINUTES}m`;
+  }
+
+  const next = computeNextEntry(current, rating, new Date(0));
+  if (next.intervalDays < 1) {
+    return `${Math.round(next.intervalDays * 24)}h`;
+  }
+  return `${next.intervalDays}d`;
 }
 
 export function applyRating(
@@ -160,149 +269,74 @@ export function applyRating(
   mode: StudyMode,
   itemId: string,
   rating: StudyRating,
-  now = new Date(),
+  now: Date = new Date(),
 ): StudyProgress {
-  const current = progress[mode][itemId];
-
-  if (!current) {
-    return progress;
-  }
-
-  const familiarity = Math.max(
-    0,
-    Math.min(5, current.familiarity + FAMILIARITY_SHIFT[rating]),
-  );
-  const updated = {
-    ...current,
-    familiarity,
-    exposureCount: current.exposureCount + 1,
-    lastRating: rating,
-    lastReviewedAt: now.toISOString(),
-    dueAt: new Date(now.getTime() + RATING_INTERVALS[rating]).toISOString(),
-  };
+  const nextEntry = computeNextEntry(progress[mode][itemId], rating, now);
 
   return {
     ...progress,
     [mode]: {
       ...progress[mode],
-      [itemId]: updated,
+      [itemId]: nextEntry,
     },
   };
 }
 
-export function getDueStudyItems(
-  items: StudyEntry[],
+export function setCardSuspended(
   progress: StudyProgress,
   mode: StudyMode,
-  now = new Date(),
-  query = "",
-  category: StudyCategory = "all",
-  random = Math.random,
-): StudyEntry[] {
-  const normalized = normalizeSearchText(query.trim());
+  itemId: string,
+  suspended: boolean,
+): StudyProgress {
+  const existing = progress[mode][itemId];
 
-  const dueItems = items
-    .filter((item) => {
-      const haystack = `${item.thai} ${item.transliteration} ${item.meaning}`;
-      const matchesQuery =
-        !normalized || normalizeSearchText(haystack).includes(normalized);
-      const matchesSelectedCategory = matchesCategory(item, mode, category);
-      const record = progress[mode][item.id];
-      const dueAt = record?.dueAt
-        ? new Date(record.dueAt).getTime()
-        : Number.NEGATIVE_INFINITY;
-      return (
-        matchesQuery &&
-        matchesSelectedCategory &&
-        !isKnownItem(progress, mode, item.id) &&
-        dueAt <= now.getTime()
-      );
-    })
-    .sort((left, right) => {
-      const leftProgress = progress[mode][left.id];
-      const rightProgress = progress[mode][right.id];
+  if (!suspended && !existing) {
+    return progress;
+  }
 
-      if (leftProgress.familiarity !== rightProgress.familiarity) {
-        return leftProgress.familiarity - rightProgress.familiarity;
-      }
+  if (!suspended && existing && !existing.lastReviewedAt) {
+    const nextModeProgress = { ...progress[mode] };
+    delete nextModeProgress[itemId];
+    return {
+      ...progress,
+      [mode]: nextModeProgress,
+    };
+  }
 
-      if (leftProgress.exposureCount !== rightProgress.exposureCount) {
-        return leftProgress.exposureCount - rightProgress.exposureCount;
-      }
-
-      return left.thai.localeCompare(right.thai);
-    });
-
-  return shuffleStudyItems(dueItems, progress, mode, now, random);
+  return {
+    ...progress,
+    [mode]: {
+      ...progress[mode],
+      [itemId]: {
+        ...(existing ?? createDefaultProgressEntry()),
+        suspended,
+      },
+    },
+  };
 }
 
-export function getStudyItems(
-  items: StudyEntry[],
+export function resetProgressForItemIds(
   progress: StudyProgress,
   mode: StudyMode,
-  now = new Date(),
-  query = "",
-  category: StudyCategory = "all",
-  random = Math.random,
-): StudyEntry[] {
-  const normalized = normalizeSearchText(query.trim());
+  itemIds: string[],
+): StudyProgress {
+  if (itemIds.length === 0) {
+    return progress;
+  }
 
-  const studyItems = items
-    .filter((item) => {
-      const haystack = `${item.thai} ${item.transliteration} ${item.meaning}`;
-      const matchesQuery =
-        !normalized || normalizeSearchText(haystack).includes(normalized);
+  const resetIds = new Set(itemIds);
+  const nextModeProgress: Record<string, StudyProgressEntry> = {};
 
-      return (
-        matchesQuery &&
-        matchesCategory(item, mode, category) &&
-        !isKnownItem(progress, mode, item.id)
-      );
-    })
-    .sort((left, right) => {
-      const leftProgress = progress[mode][left.id];
-      const rightProgress = progress[mode][right.id];
-      const leftDueAt = getDueAtTime(leftProgress);
-      const rightDueAt = getDueAtTime(rightProgress);
-      const leftIsDue = leftDueAt <= now.getTime();
-      const rightIsDue = rightDueAt <= now.getTime();
+  for (const [itemId, entry] of Object.entries(progress[mode])) {
+    if (!resetIds.has(itemId)) {
+      nextModeProgress[itemId] = entry;
+    }
+  }
 
-      if (leftIsDue !== rightIsDue) {
-        return leftIsDue ? -1 : 1;
-      }
-
-      if (leftProgress.familiarity !== rightProgress.familiarity) {
-        return leftProgress.familiarity - rightProgress.familiarity;
-      }
-
-      if (leftProgress.exposureCount !== rightProgress.exposureCount) {
-        return leftProgress.exposureCount - rightProgress.exposureCount;
-      }
-
-      if (leftDueAt !== rightDueAt) {
-        return leftDueAt - rightDueAt;
-      }
-
-      return left.thai.localeCompare(right.thai);
-    });
-
-  return shuffleStudyItems(studyItems, progress, mode, now, random);
-}
-
-export function getMatchingItems(
-  items: StudyEntry[],
-  mode: StudyMode,
-  query = "",
-  category: StudyCategory = "all",
-): StudyEntry[] {
-  const normalized = normalizeSearchText(query.trim());
-
-  return items.filter((item) => {
-    const haystack = `${item.thai} ${item.transliteration} ${item.meaning}`;
-    const matchesQuery =
-      !normalized || normalizeSearchText(haystack).includes(normalized);
-    return matchesQuery && matchesCategory(item, mode, category);
-  });
+  return {
+    ...progress,
+    [mode]: nextModeProgress,
+  };
 }
 
 export function matchesCategory(
@@ -322,116 +356,277 @@ export function matchesCategory(
     : false;
 }
 
-export function countKnownItems(progress: StudyProgress, mode: StudyMode) {
-  return Object.values(progress[mode]).filter(
-    (item) => item.lastRating === "known",
-  ).length;
+export function getMatchingItems(
+  items: StudyEntry[],
+  mode: StudyMode,
+  query = "",
+  category: StudyCategory = "all",
+): StudyEntry[] {
+  const normalized = normalizeSearchText(query.trim());
+
+  return items.filter((item) => {
+    const haystack = `${item.thai} ${item.transliteration} ${item.meaning}`;
+    const matchesQuery =
+      !normalized || normalizeSearchText(haystack).includes(normalized);
+    return matchesQuery && matchesCategory(item, mode, category);
+  });
 }
 
-export function resetProgressForItemIds(
-  progress: StudyProgress,
-  mode: StudyMode,
-  itemIds: string[],
-): StudyProgress {
-  if (itemIds.length === 0) {
-    return progress;
+export function searchStudyItems(
+  items: StudyEntry[],
+  query: string,
+): StudyEntry[] {
+  const normalized = normalizeSearchText(query.trim());
+  if (!normalized) {
+    return items;
   }
 
-  const resetIds = new Set(itemIds);
+  return items.filter((item) => {
+    const haystack = `${item.thai} ${item.transliteration} ${item.meaning} ${item.note}`;
+    return normalizeSearchText(haystack).includes(normalized);
+  });
+}
+
+function shuffleInPlace<T>(array: T[], random: () => number): T[] {
+  for (let index = array.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    const current = array[index];
+    array[index] = array[swapIndex];
+    array[swapIndex] = current;
+  }
+  return array;
+}
+
+export type SessionQueueOptions = {
+  now?: Date;
+  practiceAhead?: boolean;
+  random?: () => number;
+};
+
+/**
+ * Builds a deterministic session queue of item IDs once per session transition:
+ *   1. Due cards (learning cards first, then most overdue)
+ *   2. New cards ordered progressively by difficulty (1 -> 5), shuffled within each tier
+ *   3. Upcoming cards (only when `practiceAhead` is enabled), soonest due first
+ */
+export function buildSessionQueue(
+  items: StudyEntry[],
+  progress: StudyProgress,
+  mode: StudyMode,
+  category: StudyCategory = "all",
+  options: SessionQueueOptions = {},
+): string[] {
+  const {
+    now = new Date(),
+    practiceAhead = false,
+    random = Math.random,
+  } = options;
+  const nowMs = now.getTime();
+  const matching = getMatchingItems(items, mode, "", category);
+
+  const due: { item: StudyEntry; entry: StudyProgressEntry; dueMs: number }[] =
+    [];
+  const unseen: StudyEntry[] = [];
+  const upcoming: { item: StudyEntry; dueMs: number }[] = [];
+
+  for (const item of matching) {
+    const entry = progress[mode][item.id];
+    if (isSuspendedEntry(entry)) {
+      continue;
+    }
+
+    if (!entry) {
+      unseen.push(item);
+      continue;
+    }
+
+    const dueMs = entry.dueAt
+      ? new Date(entry.dueAt).getTime()
+      : Number.NEGATIVE_INFINITY;
+
+    if (dueMs <= nowMs) {
+      due.push({ item, entry, dueMs });
+    } else if (practiceAhead) {
+      upcoming.push({ item, dueMs });
+    }
+  }
+
+  due.sort((a, b) => {
+    const aLearning = a.entry.state === "learning" ? 0 : 1;
+    const bLearning = b.entry.state === "learning" ? 0 : 1;
+    if (aLearning !== bLearning) return aLearning - bLearning;
+    if (a.dueMs !== b.dueMs) return a.dueMs - b.dueMs;
+    if (a.entry.ease !== b.entry.ease) return a.entry.ease - b.entry.ease;
+    return a.item.thai.localeCompare(b.item.thai);
+  });
+
+  // Introduce unseen cards progressively from difficulty 1 to 5, shuffling within each tier.
+  const newOrdered: StudyEntry[] = [];
+  for (let diff = 1; diff <= 5; diff += 1) {
+    const tier = unseen.filter((item) => item.difficulty === diff);
+    shuffleInPlace(tier, random);
+    newOrdered.push(...tier);
+  }
+
+  upcoming.sort((a, b) => {
+    if (a.dueMs !== b.dueMs) return a.dueMs - b.dueMs;
+    return a.item.thai.localeCompare(b.item.thai);
+  });
+
+  return [
+    ...due.map(({ item }) => item.id),
+    ...newOrdered.map((item) => item.id),
+    ...upcoming.map(({ item }) => item.id),
+  ];
+}
+
+export type CategorySummary = {
+  total: number;
+  due: number;
+  newCount: number;
+  learning: number;
+  mastered: number;
+  suspended: number;
+  reviewed: number;
+};
+
+export function getCategorySummary(
+  items: StudyEntry[],
+  progress: StudyProgress,
+  mode: StudyMode,
+  category: StudyCategory = "all",
+  now: Date = new Date(),
+): CategorySummary {
+  const matching = getMatchingItems(items, mode, "", category);
+  let due = 0;
+  let newCount = 0;
+  let learning = 0;
+  let mastered = 0;
+  let suspended = 0;
+  let reviewed = 0;
+
+  for (const item of matching) {
+    const entry = progress[mode][item.id];
+    if (!entry) {
+      newCount += 1;
+      continue;
+    }
+
+    reviewed += 1;
+    if (entry.suspended) {
+      suspended += 1;
+      continue;
+    }
+
+    if (entry.state === "mastered") {
+      mastered += 1;
+    } else if (entry.state === "learning") {
+      learning += 1;
+    }
+
+    if (isDueEntry(entry, now)) {
+      due += 1;
+    }
+  }
 
   return {
-    ...progress,
-    [mode]: Object.fromEntries(
-      Object.entries(progress[mode]).map(([itemId, itemProgress]) => [
-        itemId,
-        resetIds.has(itemId) ? createInitialProgressEntry() : itemProgress,
-      ]),
-    ),
+    total: matching.length,
+    due,
+    newCount,
+    learning,
+    mastered,
+    suspended,
+    reviewed,
   };
 }
 
-export function isKnownItem(
-  progress: StudyProgress,
-  mode: StudyMode,
-  itemId: string,
-) {
-  return progress[mode][itemId]?.lastRating === "known";
-}
+type LegacyProgressEntry = {
+  familiarity?: number;
+  exposureCount?: number;
+  lastRating?: StudyRating | null;
+  lastReviewedAt?: string | null;
+  dueAt?: string | null;
+  state?: StudyProgressEntry["state"];
+  intervalDays?: number;
+  ease?: number;
+  reps?: number;
+  lapses?: number;
+  suspended?: boolean;
+};
 
-function createInitialModeProgress(items: StudyEntry[]) {
-  return Object.fromEntries(
-    items.map((item) => [item.id, createInitialProgressEntry()]),
-  );
-}
-
-function normalizeModeProgress(
-  items: StudyEntry[],
-  progress: Record<string, StudyProgressEntry> | undefined,
-  fallback: Record<string, StudyProgressEntry>,
-) {
-  return Object.fromEntries(
-    items.map((item) => [
-      item.id,
-      {
-        ...fallback[item.id],
-        ...progress?.[item.id],
-      },
-    ]),
-  );
-}
-
-function getDueAtTime(progressEntry: StudyProgressEntry | undefined) {
-  return progressEntry?.dueAt
-    ? new Date(progressEntry.dueAt).getTime()
-    : Number.NEGATIVE_INFINITY;
-}
-
-function shuffleStudyItems(
-  items: StudyEntry[],
-  progress: StudyProgress,
-  mode: StudyMode,
-  now: Date,
-  random: () => number,
-) {
-  const shuffledItems: StudyEntry[] = [];
-  let groupStart = 0;
-
-  while (groupStart < items.length) {
-    const firstItem = items[groupStart];
-    const firstProgress = progress[mode][firstItem.id];
-    const firstDueAt = getDueAtTime(firstProgress);
-    const firstIsDue = firstDueAt <= now.getTime();
-    let groupEnd = groupStart + 1;
-
-    while (groupEnd < items.length) {
-      const nextItem = items[groupEnd];
-      const nextProgress = progress[mode][nextItem.id];
-      const nextDueAt = getDueAtTime(nextProgress);
-      const nextIsDue = nextDueAt <= now.getTime();
-
-      if (
-        nextIsDue !== firstIsDue ||
-        nextProgress.familiarity !== firstProgress.familiarity ||
-        nextProgress.exposureCount !== firstProgress.exposureCount
-      ) {
-        break;
-      }
-
-      groupEnd += 1;
-    }
-
-    const group = [...items.slice(groupStart, groupEnd)];
-
-    for (let index = group.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(random() * (index + 1));
-      const current = group[index];
-      group[index] = group[swapIndex];
-      group[swapIndex] = current;
-    }
-
-    shuffledItems.push(...group);
-    groupStart = groupEnd;
+/**
+ * Converts a legacy v1/v2 progress map (which stored dense unreviewed records)
+ * into the sparse SRS format, discarding unreviewed zero-exposure entries.
+ */
+export function migrateProgressToSparse(
+  raw:
+    | Partial<Record<StudyMode, Record<string, LegacyProgressEntry>>>
+    | null
+    | undefined,
+): StudyProgress {
+  const result = createEmptyProgress();
+  if (!raw || typeof raw !== "object") {
+    return result;
   }
 
-  return shuffledItems;
+  for (const mode of ["words", "conversation"] as const) {
+    const bucket = raw[mode];
+    if (!bucket || typeof bucket !== "object") {
+      continue;
+    }
+
+    for (const [itemId, entry] of Object.entries(bucket)) {
+      if (!entry || typeof entry !== "object") {
+        continue;
+      }
+
+      // Already in the v2 SRS shape
+      if (typeof entry.state === "string" && typeof entry.ease === "number") {
+        if (entry.lastReviewedAt || entry.suspended) {
+          result[mode][itemId] = {
+            state: entry.state,
+            intervalDays:
+              typeof entry.intervalDays === "number" ? entry.intervalDays : 0,
+            ease: roundEase(entry.ease),
+            reps: typeof entry.reps === "number" ? entry.reps : 0,
+            lapses: typeof entry.lapses === "number" ? entry.lapses : 0,
+            lastRating: entry.lastRating ?? null,
+            lastReviewedAt: entry.lastReviewedAt ?? null,
+            dueAt: entry.dueAt ?? null,
+            ...(entry.suspended ? { suspended: true } : {}),
+          };
+        }
+        continue;
+      }
+
+      // Legacy shape: skip untouched dense entries
+      const exposure = entry.exposureCount ?? 0;
+      if (exposure === 0 && !entry.lastRating && !entry.lastReviewedAt) {
+        continue;
+      }
+
+      const lastRating = entry.lastRating ?? null;
+      const familiarity = entry.familiarity ?? 0;
+      const intervalDays =
+        lastRating === "known" ? 4 : lastRating === "okay" ? 1 : 0;
+
+      result[mode][itemId] = {
+        state:
+          lastRating === "known"
+            ? "mastered"
+            : lastRating === "okay"
+              ? "review"
+              : "learning",
+        intervalDays,
+        ease: roundEase(DEFAULT_EASE + (familiarity - 2) * 0.1),
+        reps: lastRating === "again" ? 0 : Math.max(1, exposure),
+        lapses: lastRating === "again" ? 1 : 0,
+        lastRating,
+        lastReviewedAt: entry.lastReviewedAt ?? null,
+        dueAt: entry.dueAt ?? null,
+      };
+    }
+  }
+
+  return result;
 }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { conversation } from "./conversation";
+import audioManifest from "./audio-manifest.json";
 import { AGE_VOCABULARY } from "./age-levels";
+import { conversation } from "./conversation";
+import { validateDeck } from "./schema";
 import { words } from "./words";
 import { getMatchingItems } from "../lib/study";
 import type { AgeStudyCategory } from "../types";
@@ -10,6 +12,46 @@ function getDuplicateIds(ids: string[]) {
 }
 
 describe("study datasets", () => {
+  it("passes runtime schema validation for both JSON decks", () => {
+    expect(validateDeck(words, "words")).toHaveLength(547);
+    expect(validateDeck(conversation, "conversation")).toHaveLength(152);
+  });
+
+  it("includes precomputed syllable breakdowns for every card", () => {
+    for (const item of [...words, ...conversation]) {
+      expect(item.syllables?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("links conversation tokens only to valid word deck ids", () => {
+    const wordIds = new Set(words.map((item) => item.id));
+
+    for (const item of conversation) {
+      expect(item.tokens?.length).toBeGreaterThan(0);
+      for (const token of item.tokens ?? []) {
+        if (token.wordId) {
+          expect(wordIds.has(token.wordId)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("has content hashes in audio-manifest.json for every card and reward chime", () => {
+    const manifest = audioManifest as {
+      words: Record<string, string>;
+      conversation: Record<string, string>;
+      ui: Record<string, string>;
+    };
+
+    for (const item of words) {
+      expect(manifest.words[item.id]).toMatch(/^[0-9a-f]{8}$/);
+    }
+    for (const item of conversation) {
+      expect(manifest.conversation[item.id]).toMatch(/^[0-9a-f]{8}$/);
+    }
+    expect(manifest.ui["reward-known"]).toMatch(/^[0-9a-f]{8}$/);
+  });
+
   it.each<[AgeStudyCategory, number]>([
     ["age-6", 65],
     ["age-7", 62],

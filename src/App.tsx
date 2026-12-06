@@ -1,27 +1,37 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ConfirmResetDialog } from "./components/ConfirmResetDialog";
+import { DeckBrowserDialog } from "./components/DeckBrowserDialog";
 import { EmptyStudyState } from "./components/EmptyStudyState";
 import { HeroHeader } from "./components/HeroHeader";
+import { SettingsDialog } from "./components/SettingsDialog";
 import { StudyCard } from "./components/StudyCard";
-import { StudyControls } from "./components/StudyControls";
+import {
+  StudyControls,
+  type CategoryProgressBadge,
+} from "./components/StudyControls";
 import { StudyStats } from "./components/StudyStats";
 import { conversation as defaultConversation } from "./data/conversation";
 import { words as defaultWords } from "./data/words";
+import { audioController, getStudyAudioSrc } from "./lib/audio";
 import {
-  applyRating,
-  createInitialProgress,
+  getCategorySummary,
   getMatchingItems,
-  getStudyItems,
-  isKnownItem,
-  resetProgressForItemIds,
   STUDY_CATEGORY_OPTIONS,
 } from "./lib/study";
 import {
-  useStudyActions,
-  useStudyProgress,
-  useStudyStore,
-} from "./state/study";
-import type { StudyDecks, StudyEntry, StudyMode } from "./types";
-import { getRewardAudioSrc } from "./lib/audio";
+  applyThemeMeta,
+  readStoredTheme,
+  setThemePreference,
+  subscribeToExternalThemeChanges,
+} from "./lib/theme";
+import { useStudyActions, useStudyStore } from "./state/study";
+import type {
+  StudyCategory,
+  StudyDecks,
+  StudyEntry,
+  StudyMode,
+  ThemePreference,
+} from "./types";
 
 type AppProps = {
   words?: StudyEntry[];
@@ -35,220 +45,267 @@ type StudyViewProps = {
 function StudyView({ decks }: StudyViewProps) {
   const mode = useStudyStore((state) => state.mode);
   const category = useStudyStore((state) => state.category);
-  const revealedCardKey = useStudyStore((state) => state.revealedCardKey);
-  const currentItemId = useStudyStore((state) => state.currentItemId);
-  const progress = useStudyProgress(decks);
+  const progress = useStudyStore((state) => state.progress);
+  const preferences = useStudyStore((state) => state.preferences);
+  const queue = useStudyStore((state) => state.queue);
+  const queueInitialized = useStudyStore((state) => state.queueInitialized);
+  const revealed = useStudyStore((state) => state.revealed);
+  const undoStack = useStudyStore((state) => state.undoStack);
+  const lastCelebrationId = useStudyStore((state) => state.lastCelebrationId);
+
   const {
-    setMode,
-    setCategory,
-    setCurrentItemId,
-    setProgress,
-    setRevealedCardKey,
+    ensureSession,
+    selectMode,
+    selectCategory,
+    revealCard,
+    rateCurrentCard,
+    undoLastRating,
+    jumpToCard,
+    toggleSuspendCard,
+    resetCardProgress,
+    resetActiveScope,
+    enablePracticeAhead,
+    updatePreferences,
+    exportProgressJson,
+    importProgressJson,
   } = useStudyActions();
-  const rewardAudioTemplateRef = useRef<HTMLAudioElement | null>(null);
-  const activeRewardAudioRef = useRef(new Set<HTMLAudioElement>());
+
+  const [browserOpen, setBrowserOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemePreference>(() => readStoredTheme());
+  const [dismissedCelebrationId, setDismissedCelebrationId] = useState(0);
+  const showCelebrationToast =
+    lastCelebrationId > 0 && dismissedCelebrationId !== lastCelebrationId;
+
   const activeDeck = decks[mode];
   const categoryOptions = STUDY_CATEGORY_OPTIONS[mode];
 
-  const studyItems = getStudyItems(
-    activeDeck,
-    progress,
-    mode,
-    new Date(),
-    "",
-    category,
+  const wordsById = useMemo(
+    () => new Map(decks.words.map((item) => [item.id, item] as const)),
+    [decks.words],
   );
-  const categoryItems = getMatchingItems(activeDeck, mode, "", category);
-  const currentItem =
-    studyItems.length === 0
-      ? null
-      : (studyItems.find((item) => item.id === currentItemId) ?? studyItems[0]);
+  const activeDeckById = useMemo(
+    () => new Map(activeDeck.map((item) => [item.id, item] as const)),
+    [activeDeck],
+  );
+
+  // Build the deterministic session queue once on mount or deck change.
+  useEffect(() => {
+    ensureSession(decks);
+  }, [decks, ensureSession]);
+
+  // Keep <meta name="color-scheme"> synchronized with stored preference & other tabs.
+  useEffect(() => {
+    applyThemeMeta(theme);
+    return subscribeToExternalThemeChanges(setTheme);
+  }, [theme]);
+
+  // Preload the next card's pronunciation audio for instant playback.
+  const nextCardId = queue[1];
+  useEffect(() => {
+    if (nextCardId) {
+      audioController.preload(getStudyAudioSrc(mode, nextCardId));
+    }
+  }, [mode, nextCardId]);
+
+  // Show a brief non-blocking emerald celebration feedback when marking Easy.
+  useEffect(() => {
+    if (lastCelebrationId === 0) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setDismissedCelebrationId(lastCelebrationId);
+    }, 1800);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [lastCelebrationId]);
+
+  const currentItemId = queue[0];
+  const currentItem = currentItemId
+    ? (activeDeckById.get(currentItemId) ?? null)
+    : null;
   const currentCardKey = currentItem ? `${mode}:${currentItem.id}` : "";
-  const knownItems = categoryItems.filter((item) =>
-    isKnownItem(progress, mode, item.id),
-  ).length;
-  const revealed = currentCardKey !== "" && revealedCardKey === currentCardKey;
-  const resetItemIds = categoryItems.map((item) => item.id);
+  const currentProgressEntry = currentItem
+    ? progress[mode][currentItem.id]
+    : undefined;
+
+  const categoryItems = useMemo(
+    () => getMatchingItems(activeDeck, mode, "", category),
+    [activeDeck, mode, category],
+  );
+
+  const summary = useMemo(
+    () => getCategorySummary(activeDeck, progress, mode, category),
+    [activeDeck, progress, mode, category],
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts: Partial<Record<StudyCategory, CategoryProgressBadge>> = {};
+    for (const option of categoryOptions) {
+      const optionSummary = getCategorySummary(
+        activeDeck,
+        progress,
+        mode,
+        option.value,
+      );
+      counts[option.value] = {
+        mastered: optionSummary.mastered,
+        total: optionSummary.total,
+      };
+    }
+    return counts;
+  }, [activeDeck, progress, mode, categoryOptions]);
+
   const selectedCategoryLabel =
     categoryOptions.find((option) => option.value === category)?.label ??
     (mode === "words" ? "All words" : "All sentences");
   const itemLabel = mode === "words" ? "words" : "sentences";
   const resetLabel =
     category === "all"
-      ? `Clear all known ${itemLabel} and reset study progress?`
-      : `Clear known ${itemLabel} and reset study progress for ${selectedCategoryLabel}?`;
+      ? `Clear all ${itemLabel} progress in ${mode === "words" ? "Words" : "Conversation"} mode? Your other deck will not be affected.`
+      : `Clear study progress for ${selectedCategoryLabel} (${itemLabel})?`;
 
-  useEffect(() => {
-    const activeRewardAudio = activeRewardAudioRef.current;
-    const rewardAudioTemplate = rewardAudioTemplateRef.current;
-
-    return () => {
-      for (const rewardAudioElement of activeRewardAudio) {
-        try {
-          rewardAudioElement.pause();
-        } catch {
-          // jsdom does not implement HTMLMediaElement playback controls.
-        }
-        rewardAudioElement.currentTime = 0;
-      }
-
-      activeRewardAudio.clear();
-
-      if (rewardAudioTemplate) {
-        rewardAudioTemplate.currentTime = 0;
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    const nextItemId = currentItem?.id ?? "";
-
-    if (nextItemId !== currentItemId) {
-      setCurrentItemId(nextItemId);
-    }
-  }, [currentItem?.id, currentItemId, setCurrentItemId]);
-
-  function handleRating(rating: "again" | "okay" | "known") {
-    if (!currentItem) {
-      return;
-    }
-
-    const currentItemIndex = studyItems.findIndex(
-      (item) => item.id === currentItem.id,
-    );
-    const nextVisibleItemId =
-      studyItems[(currentItemIndex + 1) % studyItems.length]?.id ?? "";
-    const now = new Date();
-    const nextProgress = applyRating(
-      progress,
-      mode,
-      currentItem.id,
-      rating,
-      now,
-    );
-    const nextStudyItems = getStudyItems(
-      activeDeck,
-      nextProgress,
-      mode,
-      now,
-      "",
-      category,
-    );
-    const nextItemId = nextStudyItems.some(
-      (item) => item.id === nextVisibleItemId,
-    )
-      ? nextVisibleItemId
-      : (nextStudyItems[0]?.id ?? "");
-
-    setProgress(nextProgress);
-    setCurrentItemId(nextItemId);
-    setRevealedCardKey("");
+  function handleThemeChange(nextTheme: ThemePreference) {
+    setTheme(nextTheme);
+    setThemePreference(nextTheme);
   }
 
   function handleModeChange(nextMode: StudyMode) {
-    const nextStudyItems = getStudyItems(
-      decks[nextMode],
-      progress,
-      nextMode,
-      new Date(),
-      "",
-      "all",
-    );
-
-    setMode(nextMode);
-    setCategory("all");
-    setRevealedCardKey("");
-    setCurrentItemId(nextStudyItems[0]?.id ?? "");
+    if (nextMode === mode) return;
+    selectMode(nextMode, decks);
   }
 
-  function handleResetProgress() {
-    const nextProgress =
-      category === "all"
-        ? createInitialProgress(decks)
-        : resetProgressForItemIds(progress, mode, resetItemIds);
-    const nextStudyItems = getStudyItems(
-      activeDeck,
-      nextProgress,
-      mode,
-      new Date(),
-      "",
-      category,
-    );
-
-    setRevealedCardKey("");
-    setProgress(nextProgress);
-    setCurrentItemId(nextStudyItems[0]?.id ?? "");
+  function handleCategoryChange(nextCategory: StudyCategory) {
+    selectCategory(nextCategory, decks);
   }
 
-  function handlePlayRewardAudio() {
-    if (!rewardAudioTemplateRef.current) {
-      return;
-    }
-
-    // Safari can intermittently drop rapid replays on a reused HTMLAudioElement.
-    const rewardAudioPlayback = rewardAudioTemplateRef.current.cloneNode(
-      true,
-    ) as HTMLAudioElement;
-    activeRewardAudioRef.current.add(rewardAudioPlayback);
-
-    const cleanupRewardPlayback = () => {
-      activeRewardAudioRef.current.delete(rewardAudioPlayback);
-      rewardAudioPlayback.removeEventListener("ended", cleanupRewardPlayback);
-      rewardAudioPlayback.removeEventListener("error", cleanupRewardPlayback);
-    };
-
-    rewardAudioPlayback.addEventListener("ended", cleanupRewardPlayback);
-    rewardAudioPlayback.addEventListener("error", cleanupRewardPlayback);
-
-    void rewardAudioPlayback.play().catch(() => {
-      cleanupRewardPlayback();
+  function handleTogglePlaybackRate() {
+    updatePreferences({
+      playbackRate: preferences.playbackRate === 1 ? 0.75 : 1,
     });
   }
 
   return (
-    <main className="mx-auto grid min-h-dvh w-[min(1120px,calc(100%-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-8 py-6">
-      <header className="grid gap-5">
-        <HeroHeader />
-        <div className="grid w-full grid-cols-2 items-end gap-4 md:max-w-[32rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
-          <StudyControls
-            mode={mode}
-            category={category}
-            categoryOptions={categoryOptions}
-            onModeChange={handleModeChange}
-            onCategoryChange={setCategory}
-          />
-        </div>
+    <main className="mx-auto grid min-h-dvh w-[min(1120px,calc(100%-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-6 py-5 md:gap-8 md:py-6">
+      <header className="grid gap-4">
+        <HeroHeader
+          onOpenBrowser={() => setBrowserOpen(true)}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
+        <StudyControls
+          mode={mode}
+          category={category}
+          drillMode={preferences.drillMode}
+          categoryOptions={categoryOptions}
+          categoryCounts={categoryCounts}
+          onModeChange={handleModeChange}
+          onCategoryChange={handleCategoryChange}
+          onDrillModeChange={(drillMode) => updatePreferences({ drillMode })}
+        />
       </header>
 
-      <div className="grid place-items-center">
+      <div className="relative grid place-items-center">
+        {showCelebrationToast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="known-celebration pointer-events-auto absolute top-0 z-10 flex animate-fade-in items-center gap-2 rounded-full border border-success/40 bg-success-soft px-3.5 py-1 text-xs font-medium text-success shadow-sm"
+          >
+            <span>Scheduled for later review</span>
+            {undoStack.length > 0 && (
+              <button
+                type="button"
+                onClick={undoLastRating}
+                className="underline decoration-current underline-offset-2 hover:opacity-80"
+              >
+                Undo
+              </button>
+            )}
+          </div>
+        )}
+
         {currentItem ? (
           <StudyCard
             key={currentCardKey}
             item={currentItem}
             mode={mode}
             revealed={revealed}
-            onReveal={() => setRevealedCardKey(currentCardKey)}
-            onPlayRewardAudio={handlePlayRewardAudio}
-            onRate={handleRating}
+            progressEntry={currentProgressEntry}
+            drillMode={preferences.drillMode}
+            fontStyle={preferences.fontStyle}
+            playbackRate={preferences.playbackRate}
+            autoPlayOnReveal={preferences.autoPlayOnReveal}
+            showDecodeByDefault={preferences.showDecodeByDefault}
+            wordsById={wordsById}
+            onReveal={revealCard}
+            onPlayRewardAudio={() => void audioController.playRewardChime()}
+            onRate={(rating) => rateCurrentCard(rating, decks)}
+            onTogglePlaybackRate={handleTogglePlaybackRate}
+            onUndo={undoStack.length > 0 ? undoLastRating : undefined}
           />
-        ) : (
-          <EmptyStudyState mode={mode} hasMatches={categoryItems.length > 0} />
-        )}
+        ) : queueInitialized ? (
+          <EmptyStudyState
+            mode={mode}
+            hasMatches={categoryItems.length > 0}
+            onPracticeAhead={() => enablePracticeAhead(decks)}
+            onBrowseDeck={() => setBrowserOpen(true)}
+          />
+        ) : null}
       </div>
 
       <footer className="grid justify-center">
         <StudyStats
-          totalWords={categoryItems.length}
-          knownWords={knownItems}
+          totalWords={summary.total}
+          knownWords={summary.mastered}
+          dueWords={summary.due}
+          newWords={summary.newCount}
+          reviewedWords={summary.reviewed}
+          canUndo={undoStack.length > 0}
           resetLabel={resetLabel}
-          onResetProgress={handleResetProgress}
+          onUndo={undoLastRating}
+          onRequestReset={() => setResetDialogOpen(true)}
         />
       </footer>
-      <audio
-        ref={rewardAudioTemplateRef}
-        preload="auto"
-        src={getRewardAudioSrc()}
-        aria-hidden="true"
+
+      <DeckBrowserDialog
+        open={browserOpen}
+        initialMode={mode}
+        decks={decks}
+        progress={progress}
+        playbackRate={preferences.playbackRate}
+        onStudyCard={(targetMode, itemId) =>
+          jumpToCard(targetMode, itemId, decks)
+        }
+        onToggleSuspend={(targetMode, itemId) =>
+          toggleSuspendCard(targetMode, itemId, decks)
+        }
+        onResetCard={(targetMode, itemId) =>
+          resetCardProgress(targetMode, itemId, decks)
+        }
+        onClose={() => setBrowserOpen(false)}
+      />
+
+      <SettingsDialog
+        open={settingsOpen}
+        theme={theme}
+        preferences={preferences}
+        onThemeChange={handleThemeChange}
+        onPreferencesChange={updatePreferences}
+        onExportProgress={exportProgressJson}
+        onImportProgress={(rawJson) => importProgressJson(rawJson, decks)}
+        onClose={() => setSettingsOpen(false)}
+      />
+
+      <ConfirmResetDialog
+        open={resetDialogOpen}
+        message={resetLabel}
+        onConfirm={() => {
+          setResetDialogOpen(false);
+          resetActiveScope(decks);
+        }}
+        onCancel={() => setResetDialogOpen(false)}
       />
     </main>
   );

@@ -2,6 +2,18 @@ export type StudyRating = "again" | "okay" | "known";
 
 export type StudyMode = "words" | "conversation";
 
+export type DrillMode = "read" | "listen";
+
+export type ThaiFontStyle = "looped" | "loopless" | "mix";
+
+export type ThemePreference = "system" | "light" | "dark";
+
+export type ToneName = "mid" | "low" | "falling" | "high" | "rising";
+
+export type ConsonantClass = "mid" | "high" | "low";
+
+export type ToneMarkName = "ek" | "tho" | "tri" | "chattawa";
+
 export type AgeStudyCategory =
   "age-6" | "age-7" | "age-8" | "age-9" | "age-10" | "age-11";
 
@@ -31,6 +43,23 @@ export type ConversationStudyCategory =
 
 export type StudyCategory = WordStudyCategory | ConversationStudyCategory;
 
+export type SyllableBreakdown = {
+  thai: string;
+  roman: string;
+  tone: ToneName;
+  consonantClass?: ConsonantClass;
+  ending?: "live" | "dead";
+  vowelLength?: "short" | "long";
+  toneMark?: ToneMarkName;
+  inheritedClass?: ConsonantClass;
+  irregular?: boolean;
+};
+
+export type WordToken = {
+  text: string;
+  wordId?: string;
+};
+
 export type StudyEntry = {
   id: string;
   thai: string;
@@ -39,19 +68,45 @@ export type StudyEntry = {
   note: string;
   difficulty: 1 | 2 | 3 | 4 | 5;
   tags: string[];
+  syllables?: SyllableBreakdown[];
+  tokens?: WordToken[];
 };
 
+export type CardLearningState = "learning" | "review" | "mastered";
+
 export type StudyProgressEntry = {
-  familiarity: number;
-  exposureCount: number;
+  state: CardLearningState;
+  intervalDays: number;
+  ease: number;
+  reps: number;
+  lapses: number;
   lastRating: StudyRating | null;
   lastReviewedAt: string | null;
   dueAt: string | null;
+  suspended?: boolean;
 };
 
 export type StudyDecks = Record<StudyMode, StudyEntry[]>;
 
+/**
+ * Sparse map of reviewed/suspended card progress per mode.
+ * Unseen cards are omitted and derive default state on read.
+ */
 export type StudyProgress = Record<
   StudyMode,
   Record<string, StudyProgressEntry>
 >;
+
+export type StudyPreferences = {
+  drillMode: DrillMode;
+  fontStyle: ThaiFontStyle;
+  playbackRate: 0.75 | 1;
+  autoPlayOnReveal: boolean;
+  showDecodeByDefault: boolean;
+};
+
+export type AudioManifest = {
+  words: Record<string, string>;
+  conversation: Record<string, string>;
+  ui: Record<string, string>;
+};

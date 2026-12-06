@@ -1,0 +1,17 @@
+{
+  "name": "Khru Thai Tutor",
+  "short_name": "Khru",
+  "description": "Spaced-repetition Thai reading and listening practice with syllable tone decoding and native pronunciation audio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#faf6ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

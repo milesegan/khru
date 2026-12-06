@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { conversation } from "../src/data/conversation";
 import { words } from "../src/data/words";
 import {
+  analyzeSyllables,
   deriveTone,
   markSyllable,
   markTransliteration,
@@ -160,5 +161,24 @@ describe("thai-tone", () => {
       );
 
     expect(drifted).toEqual([]);
+  });
+
+  it("produces non-destructive syllable breakdowns preserving karan and irregular flags", () => {
+    const monday = analyzeSyllables("วันจันทร์", "wan jan") as {
+      thai: string;
+      tone: string;
+      irregular?: boolean;
+    }[];
+    expect(monday.map((s) => s.thai)).toEqual(["วัน", "จันทร์"]);
+    expect(monday.map((s) => s.tone)).toEqual(["mid", "mid"]);
+
+    const phone = analyzeSyllables("โทรศัพท์", "tho-rá-sàp") as {
+      thai: string;
+      tone: string;
+      irregular?: boolean;
+    }[];
+    expect(phone).toHaveLength(3);
+    expect(phone.every((s) => s.irregular)).toBe(true);
+    expect(phone.map((s) => s.tone)).toEqual(["mid", "high", "low"]);
   });
 });

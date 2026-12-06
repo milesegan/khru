@@ -1,37 +1,66 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  type TouchEvent,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import {
   LuCheck,
   LuEye,
+  LuGauge,
+  LuHeadphones,
   LuRotateCcw,
+  LuSparkles,
   LuStar,
   LuVolume2,
   LuVolumeX,
 } from "react-icons/lu";
-import { getStudyAudioSrc } from "../lib/audio";
-import type { StudyEntry, StudyMode, StudyRating } from "../types";
-
-// Matches the known-word-pulse animation so the card advances as it settles.
-export const KNOWN_FEEDBACK_DURATION_MS = 620;
+import { audioController, getStudyAudioSrc } from "../lib/audio";
+import { formatIntervalLabel } from "../lib/study";
+import type {
+  DrillMode,
+  StudyEntry,
+  StudyMode,
+  StudyProgressEntry,
+  StudyRating,
+  ThaiFontStyle,
+  WordToken,
+} from "../types";
+import { SyllableDecode } from "./SyllableDecode";
 
 type StudyCardProps = {
   item: StudyEntry;
   mode: StudyMode;
   revealed: boolean;
+  progressEntry?: StudyProgressEntry;
+  drillMode?: DrillMode;
+  fontStyle?: ThaiFontStyle;
+  playbackRate?: 0.75 | 1;
+  autoPlayOnReveal?: boolean;
+  showDecodeByDefault?: boolean;
+  wordsById?: ReadonlyMap<string, StudyEntry>;
   onReveal: () => void;
   onPlayRewardAudio: () => void;
   onRate: (rating: StudyRating) => void;
+  onTogglePlaybackRate?: () => void;
+  onUndo?: () => void;
 };
 
 type ActionIconButtonProps = {
   ariaLabel: string;
   label: string;
+  sublabel?: string;
+  shortcut?: string;
   className: string;
   icon: ReactNode;
   disabled?: boolean;
   onClick: () => void;
 };
 
-type IntlSegmenter = new (
+type IntlSegmenterCtor = new (
   locale: string,
   options: { granularity: "word" },
 ) => {
@@ -40,12 +69,12 @@ type IntlSegmenter = new (
   ) => Iterable<{ segment: string; isWordLike?: boolean }>;
 };
 
-function getThaiWordParts(text: string) {
-  const Segmenter = (Intl as typeof Intl & { Segmenter?: IntlSegmenter })
+function getFallbackTokens(text: string): WordToken[] {
+  const Segmenter = (Intl as typeof Intl & { Segmenter?: IntlSegmenterCtor })
     .Segmenter;
 
   if (!Segmenter) {
-    return [text];
+    return [{ text }];
   }
 
   const words = Array.from(
@@ -55,19 +84,35 @@ function getThaiWordParts(text: string) {
     .map((segment) => segment.segment.trim())
     .filter(Boolean);
 
-  return words.length > 0 ? words : [text];
+  return words.length > 0 ? words.map((word) => ({ text: word })) : [{ text }];
+}
+
+function resolveFontClass(fontStyle: ThaiFontStyle, itemId: string): string {
+  if (fontStyle === "loopless") {
+    return "thai-font-loopless";
+  }
+  if (fontStyle === "mix") {
+    let hash = 0;
+    for (let i = 0; i < itemId.length; i += 1) {
+      hash = (hash * 31 + itemId.charCodeAt(i)) | 0;
+    }
+    return Math.abs(hash) % 2 === 1 ? "thai-font-loopless" : "thai-font-looped";
+  }
+  return "thai-font-looped";
 }
 
 function ActionIconButton({
   ariaLabel,
   label,
+  sublabel,
+  shortcut,
   className,
   icon,
   disabled = false,
   onClick,
 }: ActionIconButtonProps) {
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-1.5">
       <button
         type="button"
         className={className}
@@ -79,312 +124,552 @@ function ActionIconButton({
       </button>
       <span
         aria-hidden="true"
-        className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-muted"
+        className="flex items-center gap-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-muted"
       >
-        {label}
+        <span>{label}</span>
+        {sublabel && (
+          <span className="normal-case tracking-normal opacity-80">
+            · {sublabel}
+          </span>
+        )}
       </span>
+      {shortcut && (
+        <kbd
+          aria-hidden="true"
+          className="hidden rounded border border-edge/70 bg-surface px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
+        >
+          {shortcut}
+        </kbd>
+      )}
     </div>
   );
 }
 
 /**
- * Displays the active flashcard and the reveal/rating actions for that item.
+ * Displays the active flashcard with stable geometry, syllable decoding,
+ * tappable conversation word glosses, and audio/keyboard/swipe controls.
  */
 export function StudyCard({
   item,
   mode,
   revealed,
+  progressEntry,
+  drillMode = "read",
+  fontStyle = "looped",
+  playbackRate = 1,
+  autoPlayOnReveal = false,
+  showDecodeByDefault = false,
+  wordsById,
   onReveal,
   onPlayRewardAudio,
   onRate,
+  onTogglePlaybackRate,
+  onUndo,
 }: StudyCardProps) {
+  const popoverPrefix = useId();
+  const audioSrc = getStudyAudioSrc(mode, item.id);
+  const [audioStatus, setAudioStatus] = useState<
+    "idle" | "playing" | "retry" | "missing"
+  >(() => (audioController.isKnownMissing(audioSrc) ? "missing" : "idle"));
+  const [showDecode, setShowDecode] = useState(showDecodeByDefault);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
+  const prevRevealedRef = useRef(revealed);
+  const playRequestIdRef = useRef(0);
+
   const actionButtonClassName =
-    "inline-grid h-[4.25rem] w-[4.25rem] place-items-center rounded-full border text-ink transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-70 md:h-[4.6rem] md:w-[4.6rem]";
-  const lightActionButtonClassName = `${actionButtonClassName} border-edge bg-[color-mix(in_srgb,_oklch(98%_0.02_75)_82%,_white)] hover:-translate-y-0.5 hover:border-accent hover:bg-[color-mix(in_srgb,_oklch(83%_0.06_55)_55%,_white)]`;
-  const darkActionButtonClassName = `${actionButtonClassName} border-ink bg-ink text-paper hover:-translate-y-0.5 hover:border-black hover:bg-black hover:text-white`;
-  const thaiTextClassName =
+    "inline-grid h-[4rem] w-[4rem] place-items-center rounded-full border text-ink transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-60 md:h-[4.4rem] md:w-[4.4rem]";
+  const lightActionButtonClassName = `${actionButtonClassName} border-edge bg-surface hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover`;
+  const darkActionButtonClassName = `${actionButtonClassName} border-ink bg-ink text-paper hover:-translate-y-0.5 hover:opacity-90`;
+
+  const thaiFontClass = resolveFontClass(fontStyle, item.id);
+  const tokens =
     mode === "conversation"
-      ? "text-[clamp(2.9rem,11vw,5.4rem)] md:text-[clamp(3.75rem,12vw,8.5rem)]"
-      : "text-[clamp(4rem,15vw,9rem)]";
-  const thaiTextLeadingClassName =
-    mode === "conversation" ? "leading-[1.32]" : "leading-[1.1]";
-  const thaiWordParts =
-    mode === "conversation" ? getThaiWordParts(item.thai) : [item.thai];
+      ? item.tokens && item.tokens.length > 0
+        ? item.tokens
+        : getFallbackTokens(item.thai)
+      : [{ text: item.thai }];
+
   // Vowels and tone marks above/below a consonant do not add horizontal width.
   const wordTextLength = [...item.thai.replace(/\p{Mark}/gu, "")].length;
+  const longWordMaxRem = Math.min(7.5, 68 / Math.max(1, wordTextLength));
+  const longWordMinRem = Math.max(
+    1.75,
+    Number((longWordMaxRem / 2.4).toFixed(2)),
+  );
   const longWordStyle =
     mode === "words" && wordTextLength > 7
       ? {
-          fontSize: `clamp(1.5rem, ${120 / wordTextLength}vw, ${72 / wordTextLength}rem)`,
+          fontSize: `clamp(${longWordMinRem}rem, ${Math.min(16, 118 / wordTextLength)}cqi, ${longWordMaxRem}rem)`,
         }
       : undefined;
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const knownTimeoutRef = useRef<number | null>(null);
-  const [audioUnavailable, setAudioUnavailable] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isKnownCelebrating, setIsKnownCelebrating] = useState(false);
-  const audioSrc = getStudyAudioSrc(mode, item.id);
+  const isListeningPrompt = drillMode === "listen" && !revealed;
 
   useEffect(() => {
-    const audioElement = audioRef.current;
+    const unsubscribe = audioController.onSpeechEnded(() => {
+      setAudioStatus((prev) => (prev === "playing" ? "idle" : prev));
+    });
 
     return () => {
-      if (knownTimeoutRef.current !== null) {
-        window.clearTimeout(knownTimeoutRef.current);
-      }
-
-      if (audioElement) {
-        try {
-          audioElement.pause();
-        } catch {
-          // jsdom does not implement HTMLMediaElement playback controls.
-        }
-        audioElement.currentTime = 0;
-      }
+      unsubscribe();
+      audioController.stopSpeech();
     };
-  }, []);
+  }, [audioSrc]);
 
   async function handlePlayAudio() {
-    if (!audioRef.current || audioUnavailable) {
+    if (audioStatus === "missing") {
       return;
     }
 
-    try {
-      audioRef.current.currentTime = 0;
-      setIsPlaying(true);
-      await audioRef.current.play();
-    } catch {
-      setIsPlaying(false);
-      setAudioUnavailable(true);
-    }
-  }
-
-  function handleKnown() {
-    if (isKnownCelebrating) {
+    const requestId = (playRequestIdRef.current += 1);
+    setAudioStatus("playing");
+    const result = await audioController.playSpeech(audioSrc, playbackRate);
+    if (playRequestIdRef.current !== requestId) {
       return;
     }
-
-    setIsKnownCelebrating(true);
-    onPlayRewardAudio();
-    knownTimeoutRef.current = window.setTimeout(() => {
-      knownTimeoutRef.current = null;
-      onRate("known");
-    }, KNOWN_FEEDBACK_DURATION_MS);
+    if (result.status === "missing") {
+      setAudioStatus("missing");
+    } else if (result.status === "transient-error") {
+      setAudioStatus("retry");
+    } else if (result.status === "aborted") {
+      setAudioStatus("idle");
+    }
   }
 
-  // Keyboard drill shortcuts: space reveals, then 1/2/3 self-grade the card.
-  // A ref holds the latest closure so the window listener subscribes only once.
-  const keyHandlerRef = useRef<(event: KeyboardEvent) => void>(() => {});
+  async function handlePlayWordGloss(wordId: string) {
+    await audioController.playSpeech(
+      getStudyAudioSrc("words", wordId),
+      playbackRate,
+    );
+  }
 
-  useEffect(() => {
-    keyHandlerRef.current = (event: KeyboardEvent) => {
-      if (
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        isKnownCelebrating
-      ) {
-        return;
-      }
-
-      const target = event.target as HTMLElement | null;
-      if (target && ["SELECT", "INPUT", "TEXTAREA"].includes(target.tagName)) {
-        return;
-      }
-
-      const key = event.key.toLowerCase();
-
-      if (key === "p") {
-        event.preventDefault();
-        void handlePlayAudio();
-        return;
-      }
-
-      if (!revealed) {
-        if (event.key === " " || event.key === "Enter") {
-          event.preventDefault();
-          onReveal();
-        }
-        return;
-      }
-
-      if (key === "1") {
-        event.preventDefault();
-        onRate("again");
-      } else if (key === "2" || event.key === " " || event.key === "Enter") {
-        event.preventDefault();
-        onRate("okay");
-      } else if (key === "3") {
-        event.preventDefault();
-        handleKnown();
-      }
-    };
+  const triggerAutoPlay = useEffectEvent(() => {
+    void handlePlayAudio();
   });
 
   useEffect(() => {
-    const listener = (event: KeyboardEvent) => keyHandlerRef.current(event);
-    window.addEventListener("keydown", listener);
-    return () => window.removeEventListener("keydown", listener);
+    const wasRevealed = prevRevealedRef.current;
+    prevRevealedRef.current = revealed;
+
+    if (!wasRevealed && revealed && autoPlayOnReveal) {
+      triggerAutoPlay();
+    }
+  }, [revealed, autoPlayOnReveal]);
+
+  function handleRate(rating: StudyRating) {
+    if (rating === "known") {
+      onPlayRewardAudio();
+    }
+    onRate(rating);
+  }
+
+  const handleKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) {
+      return;
+    }
+
+    if (
+      typeof document !== "undefined" &&
+      document.querySelector("dialog[open]")
+    ) {
+      return;
+    }
+
+    const target = event.target as HTMLElement | null;
+    if (target && ["SELECT", "INPUT", "TEXTAREA"].includes(target.tagName)) {
+      return;
+    }
+
+    const key = event.key.toLowerCase();
+    const isInteractiveButton = Boolean(
+      target?.closest("button, a, [role='button']"),
+    );
+
+    if (key === "p") {
+      event.preventDefault();
+      void handlePlayAudio();
+      return;
+    }
+
+    if (key === "s" && onTogglePlaybackRate) {
+      event.preventDefault();
+      onTogglePlaybackRate();
+      return;
+    }
+
+    if (key === "z" && onUndo) {
+      event.preventDefault();
+      onUndo();
+      return;
+    }
+
+    if (
+      key === "d" &&
+      revealed &&
+      item.syllables &&
+      item.syllables.length > 0
+    ) {
+      event.preventDefault();
+      setShowDecode((prev) => !prev);
+      return;
+    }
+
+    if (!revealed) {
+      if (
+        (event.key === " " || event.key === "Enter") &&
+        !isInteractiveButton
+      ) {
+        event.preventDefault();
+        onReveal();
+      } else if (key === "3") {
+        event.preventDefault();
+        handleRate("known");
+      }
+      return;
+    }
+
+    if (key === "1") {
+      event.preventDefault();
+      handleRate("again");
+    } else if (
+      key === "2" ||
+      ((event.key === " " || event.key === "Enter") && !isInteractiveButton)
+    ) {
+      event.preventDefault();
+      handleRate("okay");
+    } else if (key === "3") {
+      event.preventDefault();
+      handleRate("known");
+    }
+  });
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const audioAriaLabel = audioUnavailable
-    ? `Audio unavailable for ${item.thai}`
-    : isPlaying
-      ? `Replay pronunciation for ${item.thai}`
-      : `Play pronunciation for ${item.thai}`;
-  const audioLabel = audioUnavailable
-    ? "No audio"
-    : isPlaying
-      ? "Replay"
-      : "Listen";
-  const audioIcon = audioUnavailable ? (
-    <LuVolumeX aria-hidden="true" />
-  ) : (
-    <LuVolume2 aria-hidden="true" />
-  );
+  function handleTouchStart(event: TouchEvent) {
+    const touch = event.touches[0];
+    if (!touch) return;
+    swipeStartRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd(event: TouchEvent) {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch || !revealed) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = Math.abs(touch.clientY - start.y);
+    if (Math.abs(dx) < 64 || dy > 48) {
+      return;
+    }
+
+    if (dx < 0) {
+      handleRate("again");
+    } else {
+      handleRate("okay");
+    }
+  }
+
+  const audioAriaLabel =
+    audioStatus === "missing"
+      ? `Audio unavailable for ${item.thai}`
+      : audioStatus === "retry"
+        ? `Retry pronunciation for ${item.thai}`
+        : audioStatus === "playing"
+          ? `Replay pronunciation for ${item.thai}`
+          : `Play pronunciation for ${item.thai}`;
+
+  const audioLabel =
+    audioStatus === "missing"
+      ? "No audio"
+      : audioStatus === "retry"
+        ? "Retry"
+        : audioStatus === "playing"
+          ? "Replay"
+          : "Listen";
+
+  const audioIcon =
+    audioStatus === "missing" ? (
+      <LuVolumeX aria-hidden="true" />
+    ) : (
+      <LuVolume2 aria-hidden="true" />
+    );
+
+  const againInterval = formatIntervalLabel(progressEntry, "again");
+  const okayInterval = formatIntervalLabel(progressEntry, "okay");
+  const knownInterval = formatIntervalLabel(progressEntry, "known");
 
   const audioButton = (
     <ActionIconButton
       ariaLabel={audioAriaLabel}
       label={audioLabel}
-      className={`${lightActionButtonClassName} text-[1.5rem] disabled:bg-[color-mix(in_srgb,_oklch(94%_0.03_70)_70%,_white)] disabled:text-muted disabled:hover:translate-y-0 disabled:hover:border-edge md:text-[1.6rem]`}
+      shortcut="P"
+      className={`${lightActionButtonClassName} text-[1.45rem] md:text-[1.55rem]`}
       icon={audioIcon}
       onClick={() => void handlePlayAudio()}
-      disabled={audioUnavailable || isKnownCelebrating}
+      disabled={audioStatus === "missing"}
     />
   );
 
   const knownButton = (
     <ActionIconButton
-      ariaLabel="Mark as mastered"
-      label="Known"
-      className={`${lightActionButtonClassName} text-[1.45rem] md:text-[1.55rem] ${
-        isKnownCelebrating
-          ? "border-emerald-300 bg-emerald-50 text-emerald-700"
-          : ""
-      }`}
+      ariaLabel="Rate as easy"
+      label="Easy"
+      sublabel={knownInterval}
+      shortcut="3"
+      className={`${lightActionButtonClassName} text-[1.4rem] md:text-[1.5rem]`}
       icon={<LuStar aria-hidden="true" />}
-      onClick={handleKnown}
-      disabled={isKnownCelebrating}
+      onClick={() => handleRate("known")}
     />
   );
 
   return (
-    <article className="flex w-full max-w-3xl flex-col items-center gap-4 text-center md:gap-5">
-      <div
-        style={longWordStyle}
-        className={`${thaiTextClassName} ${thaiTextLeadingClassName} font-light transition-colors duration-200 ${
-          isKnownCelebrating ? "known-celebration text-emerald-600" : "text-ink"
-        }`}
-      >
-        {mode === "conversation" && (
-          <span className="sr-only">{item.thai}</span>
-        )}
-        <span
-          data-testid="study-card-thai"
-          className={`origin-center ${
-            mode === "conversation"
-              ? "conversation-thai-line"
-              : "inline-block whitespace-nowrap"
-          } ${
-            isKnownCelebrating
-              ? "animate-known-word-pulse will-change-transform motion-reduce:animate-none"
-              : ""
-          }`}
-          aria-hidden={mode === "conversation" ? "true" : undefined}
-        >
-          {mode === "conversation"
-            ? thaiWordParts.map((wordPart, index) => (
-                <span
-                  key={`${wordPart}-${index}`}
-                  className={index > 0 ? "conversation-thai-word" : undefined}
-                >
-                  {wordPart}
-                </span>
-              ))
-            : item.thai}
-        </span>
-      </div>
-      <audio
-        ref={audioRef}
-        preload="none"
-        src={audioSrc}
-        onEnded={() => setIsPlaying(false)}
-        onError={() => {
-          setIsPlaying(false);
-          setAudioUnavailable(true);
-        }}
-      />
-      {revealed && (
-        <div
-          className={`flex flex-col items-center gap-2 ${
-            isKnownCelebrating
-              ? "animate-known-support-pulse text-emerald-700 will-change-transform motion-reduce:animate-none"
-              : "animate-fade-in"
-          }`}
-          aria-live="polite"
-        >
-          <p
-            className={`m-0 text-xl tracking-[0.05em] transition-colors duration-200 ${
-              isKnownCelebrating ? "text-emerald-700" : "text-muted"
-            }`}
-          >
-            {item.transliteration}
-          </p>
-          <p
-            className={`m-0 font-serif text-[1.75rem] font-medium transition-colors duration-200 ${
-              isKnownCelebrating ? "text-emerald-800" : "text-ink"
-            }`}
-          >
-            {item.meaning}
-          </p>
-          {item.note && (
-            <p
-              className={`m-0 max-w-[40ch] text-base leading-6 transition-colors duration-200 ${
-                isKnownCelebrating ? "text-emerald-700" : "text-muted"
-              }`}
+    <article
+      className="study-card-stage grid w-full max-w-3xl grid-rows-[minmax(7.5rem,auto)_minmax(11rem,auto)_auto] items-center gap-4 text-center"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      {/* Row 1: Prompt stage — anchored so revealing never shifts the Thai text */}
+      <div className="flex min-h-[7.5rem] flex-col items-center justify-center">
+        {isListeningPrompt ? (
+          <div className="flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => void handlePlayAudio()}
+              disabled={audioStatus === "missing"}
+              aria-label={`Listen to prompt (${audioLabel})`}
+              className="inline-grid h-24 w-24 place-items-center rounded-full border-2 border-accent/60 bg-surface text-4xl text-accent transition-transform duration-150 hover:scale-105 hover:border-accent"
             >
-              {item.note}
+              <LuHeadphones aria-hidden="true" />
+            </button>
+            <p className="m-0 text-sm text-muted">
+              Listen carefully, then reveal to check the Thai script.
             </p>
+          </div>
+        ) : (
+          <div
+            style={longWordStyle}
+            className={`${thaiFontClass} ${
+              mode === "conversation"
+                ? "thai-conversation-text"
+                : "thai-word-text"
+            } font-light text-ink transition-colors duration-200`}
+          >
+            {mode === "conversation" && (
+              <span className="sr-only">{item.thai}</span>
+            )}
+            <span
+              data-testid="study-card-thai"
+              className={
+                mode === "conversation"
+                  ? "conversation-thai-line"
+                  : "inline-block whitespace-nowrap"
+              }
+              aria-hidden={
+                mode === "conversation" &&
+                !tokens.some((t) => t.wordId && wordsById?.has(t.wordId))
+                  ? "true"
+                  : undefined
+              }
+            >
+              {mode === "conversation"
+                ? tokens.map((token, index) => {
+                    const linkedWord = token.wordId
+                      ? wordsById?.get(token.wordId)
+                      : undefined;
+                    const dividerClass =
+                      index > 0 ? "conversation-thai-word" : "";
+
+                    if (!linkedWord) {
+                      return (
+                        <span
+                          key={`${token.text}-${index}`}
+                          className={dividerClass || undefined}
+                        >
+                          {token.text}
+                        </span>
+                      );
+                    }
+
+                    const popoverId = `${popoverPrefix}-gloss-${index}`;
+                    return (
+                      <span
+                        key={`${token.text}-${index}`}
+                        className={`inline-flex items-baseline ${dividerClass}`}
+                      >
+                        <button
+                          type="button"
+                          popoverTarget={popoverId}
+                          aria-label={`Word gloss for ${token.text}`}
+                          className="cursor-pointer rounded-md border-0 bg-transparent p-0 font-light text-inherit underline decoration-edge/70 decoration-dotted underline-offset-[0.16em] transition-colors hover:text-accent hover:decoration-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        >
+                          {token.text}
+                        </button>
+                      </span>
+                    );
+                  })
+                : item.thai}
+            </span>
+          </div>
+        )}
+        {/* Render conversation word gloss popovers outside study-card-thai so
+            the Thai text node stays clean for screen readers and text extraction. */}
+        {mode === "conversation" &&
+          !isListeningPrompt &&
+          tokens.map((token, index) => {
+            const linkedWord = token.wordId
+              ? wordsById?.get(token.wordId)
+              : undefined;
+            if (!linkedWord) {
+              return null;
+            }
+
+            const popoverId = `${popoverPrefix}-gloss-${index}`;
+            return (
+              <div
+                key={popoverId}
+                id={popoverId}
+                popover="auto"
+                className="word-gloss-popover text-left text-base leading-normal"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p
+                      className={`m-0 text-2xl font-normal text-ink ${thaiFontClass}`}
+                    >
+                      {linkedWord.thai}
+                    </p>
+                    <p className="m-0 text-sm text-muted">
+                      {linkedWord.transliteration}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Play pronunciation for ${linkedWord.thai}`}
+                    onClick={() => void handlePlayWordGloss(linkedWord.id)}
+                    className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
+                  >
+                    <LuVolume2 aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
+                <p className="mt-1.5 mb-0 font-serif text-lg font-medium text-ink">
+                  {linkedWord.meaning}
+                </p>
+                {linkedWord.note && (
+                  <p className="mt-1 mb-0 text-xs leading-relaxed text-muted">
+                    {linkedWord.note}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+      </div>
+
+      {/* Row 2: Reserved reveal slot — prevents vertical layout shift */}
+      <div
+        className="flex min-h-[11rem] flex-col items-center justify-center gap-2"
+        aria-live="polite"
+      >
+        {revealed ? (
+          <div className="flex animate-fade-in flex-col items-center gap-2">
+            <p className="m-0 text-xl tracking-[0.04em] text-muted">
+              {item.transliteration}
+            </p>
+            <p className="m-0 font-serif text-[1.75rem] font-medium text-ink">
+              {item.meaning}
+            </p>
+            {item.note && (
+              <p className="m-0 max-w-[44ch] text-sm leading-6 text-muted md:text-base">
+                {item.note}
+              </p>
+            )}
+            {item.syllables && item.syllables.length > 0 && (
+              <div className="flex flex-col items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  aria-expanded={showDecode}
+                  onClick={() => setShowDecode((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+                >
+                  <LuSparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>
+                    {showDecode ? "Hide syllable decode" : "Decode syllables"}
+                  </span>
+                </button>
+                {showDecode && <SyllableDecode syllables={item.syllables} />}
+              </div>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={onReveal}
+            className="rounded-xl border border-dashed border-edge/60 bg-transparent px-5 py-3 text-sm text-muted transition-colors hover:border-accent/60 hover:text-ink"
+          >
+            Tap here or press{" "}
+            <kbd className="font-sans font-semibold">Space</kbd> to reveal
+          </button>
+        )}
+      </div>
+
+      {/* Row 3: Stable bottom action dock */}
+      <div className="flex flex-col items-center gap-3 pt-1">
+        <div className="grid grid-flow-col items-start justify-center gap-3 md:gap-5">
+          {audioButton}
+          {revealed ? (
+            <>
+              <ActionIconButton
+                ariaLabel="Rate as again"
+                label="Again"
+                sublabel={againInterval}
+                shortcut="1"
+                className={`${lightActionButtonClassName} text-[1.4rem] md:text-[1.5rem]`}
+                icon={<LuRotateCcw aria-hidden="true" />}
+                onClick={() => handleRate("again")}
+              />
+              <ActionIconButton
+                ariaLabel="Rate as okay"
+                label="Got it"
+                sublabel={okayInterval}
+                shortcut="2"
+                className={`${darkActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
+                icon={<LuCheck aria-hidden="true" />}
+                onClick={() => handleRate("okay")}
+              />
+              {knownButton}
+            </>
+          ) : (
+            <>
+              <ActionIconButton
+                ariaLabel="Reveal"
+                label="Reveal"
+                shortcut="Space"
+                className={`${darkActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
+                icon={<LuEye aria-hidden="true" />}
+                onClick={onReveal}
+              />
+              {knownButton}
+            </>
           )}
         </div>
-      )}
-      <div className="grid grid-flow-col justify-center gap-3 pt-2 md:gap-4 md:pt-3">
-        {revealed ? (
-          <>
-            {audioButton}
-            <ActionIconButton
-              ariaLabel="Rate as again"
-              label="Again"
-              className={`${lightActionButtonClassName} text-[1.45rem] md:text-[1.55rem]`}
-              icon={<LuRotateCcw aria-hidden="true" />}
-              onClick={() => onRate("again")}
-              disabled={isKnownCelebrating}
-            />
-            <ActionIconButton
-              ariaLabel="Rate as okay"
-              label="Got it"
-              className={`${darkActionButtonClassName} text-[1.6rem] md:text-[1.7rem]`}
-              icon={<LuCheck aria-hidden="true" />}
-              onClick={() => onRate("okay")}
-              disabled={isKnownCelebrating}
-            />
-            {knownButton}
-          </>
-        ) : (
-          <>
-            {audioButton}
-            <ActionIconButton
-              ariaLabel="Reveal"
-              label="Reveal"
-              className={`${darkActionButtonClassName} text-[1.6rem] md:text-[1.7rem]`}
-              icon={<LuEye aria-hidden="true" />}
-              onClick={onReveal}
-              disabled={isKnownCelebrating}
-            />
-            {knownButton}
-          </>
+
+        {onTogglePlaybackRate && (
+          <button
+            type="button"
+            onClick={onTogglePlaybackRate}
+            aria-label={`Audio speed ${playbackRate}x, click to toggle`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              playbackRate === 0.75
+                ? "border-accent bg-accent-soft/50 text-ink"
+                : "border-edge/60 bg-transparent text-muted hover:border-accent hover:text-ink"
+            }`}
+          >
+            <LuGauge aria-hidden="true" className="h-3.5 w-3.5" />
+            <span>{playbackRate === 0.75 ? "0.75× Slow" : "1× Normal"}</span>
+          </button>
         )}
       </div>
     </article>

@@ -5,24 +5,44 @@ import {
   STUDY_STORAGE_VERSION,
   useStudyStore,
 } from "./study";
-import type { StudyProgress } from "../types";
+import type { StudyDecks } from "../types";
 
-// Spelled out rather than imported: these keys are a storage contract with
-// installs that predate the store, so the test should fail if they drift.
+const LEGACY_V1_STORAGE_KEY = "khru-study-v1";
 const LEGACY_PROGRESS_STORAGE_KEY = "khru-study-progress-v2";
 const LEGACY_SELECTION_STORAGE_KEY = "khru-study-selection-v1";
 
-const legacyProgress: StudyProgress = {
-  words: {
-    chan: {
-      familiarity: 2,
-      exposureCount: 3,
-      lastRating: "known",
-      lastReviewedAt: "2026-01-01T00:00:00.000Z",
-      dueAt: "2026-01-04T00:00:00.000Z",
+const decks: StudyDecks = {
+  words: [
+    {
+      id: "chan",
+      thai: "ฉัน",
+      transliteration: "chǎn",
+      meaning: "I; me",
+      note: "",
+      difficulty: 1,
+      tags: ["pronoun", "age-6"],
     },
-  },
-  conversation: {},
+    {
+      id: "baan",
+      thai: "บ้าน",
+      transliteration: "bâan",
+      meaning: "house",
+      note: "",
+      difficulty: 2,
+      tags: ["place", "age-7"],
+    },
+  ],
+  conversation: [
+    {
+      id: "conv-sawasdee",
+      thai: "สวัสดีครับ",
+      transliteration: "sà-wàt-di khráp",
+      meaning: "Hello.",
+      note: "",
+      difficulty: 1,
+      tags: ["greetings"],
+    },
+  ],
 };
 
 function readPersistedState() {
@@ -36,10 +56,62 @@ describe("study store", () => {
   });
 
   describe("migrateLegacyStudyState", () => {
-    it("folds the legacy progress and selection keys into the store entry", () => {
+    it("migrates v1 dense store data into sparse v2 format", () => {
+      window.localStorage.setItem(
+        LEGACY_V1_STORAGE_KEY,
+        JSON.stringify({
+          version: 1,
+          state: {
+            mode: "words",
+            category: "food",
+            progress: {
+              words: {
+                chan: {
+                  familiarity: 2,
+                  exposureCount: 3,
+                  lastRating: "known",
+                  lastReviewedAt: "2026-01-01T00:00:00.000Z",
+                  dueAt: "2026-01-04T00:00:00.000Z",
+                },
+                unseen: {
+                  familiarity: 0,
+                  exposureCount: 0,
+                  lastRating: null,
+                  lastReviewedAt: null,
+                  dueAt: null,
+                },
+              },
+              conversation: {},
+            },
+          },
+        }),
+      );
+
+      migrateLegacyStudyState(window.localStorage);
+
+      const migrated = readPersistedState();
+      expect(migrated.version).toBe(STUDY_STORAGE_VERSION);
+      expect(migrated.state.mode).toBe("words");
+      expect(migrated.state.category).toBe("food");
+      expect(Object.keys(migrated.state.progress.words)).toEqual(["chan"]);
+      expect(migrated.state.progress.words.chan.state).toBe("mastered");
+    });
+
+    it("folds pre-zustand legacy keys into sparse v2 format", () => {
       window.localStorage.setItem(
         LEGACY_PROGRESS_STORAGE_KEY,
-        JSON.stringify(legacyProgress),
+        JSON.stringify({
+          words: {
+            chan: {
+              familiarity: 2,
+              exposureCount: 1,
+              lastRating: "known",
+              lastReviewedAt: "2026-01-01T00:00:00.000Z",
+              dueAt: "2026-01-04T00:00:00.000Z",
+            },
+          },
+          conversation: {},
+        }),
       );
       window.localStorage.setItem(
         LEGACY_SELECTION_STORAGE_KEY,
@@ -48,32 +120,13 @@ describe("study store", () => {
 
       migrateLegacyStudyState(window.localStorage);
 
-      expect(readPersistedState()).toEqual({
-        version: STUDY_STORAGE_VERSION,
-        state: {
-          mode: "conversation",
-          category: "directions",
-          progress: legacyProgress,
-        },
-      });
+      const migrated = readPersistedState();
+      expect(migrated.state.mode).toBe("conversation");
+      expect(migrated.state.category).toBe("directions");
+      expect(Object.keys(migrated.state.progress.words)).toEqual(["chan"]);
     });
 
-    it("drops a legacy category that does not belong to the legacy mode", () => {
-      window.localStorage.setItem(
-        LEGACY_SELECTION_STORAGE_KEY,
-        JSON.stringify({ mode: "conversation", category: "signs" }),
-      );
-
-      migrateLegacyStudyState(window.localStorage);
-
-      expect(readPersistedState().state).toEqual({
-        mode: "conversation",
-        category: "all",
-        progress: null,
-      });
-    });
-
-    it("ignores unreadable legacy values", () => {
+    it("ignores unreadable legacy JSON", () => {
       window.localStorage.setItem(LEGACY_PROGRESS_STORAGE_KEY, "{not json");
       window.localStorage.setItem(LEGACY_SELECTION_STORAGE_KEY, "{not json");
 
@@ -81,146 +134,74 @@ describe("study store", () => {
 
       expect(readPersistedState()).toBeNull();
     });
-
-    it("leaves an already migrated store entry untouched", () => {
-      const persisted = JSON.stringify({
-        version: STUDY_STORAGE_VERSION,
-        state: { mode: "words", category: "food", progress: null },
-      });
-
-      window.localStorage.setItem(STUDY_STORAGE_KEY, persisted);
-      window.localStorage.setItem(
-        LEGACY_PROGRESS_STORAGE_KEY,
-        JSON.stringify(legacyProgress),
-      );
-
-      migrateLegacyStudyState(window.localStorage);
-
-      expect(window.localStorage.getItem(STUDY_STORAGE_KEY)).toBe(persisted);
-    });
   });
 
-  describe("persistence", () => {
-    it("writes the selection and progress but not the ephemeral card state", () => {
-      const { setCategory, setCurrentItemId, setProgress, setRevealedCardKey } =
-        useStudyStore.getState().actions;
+  describe("domain actions", () => {
+    it("commits ratings immediately, supports undo, and re-inserts missed cards", () => {
+      const actions = useStudyStore.getState().actions;
+      const now = new Date("2026-03-11T10:00:00.000Z");
 
-      setCategory("food");
-      setProgress(legacyProgress);
-      setCurrentItemId("chan");
-      setRevealedCardKey("words:chan");
+      actions.ensureSession(decks, now);
+      expect(useStudyStore.getState().queue).toEqual(["chan", "baan"]);
 
-      expect(readPersistedState().state).toEqual({
-        mode: "words",
-        category: "food",
-        progress: legacyProgress,
-      });
+      actions.rateCurrentCard("again", decks, now);
+      expect(useStudyStore.getState().progress.words.chan?.state).toBe(
+        "learning",
+      );
+      // Missed card is re-inserted into the current session queue
+      expect(useStudyStore.getState().queue).toEqual(["baan", "chan"]);
+
+      actions.undoLastRating();
+      expect(useStudyStore.getState().progress.words.chan).toBeUndefined();
+      expect(useStudyStore.getState().queue).toEqual(["chan", "baan"]);
     });
 
-    it("does not rewrite storage when only the card state moves", () => {
-      const { setCurrentItemId, setProgress, setRevealedCardKey } =
-        useStudyStore.getState().actions;
-
-      setProgress(legacyProgress);
+    it("does not rewrite localStorage when only ephemeral reveal state moves", () => {
+      const actions = useStudyStore.getState().actions;
+      actions.ensureSession(decks);
 
       const setItemSpy = vi.spyOn(window.localStorage, "setItem");
-
-      setCurrentItemId("chan");
-      setRevealedCardKey("words:chan");
+      actions.revealCard();
 
       expect(setItemSpy).not.toHaveBeenCalled();
     });
 
-    it("restores a stored selection and progress on rehydrate", async () => {
-      window.localStorage.setItem(
-        STUDY_STORAGE_KEY,
-        JSON.stringify({
-          version: STUDY_STORAGE_VERSION,
-          state: {
-            mode: "conversation",
-            category: "greetings",
-            progress: legacyProgress,
-          },
-        }),
+    it("resets only the active mode when category is all", () => {
+      const actions = useStudyStore.getState().actions;
+      const now = new Date("2026-03-11T10:00:00.000Z");
+
+      actions.ensureSession(decks, now);
+      actions.rateCurrentCard("known", decks, now);
+      actions.selectMode("conversation", decks, now);
+      actions.rateCurrentCard("known", decks, now);
+
+      actions.resetActiveScope(decks, now);
+
+      expect(useStudyStore.getState().progress.conversation).toEqual({});
+      expect(useStudyStore.getState().progress.words.chan?.state).toBe(
+        "mastered",
       );
-
-      await useStudyStore.persist.rehydrate();
-
-      expect(useStudyStore.getState()).toMatchObject({
-        mode: "conversation",
-        category: "greetings",
-        progress: legacyProgress,
-      });
     });
 
-    it("rehydrates straight from the legacy keys", async () => {
-      window.localStorage.setItem(
-        LEGACY_PROGRESS_STORAGE_KEY,
-        JSON.stringify(legacyProgress),
+    it("exports and imports progress backups cleanly", () => {
+      const actions = useStudyStore.getState().actions;
+      const now = new Date("2026-03-11T10:00:00.000Z");
+
+      actions.ensureSession(decks, now);
+      actions.rateCurrentCard("known", decks, now);
+      actions.updatePreferences({ fontStyle: "loopless", playbackRate: 0.75 });
+
+      const exported = actions.exportProgressJson();
+      actions.resetActiveScope(decks, now);
+      expect(useStudyStore.getState().progress.words).toEqual({});
+
+      const result = actions.importProgressJson(exported, decks, now);
+      expect(result).toEqual({ ok: true });
+      expect(useStudyStore.getState().progress.words.chan?.state).toBe(
+        "mastered",
       );
-      window.localStorage.setItem(
-        LEGACY_SELECTION_STORAGE_KEY,
-        JSON.stringify({ mode: "conversation", category: "directions" }),
-      );
-
-      await useStudyStore.persist.rehydrate();
-
-      expect(useStudyStore.getState()).toMatchObject({
-        mode: "conversation",
-        category: "directions",
-        progress: legacyProgress,
-      });
-    });
-
-    it("falls back to the default mode when the stored mode is unknown", async () => {
-      window.localStorage.setItem(
-        STUDY_STORAGE_KEY,
-        JSON.stringify({
-          version: STUDY_STORAGE_VERSION,
-          state: { mode: "sentences", category: "signs" },
-        }),
-      );
-
-      await useStudyStore.persist.rehydrate();
-
-      expect(useStudyStore.getState()).toMatchObject({
-        mode: "words",
-        category: "signs",
-        progress: null,
-      });
-    });
-  });
-
-  describe("selection actions", () => {
-    it("keeps the category valid for the selected mode", () => {
-      const { setCategory, setMode } = useStudyStore.getState().actions;
-
-      setCategory("signs");
-      setMode("conversation");
-
-      expect(useStudyStore.getState().category).toBe("all");
-
-      setCategory("greetings");
-      setMode("words");
-
-      expect(useStudyStore.getState().category).toBe("all");
-    });
-
-    it("keeps a category shared by both modes across a mode switch", () => {
-      const { setCategory, setMode } = useStudyStore.getState().actions;
-
-      setCategory("time");
-      setMode("conversation");
-
-      expect(useStudyStore.getState().category).toBe("time");
-    });
-
-    it("ignores a category the current mode does not offer", () => {
-      const { setCategory } = useStudyStore.getState().actions;
-
-      setCategory("greetings");
-
-      expect(useStudyStore.getState().category).toBe("all");
+      expect(useStudyStore.getState().preferences.fontStyle).toBe("loopless");
+      expect(useStudyStore.getState().preferences.playbackRate).toBe(0.75);
     });
   });
 });

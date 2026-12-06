@@ -126,16 +126,40 @@ const COMPILED = PATTERNS.map(([src, meta]) => [
 export function segmentSyllables(thai) {
   const results = [];
   for (const chunk of thai.split(/[\s\u200b]+/).filter(Boolean)) {
-    // ์ (karan) silences the consonant it sits on; if that leaves two bare
-    // consonants after the nucleus, the trailing one is silent too (e.g. จันทร์).
-    let cleaned = chunk.replace(/[ๆ]/g, "").replace(THAI_KARAN_RE, "");
-    cleaned = cleaned.replace(THAI_DOUBLE_FINAL_RE, "$1$2");
+    // Track each character's original index in `chunk` so display slices retain
+    // tone marks, karan (์), silent finals, and ๆ without altering tone rules.
+    const kept = [];
+    const karanRanges = [];
+    for (const match of chunk.matchAll(THAI_KARAN_RE)) {
+      if (match.index !== undefined) {
+        karanRanges.push([match.index, match.index + match[0].length]);
+      }
+    }
+
+    const isDroppedKaran = (idx) =>
+      karanRanges.some(([start, end]) => idx >= start && idx < end);
+
+    for (let idx = 0; idx < chunk.length; idx += 1) {
+      const ch = chunk[idx];
+      if (ch === "ๆ" || isDroppedKaran(idx)) continue;
+      kept.push({ ch, origIdx: idx });
+    }
+
+    const keptText = kept.map((entry) => entry.ch).join("");
+    if (THAI_DOUBLE_FINAL_RE.test(keptText) && kept.length >= 3) {
+      kept.pop();
+    }
 
     const marks = [];
     let bare = "";
-    for (const ch of cleaned) {
-      if (TONE_NAMES[ch]) marks.push([bare.length, ch]);
-      else bare += ch;
+    const origIndexes = [];
+    for (const { ch, origIdx } of kept) {
+      if (TONE_NAMES[ch]) {
+        marks.push([bare.length, ch]);
+      } else {
+        bare += ch;
+        origIndexes.push(origIdx);
+      }
     }
 
     // Search all parses, preferring those that rely least on implied vowels.
@@ -177,11 +201,18 @@ export function segmentSyllables(thai) {
     const parsed = parse(0);
     const spans = parsed ? parsed.spans : [];
 
-    // re-attach tone marks
-    for (const span of spans) {
+    // Re-attach tone marks and map each span back to its original display slice.
+    for (let idx = 0; idx < spans.length; idx += 1) {
+      const span = spans[idx];
       span.marks = marks
         .filter(([pos]) => pos > span.start && pos <= span.end)
         .map(([, ch]) => ch);
+      const sliceStart = origIndexes[span.start] ?? 0;
+      const sliceEnd =
+        idx < spans.length - 1
+          ? (origIndexes[spans[idx + 1].start] ?? chunk.length)
+          : chunk.length;
+      span.displayText = chunk.slice(sliceStart, sliceEnd);
     }
     // อักษรนำ: a bare high/mid consonant lends its class to the next syllable
     // when that syllable starts with a low-class sonorant (e.g. สวัสดี, ขนม).
@@ -433,4 +464,74 @@ export function markTransliteration(thai, roman) {
     output[partIndex] = markSyllable(parts[partIndex], tones[toneIndex]);
   });
   return output.join("").normalize("NFC");
+}
+
+/**
+ * Produce structured per-syllable reading breakdowns for the UI.
+ * Preserves original Thai characters (including tone marks and silent karan)
+ * and marks irregular readings explicitly so learners never see misleading rules.
+ */
+export function analyzeSyllables(thai, transliteration) {
+  const spans = segmentSyllables(thai);
+  const irregularTones = IRREGULARS[thai];
+  const romanTokens = transliteration
+    .trim()
+    .split(/[\s-]+/)
+    .filter(Boolean);
+
+  if (irregularTones) {
+    const spansAlign = spans.length === irregularTones.length;
+    return irregularTones.map((tone, index) => {
+      const roman = romanTokens[index] ?? "";
+      if (!spansAlign) {
+        return {
+          thai: "",
+          roman,
+          tone,
+          irregular: true,
+        };
+      }
+
+      const span = spans[index];
+      const info = deriveTone(span);
+      const entry = {
+        thai: span.displayText ?? span.text,
+        roman,
+        tone,
+      };
+      if (info.tone !== tone) {
+        entry.irregular = true;
+      } else {
+        if (info.effClass) entry.consonantClass = info.effClass;
+        if (typeof info.live === "boolean") {
+          entry.ending = info.live ? "live" : "dead";
+        }
+        if (typeof info.longVowel === "boolean") {
+          entry.vowelLength = info.longVowel ? "long" : "short";
+        }
+        if (info.mark) entry.toneMark = info.mark;
+        if (span.inheritedClass) entry.inheritedClass = span.inheritedClass;
+      }
+      return entry;
+    });
+  }
+
+  return spans.map((span, index) => {
+    const info = deriveTone(span);
+    const entry = {
+      thai: span.displayText ?? span.text,
+      roman: romanTokens[index] ?? "",
+      tone: info.tone ?? "mid",
+    };
+    if (info.effClass) entry.consonantClass = info.effClass;
+    if (typeof info.live === "boolean") {
+      entry.ending = info.live ? "live" : "dead";
+    }
+    if (typeof info.longVowel === "boolean") {
+      entry.vowelLength = info.longVowel ? "long" : "short";
+    }
+    if (info.mark) entry.toneMark = info.mark;
+    if (span.inheritedClass) entry.inheritedClass = span.inheritedClass;
+    return entry;
+  });
 }

@@ -1,30 +1,70 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { KNOWN_FEEDBACK_DURATION_MS, StudyCard } from "./StudyCard";
+import type { StudyEntry } from "../types";
+import { StudyCard } from "./StudyCard";
+
+const sawatdiWord: StudyEntry = {
+  id: "sawatdi",
+  thai: "สวัสดี",
+  transliteration: "sà-wàt-di",
+  meaning: "hello",
+  note: "Standard Thai greeting.",
+  difficulty: 1,
+  tags: ["greeting"],
+};
+
+const khrapWord: StudyEntry = {
+  id: "khrap",
+  thai: "ครับ",
+  transliteration: "khráp",
+  meaning: "polite particle (male speaker)",
+  note: "Used at the end of polite sentences.",
+  difficulty: 1,
+  tags: ["politeness"],
+};
+
+const wordsById = new Map<string, StudyEntry>([
+  [sawatdiWord.id, sawatdiWord],
+  [khrapWord.id, khrapWord],
+]);
 
 describe("StudyCard", () => {
-  it("renders the active card details and primary actions", () => {
+  it("renders the active card details, interval previews, and primary actions", () => {
     render(
       <StudyCard
         item={{
           id: "conv-sawasdee-khrap",
           thai: "สวัสดีครับ",
-          transliteration: "sawatdi khrap",
+          transliteration: "sà-wàt-di khráp",
           meaning: "Hello. (male speaker)",
           note: "ครับ is the polite particle used by male speakers.",
           difficulty: 1,
           tags: ["greetings"],
+          tokens: [
+            { text: "สวัสดี", wordId: "sawatdi" },
+            { text: "ครับ", wordId: "khrap" },
+          ],
+          syllables: [
+            {
+              thai: "ส",
+              roman: "sà",
+              tone: "low",
+              consonantClass: "high",
+              ending: "dead",
+              vowelLength: "short",
+            },
+          ],
         }}
         mode="conversation"
         revealed={true}
+        wordsById={wordsById}
         onReveal={vi.fn()}
         onPlayRewardAudio={vi.fn()}
         onRate={vi.fn()}
       />,
     );
 
-    expect(screen.getByText("สวัสดีครับ")).toBeInTheDocument();
     expect(screen.getByText("Hello. (male speaker)")).toBeInTheDocument();
     expect(
       screen.getByText(/polite particle used by male speakers/i),
@@ -41,122 +81,71 @@ describe("StudyCard", () => {
       screen.getByRole("button", { name: "Rate as okay" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Mark as mastered" }),
+      screen.getByRole("button", { name: "Rate as easy" }),
     ).toBeInTheDocument();
-    expect(document.querySelector("audio")).toHaveAttribute(
-      "src",
-      "/audio/th/conversation/conv-sawasdee-khrap.opus",
+    expect(screen.getByTestId("study-card-thai")).toHaveTextContent(
+      "สวัสดีครับ",
     );
+    expect(
+      screen.getByRole("button", { name: "Word gloss for สวัสดี" }),
+    ).toBeInTheDocument();
   });
 
-  it("adds subtle word-boundary dividers for conversation cards", () => {
-    render(
-      <StudyCard
-        item={{
-          id: "conv-ton-ni-ki-mong",
-          thai: "ตอนนี้กี่โมง",
-          transliteration: "ton ni ki mong",
-          meaning: "What time is it now?",
-          note: "กี่โมง is the standard way to ask the time.",
-          difficulty: 1,
-          tags: ["time"],
-        }}
-        mode="conversation"
-        revealed={false}
-        onReveal={vi.fn()}
-        onPlayRewardAudio={vi.fn()}
-        onRate={vi.fn()}
-      />,
-    );
-
-    const thaiText = screen.getByTestId("study-card-thai");
-    const thaiTextContainer = thaiText.parentElement;
-
-    expect(thaiText).toHaveClass("conversation-thai-line");
-    expect(thaiTextContainer).toHaveClass("leading-[1.32]");
-    expect(thaiText).toHaveTextContent("ตอนนี้กี่โมง");
-    expect(thaiText.querySelectorAll(".conversation-thai-word")).toHaveLength(
-      3,
-    );
-  });
-
-  it("shows the full grading actions after the card is revealed", () => {
-    const onRate = vi.fn();
-
-    render(
-      <StudyCard
-        item={{
-          id: "chan",
-          thai: "ฉัน",
-          transliteration: "chàn",
-          meaning: "I; me",
-          note: "The final consonant makes an n ending.",
-          difficulty: 1,
-          tags: ["pronoun"],
-        }}
-        mode="words"
-        revealed={true}
-        onReveal={vi.fn()}
-        onPlayRewardAudio={vi.fn()}
-        onRate={onRate}
-      />,
-    );
-
-    expect(
-      screen.getByRole("button", { name: /rate as again/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /rate as okay/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: /mark as mastered/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /reveal/i }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("emits the again rating when the again action is used", async () => {
+  it("toggles precomputed syllable and tone breakdowns on reveal", async () => {
     const user = userEvent.setup();
-    const onRate = vi.fn();
 
     render(
       <StudyCard
         item={{
           id: "chan",
           thai: "ฉัน",
-          transliteration: "chàn",
+          transliteration: "chǎn",
           meaning: "I; me",
-          note: "The final consonant makes an n ending.",
+          note: "",
           difficulty: 1,
           tags: ["pronoun"],
+          syllables: [
+            {
+              thai: "ฉัน",
+              roman: "chǎn",
+              tone: "rising",
+              consonantClass: "high",
+              ending: "live",
+              vowelLength: "short",
+            },
+          ],
         }}
         mode="words"
         revealed={true}
         onReveal={vi.fn()}
         onPlayRewardAudio={vi.fn()}
-        onRate={onRate}
+        onRate={vi.fn()}
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /rate as again/i }));
+    expect(screen.queryByTestId("syllable-decode")).not.toBeInTheDocument();
 
-    expect(onRate).toHaveBeenCalledWith("again");
+    await user.click(screen.getByRole("button", { name: /decode syllables/i }));
+
+    const decode = screen.getByTestId("syllable-decode");
+    expect(decode).toHaveTextContent("Rising");
+    expect(decode).toHaveTextContent("high class · live");
   });
 
-  it("shows the known action before reveal", () => {
+  it("hides the Thai script before reveal in Listen drill mode", () => {
     render(
       <StudyCard
         item={{
           id: "chan",
           thai: "ฉัน",
-          transliteration: "chàn",
+          transliteration: "chǎn",
           meaning: "I; me",
-          note: "The final consonant makes an n ending.",
+          note: "",
           difficulty: 1,
           tags: ["pronoun"],
         }}
         mode="words"
+        drillMode="listen"
         revealed={false}
         onReveal={vi.fn()}
         onPlayRewardAudio={vi.fn()}
@@ -164,32 +153,33 @@ describe("StudyCard", () => {
       />,
     );
 
-    expect(screen.getByRole("button", { name: /reveal/i })).toBeInTheDocument();
+    expect(screen.queryByTestId("study-card-thai")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: /mark as mastered/i }),
+      screen.getByRole("button", { name: /listen to prompt/i }),
     ).toBeInTheDocument();
   });
 
-  it("supports keyboard drilling: space reveals, digits self-grade", async () => {
+  it("supports keyboard drilling: space reveals, digits self-grade, and Easy commits immediately", async () => {
     const user = userEvent.setup();
     const onReveal = vi.fn();
     const onRate = vi.fn();
+    const onPlayRewardAudio = vi.fn();
 
     const { rerender } = render(
       <StudyCard
         item={{
           id: "chan",
           thai: "ฉัน",
-          transliteration: "chàn",
+          transliteration: "chǎn",
           meaning: "I; me",
-          note: "The final consonant makes an n ending.",
+          note: "",
           difficulty: 1,
           tags: ["pronoun"],
         }}
         mode="words"
         revealed={false}
         onReveal={onReveal}
-        onPlayRewardAudio={vi.fn()}
+        onPlayRewardAudio={onPlayRewardAudio}
         onRate={onRate}
       />,
     );
@@ -202,16 +192,16 @@ describe("StudyCard", () => {
         item={{
           id: "chan",
           thai: "ฉัน",
-          transliteration: "chàn",
+          transliteration: "chǎn",
           meaning: "I; me",
-          note: "The final consonant makes an n ending.",
+          note: "",
           difficulty: 1,
           tags: ["pronoun"],
         }}
         mode="words"
         revealed={true}
         onReveal={onReveal}
-        onPlayRewardAudio={vi.fn()}
+        onPlayRewardAudio={onPlayRewardAudio}
         onRate={onRate}
       />,
     );
@@ -221,45 +211,9 @@ describe("StudyCard", () => {
 
     await user.keyboard("2");
     expect(onRate).toHaveBeenLastCalledWith("okay");
-  });
 
-  it("celebrates known ratings before advancing", async () => {
-    const user = userEvent.setup();
-    const onRate = vi.fn();
-    const onPlayRewardAudio = vi.fn();
-
-    render(
-      <StudyCard
-        item={{
-          id: "chan",
-          thai: "ฉัน",
-          transliteration: "chàn",
-          meaning: "I; me",
-          note: "The final consonant makes an n ending.",
-          difficulty: 1,
-          tags: ["pronoun"],
-        }}
-        mode="words"
-        revealed={false}
-        onReveal={vi.fn()}
-        onPlayRewardAudio={onPlayRewardAudio}
-        onRate={onRate}
-      />,
-    );
-
-    await user.click(screen.getByRole("button", { name: /mark as mastered/i }));
-
+    await user.keyboard("3");
     expect(onPlayRewardAudio).toHaveBeenCalledTimes(1);
-    expect(onRate).not.toHaveBeenCalled();
-    expect(screen.getByTestId("study-card-thai")).toHaveClass(
-      "animate-known-word-pulse",
-    );
-    expect(screen.getByText("ฉัน").parentElement).toHaveClass(
-      "text-emerald-600",
-    );
-
-    await waitFor(() => expect(onRate).toHaveBeenCalledWith("known"), {
-      timeout: KNOWN_FEEDBACK_DURATION_MS + 300,
-    });
+    expect(onRate).toHaveBeenLastCalledWith("known");
   });
 });

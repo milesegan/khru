@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+
+import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { analyzeSyllables } from "./thai-tone.mjs";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const repoRoot = path.resolve(__dirname, "..");
+
+export const WORDS_JSON_PATH = path.join(repoRoot, "src/data/words.json");
+export const CONVERSATION_JSON_PATH = path.join(
+  repoRoot,
+  "src/data/conversation.json",
+);
+export const AUDIO_MANIFEST_PATH = path.join(
+  repoRoot,
+  "src/data/audio-manifest.json",
+);
+const AUDIO_ROOT = path.join(repoRoot, "public/audio");
+
+/**
+ * Tokenize a Thai conversation sentence into word spans and link matching
+ * spans to entries in the words deck. Uses Intl.Segmenter for Thai word
+ * boundaries, then greedily merges adjacent segments that form a known
+ * compound word in the vocabulary deck.
+ */
+export function tokenizeConversation(thai, wordByThai) {
+  const segmenter = new Intl.Segmenter("th", { granularity: "word" });
+  const baseWords = Array.from(segmenter.segment(thai))
+    .filter((segment) => segment.isWordLike !== false)
+    .map((segment) => segment.segment.trim())
+    .filter(Boolean);
+
+  if (baseWords.length === 0) {
+    const wordId = wordByThai.get(thai);
+    return [wordId ? { text: thai, wordId } : { text: thai }];
+  }
+
+  const tokens = [];
+  let index = 0;
+
+  while (index < baseWords.length) {
+    let matchedLen = 0;
+    let matchedText = "";
+    let matchedWordId;
+
+    const maxSpan = Math.min(4, baseWords.length - index);
+    for (let spanLen = maxSpan; spanLen >= 1; spanLen -= 1) {
+      const candidate = baseWords.slice(index, index + spanLen).join("");
+      const wordId = wordByThai.get(candidate);
+      if (wordId) {
+        matchedLen = spanLen;
+        matchedText = candidate;
+        matchedWordId = wordId;
+        break;
+      }
+    }
+
+    if (matchedLen > 0) {
+      tokens.push({ text: matchedText, wordId: matchedWordId });
+      index += matchedLen;
+    } else {
+      tokens.push({ text: baseWords[index] });
+      index += 1;
+    }
+  }
+
+  return tokens;
+}
+
+async function hashDirectoryOpusFiles(dirPath) {
+  let entries;
+  try {
+    entries = await fs.readdir(dirPath);
+  } catch (error) {
+    if (error && typeof error === "object" && error.code === "ENOENT") {
+      return {};
+    }
+    throw error;
+  }
+
+  const opusFiles = entries.filter((name) => name.endsWith(".opus")).sort();
+  const hashes = {};
+
+  for (const fileName of opusFiles) {
+    const id = fileName.slice(0, -".opus".length);
+    const contents = await fs.readFile(path.join(dirPath, fileName));
+    hashes[id] = crypto
+      .createHash("sha256")
+      .update(contents)
+      .digest("hex")
+      .slice(0, 8);
+  }
+
+  return hashes;
+}
+
+export async function writeAudioManifest() {
+  const [words, conversation, ui] = await Promise.all([
+    hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/words")),
+    hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/conversation")),
+    hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "ui")),
+  ]);
+
+  const manifest = { words, conversation, ui };
+  await fs.writeFile(
+    AUDIO_MANIFEST_PATH,
+    `${JSON.stringify(manifest, null, 2)}\n`,
+    "utf8",
+  );
+  return manifest;
+}
+
+export function buildWordLookup(words) {
+  const wordByThai = new Map();
+  // Prefer lower-difficulty / earlier entries when a Thai spelling has homographs.
+  const sorted = [...words].sort((a, b) => a.difficulty - b.difficulty);
+  for (const item of sorted) {
+    if (!wordByThai.has(item.thai)) {
+      wordByThai.set(item.thai, item.id);
+    }
+  }
+  return wordByThai;
+}
+
+export async function enrichDeckJsonFiles() {
+  const rawWords = JSON.parse(await fs.readFile(WORDS_JSON_PATH, "utf8"));
+  const rawConversation = JSON.parse(
+    await fs.readFile(CONVERSATION_JSON_PATH, "utf8"),
+  );
+
+  const wordByThai = buildWordLookup(rawWords);
+
+  const enrichedWords = rawWords.map((item) => ({
+    id: item.id,
+    thai: item.thai,
+    transliteration: item.transliteration,
+    meaning: item.meaning,
+    note: item.note,
+    difficulty: item.difficulty,
+    tags: item.tags,
+    syllables: analyzeSyllables(item.thai, item.transliteration),
+  }));
+
+  const enrichedConversation = rawConversation.map((item) => ({
+    id: item.id,
+    thai: item.thai,
+    transliteration: item.transliteration,
+    meaning: item.meaning,
+    note: item.note,
+    difficulty: item.difficulty,
+    tags: item.tags,
+    syllables: analyzeSyllables(item.thai, item.transliteration),
+    tokens: tokenizeConversation(item.thai, wordByThai),
+  }));
+
+  await fs.writeFile(
+    WORDS_JSON_PATH,
+    `${JSON.stringify(enrichedWords, null, 2)}\n`,
+    "utf8",
+  );
+  await fs.writeFile(
+    CONVERSATION_JSON_PATH,
+    `${JSON.stringify(enrichedConversation, null, 2)}\n`,
+    "utf8",
+  );
+
+  return {
+    wordsCount: enrichedWords.length,
+    conversationCount: enrichedConversation.length,
+  };
+}
+
+async function main() {
+  const args = new Set(process.argv.slice(2));
+  const manifestOnly = args.has("--manifest-only");
+
+  if (!manifestOnly) {
+    const { wordsCount, conversationCount } = await enrichDeckJsonFiles();
+    console.log(
+      `Enriched ${wordsCount} words and ${conversationCount} conversation entries.`,
+    );
+  }
+
+  const manifest = await writeAudioManifest();
+  console.log(
+    `Wrote audio manifest: words=${Object.keys(manifest.words).length}, conversation=${Object.keys(manifest.conversation).length}, ui=${Object.keys(manifest.ui).length}`,
+  );
+}
+
+if (process.argv[1] === __filename) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}

@@ -1,6 +1,7 @@
 import { cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 import { afterEach, vi } from "vitest";
+import { audioController } from "../lib/audio";
 import { createInitialStudyState, useStudyStore } from "../state/study";
 
 Object.defineProperty(HTMLMediaElement.prototype, "play", {
@@ -19,6 +20,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.mocked(HTMLMediaElement.prototype.play).mockClear();
   vi.mocked(HTMLMediaElement.prototype.pause).mockClear();
+  audioController.resetForTesting();
   cleanup();
   // The zustand store is a module singleton, so drop both its in-memory and
   // persisted state once components are unmounted to keep cases isolated.

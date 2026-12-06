@@ -1,73 +1,171 @@
-import { LuChevronDown } from "react-icons/lu";
-import { STUDY_MODE_OPTIONS } from "../lib/study";
-import type { StudyCategory, StudyMode } from "../types";
+import { LuChevronDown, LuHeadphones, LuBookOpen } from "react-icons/lu";
+import { STUDY_MODE_OPTIONS, type StudyCategoryOption } from "../lib/study";
+import type { DrillMode, StudyCategory, StudyMode } from "../types";
+
+export type CategoryProgressBadge = {
+  mastered: number;
+  total: number;
+};
 
 type StudyControlsProps = {
   mode: StudyMode;
   category: StudyCategory;
-  categoryOptions: { value: StudyCategory; label: string }[];
+  drillMode?: DrillMode;
+  categoryOptions: StudyCategoryOption[];
+  categoryCounts?: Partial<Record<StudyCategory, CategoryProgressBadge>>;
   onModeChange: (mode: StudyMode) => void;
   onCategoryChange: (category: StudyCategory) => void;
+  onDrillModeChange?: (drillMode: DrillMode) => void;
 };
 
+function formatOptionLabel(
+  option: StudyCategoryOption,
+  counts?: CategoryProgressBadge,
+) {
+  if (!counts) {
+    return option.label;
+  }
+  return `${option.label} (${counts.mastered}/${counts.total})`;
+}
+
 /**
- * Collects the filtering controls that shape which words appear in the study queue.
+ * Collects the mode, category, and drill-direction controls that shape the session queue.
  */
 export function StudyControls({
   mode,
   category,
+  drillMode = "read",
   categoryOptions,
+  categoryCounts,
   onModeChange,
   onCategoryChange,
+  onDrillModeChange,
 }: StudyControlsProps) {
-  const labelClassName =
-    "grid min-w-0 gap-1 text-[0.65rem] uppercase tracking-[0.18em] text-muted";
-  const inputClassName =
-    "w-full cursor-pointer appearance-none rounded-none border-0 border-b-2 border-edge bg-transparent px-0 py-1 pr-6 text-base normal-case tracking-normal text-ink transition-colors duration-200 outline-none focus:border-accent";
-  const chevronClassName =
-    "pointer-events-none absolute right-0 bottom-2 h-4 w-4 text-muted";
+  const allOptions = categoryOptions.filter((option) => !option.group);
+  const ageOptions = categoryOptions.filter((option) => option.group === "age");
+  const topicOptions = categoryOptions.filter(
+    (option) => option.group === "topic",
+  );
 
   return (
-    <>
-      <label className={labelClassName}>
-        <span>Mode</span>
-        <div className="relative">
-          <select
-            className={inputClassName}
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end gap-4 sm:gap-6">
+        <div className="grid gap-1">
+          <span className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+            Deck
+          </span>
+          <div
+            role="group"
             aria-label="Study mode"
-            value={mode}
-            onChange={(event) => onModeChange(event.target.value as StudyMode)}
+            className="inline-flex rounded-full border border-edge/80 bg-surface p-0.5"
           >
-            {STUDY_MODE_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <LuChevronDown aria-hidden="true" className={chevronClassName} />
+            {STUDY_MODE_OPTIONS.map((option) => {
+              const active = option.value === mode;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onModeChange(option.value)}
+                  className={`rounded-full px-3.5 py-1 text-sm font-medium transition-colors duration-150 ${
+                    active ? "bg-ink text-paper" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </label>
 
-      <label className={labelClassName}>
-        <span>Category</span>
-        <div className="relative">
-          <select
-            className={inputClassName}
-            aria-label="Study category"
-            value={category}
-            onChange={(event) =>
-              onCategoryChange(event.target.value as StudyCategory)
-            }
+        <label className="grid min-w-[12.5rem] gap-1 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+          <span>Category</span>
+          <div className="relative">
+            <select
+              className="w-full cursor-pointer appearance-none rounded-none border-0 border-b-2 border-edge bg-transparent px-0 py-1 pr-6 text-base font-normal normal-case tracking-normal text-ink transition-colors duration-200 outline-none focus:border-accent"
+              aria-label="Study category"
+              value={category}
+              onChange={(event) =>
+                onCategoryChange(event.target.value as StudyCategory)
+              }
+            >
+              {allOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {formatOptionLabel(option, categoryCounts?.[option.value])}
+                </option>
+              ))}
+              {ageOptions.length > 0 && (
+                <optgroup label="Age levels">
+                  {ageOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {formatOptionLabel(
+                        option,
+                        categoryCounts?.[option.value],
+                      )}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {topicOptions.length > 0 && (
+                <optgroup label="Topics">
+                  {topicOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {formatOptionLabel(
+                        option,
+                        categoryCounts?.[option.value],
+                      )}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+            <LuChevronDown
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-2 h-4 w-4 text-muted"
+            />
+          </div>
+        </label>
+      </div>
+
+      {onDrillModeChange && (
+        <div className="grid gap-1">
+          <span className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+            Drill
+          </span>
+          <div
+            role="group"
+            aria-label="Drill direction"
+            className="inline-flex rounded-full border border-edge/80 bg-surface p-0.5"
           >
-            {categoryOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <LuChevronDown aria-hidden="true" className={chevronClassName} />
+            <button
+              type="button"
+              aria-pressed={drillMode === "read"}
+              onClick={() => onDrillModeChange("read")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                drillMode === "read"
+                  ? "bg-ink text-paper"
+                  : "text-muted hover:text-ink"
+              }`}
+            >
+              <LuBookOpen aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Read</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={drillMode === "listen"}
+              onClick={() => onDrillModeChange("listen")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+                drillMode === "listen"
+                  ? "bg-ink text-paper"
+                  : "text-muted hover:text-ink"
+              }`}
+            >
+              <LuHeadphones aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Listen</span>
+            </button>
+          </div>
         </div>
-      </label>
-    </>
+      )}
+    </div>
   );
 }

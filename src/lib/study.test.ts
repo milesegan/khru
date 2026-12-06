@@ -1,13 +1,17 @@
 import { describe, expect, it } from "vitest";
 import {
   applyRating,
-  countKnownItems,
-  createInitialProgress,
-  getDueStudyItems,
-  getStudyItems,
-  isKnownItem,
+  buildSessionQueue,
+  createEmptyProgress,
+  formatIntervalLabel,
+  getCategorySummary,
+  isDueEntry,
+  isMasteredEntry,
   matchesCategory,
+  migrateProgressToSparse,
   resetProgressForItemIds,
+  searchStudyItems,
+  setCardSuspended,
 } from "./study";
 import type { StudyDecks, StudyEntry } from "../types";
 
@@ -16,7 +20,7 @@ const decks: StudyDecks = {
     {
       id: "chan",
       thai: "ฉัน",
-      transliteration: "chàn",
+      transliteration: "chǎn",
       meaning: "I; me",
       note: "Test note",
       difficulty: 1,
@@ -28,7 +32,7 @@ const decks: StudyDecks = {
       transliteration: "bâan",
       meaning: "house",
       note: "Test note",
-      difficulty: 1,
+      difficulty: 2,
       tags: ["place"],
     },
     {
@@ -37,7 +41,7 @@ const decks: StudyDecks = {
       transliteration: "pòet",
       meaning: "open",
       note: "Test note",
-      difficulty: 1,
+      difficulty: 3,
       tags: ["sign"],
     },
   ],
@@ -45,7 +49,7 @@ const decks: StudyDecks = {
     {
       id: "conv-sawasdee",
       thai: "สวัสดีครับ",
-      transliteration: "sawatdi khrap",
+      transliteration: "sà-wàt-di khráp",
       meaning: "Hello.",
       note: "Test note",
       difficulty: 1,
@@ -54,82 +58,113 @@ const decks: StudyDecks = {
     {
       id: "conv-ton-ni-ki-mong",
       thai: "ตอนนี้กี่โมง",
-      transliteration: "ton ni ki mong",
+      transliteration: "ton ní kìi mong",
       meaning: "What time is it now?",
       note: "Test note",
-      difficulty: 1,
+      difficulty: 2,
       tags: ["time"],
     },
   ],
 };
 
 describe("study helpers", () => {
-  it("creates progress for every item in both modes", () => {
-    const progress = createInitialProgress(decks);
+  it("stores progress sparsely with only reviewed items", () => {
+    const empty = createEmptyProgress();
+    expect(empty).toEqual({ words: {}, conversation: {} });
 
-    expect(Object.keys(progress.words)).toEqual(["chan", "baan", "poet"]);
-    expect(Object.keys(progress.conversation)).toEqual([
-      "conv-sawasdee",
-      "conv-ton-ni-ki-mong",
-    ]);
-    expect(progress.words.chan.familiarity).toBe(0);
-    expect(progress.conversation["conv-sawasdee"].familiarity).toBe(0);
+    const now = new Date("2026-03-11T10:00:00.000Z");
+    const afterRate = applyRating(empty, "words", "chan", "okay", now);
+
+    expect(Object.keys(afterRate.words)).toEqual(["chan"]);
+    expect(Object.keys(afterRate.conversation)).toEqual([]);
   });
 
-  it("keeps failed word cards due sooner than known word cards", () => {
-    const start = createInitialProgress(decks);
+  it("schedules Easy/known cards for future spaced review instead of hiding them forever", () => {
     const now = new Date("2026-03-11T10:00:00.000Z");
-
-    const afterKnown = applyRating(start, "words", "chan", "known", now);
-    const afterAgain = applyRating(afterKnown, "words", "baan", "again", now);
-    const queue = getDueStudyItems(
-      decks.words,
-      afterAgain,
+    const afterKnown = applyRating(
+      createEmptyProgress(),
       "words",
-      new Date("2026-03-11T10:06:00.000Z"),
+      "chan",
+      "known",
+      now,
     );
 
-    expect(queue.map((item) => item.id)).toEqual(["poet", "baan"]);
+    expect(isMasteredEntry(afterKnown.words.chan)).toBe(true);
+    expect(isDueEntry(afterKnown.words.chan, now)).toBe(false);
+
+    // Not due immediately
+    expect(
+      buildSessionQueue(decks.words, afterKnown, "words", "all", {
+        now,
+        random: () => 0.999,
+      }),
+    ).not.toContain("chan");
+
+    // Returns to the queue once its 4-day interval elapses
+    const fiveDaysLater = new Date("2026-03-16T10:00:00.000Z");
+    expect(isDueEntry(afterKnown.words.chan, fiveDaysLater)).toBe(true);
+    expect(
+      buildSessionQueue(decks.words, afterKnown, "words", "all", {
+        now: fiveDaysLater,
+        random: () => 0.999,
+      })[0],
+    ).toBe("chan");
   });
 
-  it("searches across Thai, transliteration, and meaning", () => {
-    const progress = createInitialProgress(decks);
+  it("introduces unseen cards progressively by difficulty", () => {
+    const queue = buildSessionQueue(
+      [...decks.words].reverse(),
+      createEmptyProgress(),
+      "words",
+      "all",
+      { random: () => 0.5 },
+    );
 
+    expect(queue).toEqual(["chan", "baan", "poet"]);
+  });
+
+  it("grows review intervals on repeated okay ratings and formats preview labels", () => {
+    const t0 = new Date("2026-03-11T10:00:00.000Z");
+    expect(formatIntervalLabel(undefined, "again")).toBe("5m");
+    expect(formatIntervalLabel(undefined, "okay")).toBe("12h");
+    expect(formatIntervalLabel(undefined, "known")).toBe("4d");
+
+    const p1 = applyRating(createEmptyProgress(), "words", "chan", "okay", t0);
+    expect(p1.words.chan.intervalDays).toBe(0.5);
+    expect(p1.words.chan.state).toBe("review");
+
+    const p2 = applyRating(
+      p1,
+      "words",
+      "chan",
+      "okay",
+      new Date("2026-03-12T10:00:00.000Z"),
+    );
+    expect(p2.words.chan.intervalDays).toBe(2);
+
+    const p3 = applyRating(
+      p2,
+      "words",
+      "chan",
+      "okay",
+      new Date("2026-03-14T10:00:00.000Z"),
+    );
+    expect(p3.words.chan.intervalDays).toBeGreaterThanOrEqual(5);
+  });
+
+  it("supports diacritic-insensitive search across Thai, transliteration, and meaning", () => {
     expect(
-      getDueStudyItems(
-        decks.conversation,
-        progress,
-        "conversation",
-        new Date(),
-        "Hello",
-      ).map((item) => item.id),
+      searchStudyItems(decks.conversation, "Hello").map((i) => i.id),
     ).toEqual(["conv-sawasdee"]);
-    expect(
-      getDueStudyItems(
-        decks.conversation,
-        progress,
-        "conversation",
-        new Date(),
-        "ton ni",
-      ).map((item) => item.id),
-    ).toEqual(["conv-ton-ni-ki-mong"]);
-    expect(
-      getDueStudyItems(decks.words, progress, "words", new Date(), "chàn").map(
-        (item) => item.id,
-      ),
-    ).toEqual(["chan"]);
-    // The stored reading carries tone marks, so an unaccented query has to
-    // match it: that is what lets a single marked field serve search too.
-    expect(
-      getDueStudyItems(decks.words, progress, "words", new Date(), "chan").map(
-        (item) => item.id,
-      ),
-    ).toEqual(["chan"]);
-    expect(
-      getDueStudyItems(decks.words, progress, "words", new Date(), "ฉัน").map(
-        (item) => item.id,
-      ),
-    ).toEqual(["chan"]);
+    expect(searchStudyItems(decks.words, "chan").map((i) => i.id)).toEqual([
+      "chan",
+    ]);
+    expect(searchStudyItems(decks.words, "chǎn").map((i) => i.id)).toEqual([
+      "chan",
+    ]);
+    expect(searchStudyItems(decks.words, "ฉัน").map((i) => i.id)).toEqual([
+      "chan",
+    ]);
   });
 
   it("matches conversation categories against the active mode config", () => {
@@ -142,100 +177,101 @@ describe("study helpers", () => {
     expect(matchesCategory(timeQuestion, "conversation", "signs")).toBe(false);
   });
 
-  it("randomizes cards that share the same priority", () => {
-    const progress = createInitialProgress({
-      ...decks,
-      words: decks.words.slice(0, 2),
-    });
-    const randomValues = [0.0];
-    let index = 0;
-
-    const queue = getDueStudyItems(
-      decks.words.slice(0, 2),
-      progress,
-      "words",
-      new Date(),
-      "",
-      "all",
-      () => randomValues[index++] ?? 0,
-    );
-
-    expect(queue.map((item) => item.id)).toEqual(["baan", "chan"]);
-  });
-
-  it("keeps future unknown cards in the rotation after due cards run out", () => {
+  it("includes upcoming cards only when practiceAhead is enabled", () => {
     const now = new Date("2026-03-11T10:00:00.000Z");
+    const singleDeck = [decks.words[0]];
     const progress = applyRating(
-      createInitialProgress({
-        ...decks,
-        words: decks.words.slice(0, 2),
-      }),
+      createEmptyProgress(),
       "words",
       "chan",
       "okay",
       now,
     );
 
-    const queue = getStudyItems(
-      decks.words.slice(0, 2),
-      progress,
-      "words",
-      now,
-      "",
-      "all",
-      () => 0.999,
-    );
-
-    expect(queue.map((item) => item.id)).toEqual(["baan", "chan"]);
-  });
-
-  it("does not treat repeated okay ratings as known", () => {
-    const now = new Date("2026-03-11T10:00:00.000Z");
-    const afterFirstOkay = applyRating(
-      createInitialProgress(decks),
-      "words",
-      "chan",
-      "okay",
-      now,
-    );
-    const afterSecondOkay = applyRating(
-      afterFirstOkay,
-      "words",
-      "chan",
-      "okay",
-      new Date("2026-03-11T22:00:00.000Z"),
-    );
-
-    expect(isKnownItem(afterSecondOkay, "words", "chan")).toBe(false);
-    expect(countKnownItems(afterSecondOkay, "words")).toBe(0);
-  });
-
-  it("resets only the selected mode slice", () => {
-    const now = new Date("2026-03-11T10:00:00.000Z");
-    const afterWordKnown = applyRating(
-      createInitialProgress(decks),
-      "words",
-      "chan",
-      "known",
-      now,
-    );
-    const afterConversationKnown = applyRating(
-      afterWordKnown,
-      "conversation",
-      "conv-sawasdee",
-      "known",
-      now,
-    );
-
-    const resetConversation = resetProgressForItemIds(
-      afterConversationKnown,
-      "conversation",
-      ["conv-sawasdee"],
-    );
-
-    expect(resetConversation.words.chan.lastRating).toBe("known");
     expect(
-      resetConversation.conversation["conv-sawasdee"].lastRating,
-    ).toBeNull();
+      buildSessionQueue(singleDeck, progress, "words", "all", { now }),
+    ).toEqual([]);
+    expect(
+      buildSessionQueue(singleDeck, progress, "words", "all", {
+        now,
+        practiceAhead: true,
+      }),
+    ).toEqual(["chan"]);
+  });
+
+  it("excludes suspended cards from the queue and reports category summaries", () => {
+    const now = new Date("2026-03-11T10:00:00.000Z");
+    const rated = applyRating(
+      createEmptyProgress(),
+      "words",
+      "chan",
+      "known",
+      now,
+    );
+    const suspended = setCardSuspended(rated, "words", "baan", true);
+
+    expect(
+      buildSessionQueue(decks.words, suspended, "words", "all", { now }),
+    ).toEqual(["poet"]);
+
+    const summary = getCategorySummary(
+      decks.words,
+      suspended,
+      "words",
+      "all",
+      now,
+    );
+    expect(summary).toMatchObject({
+      total: 3,
+      mastered: 1,
+      newCount: 1,
+      suspended: 1,
+      due: 0,
+      reviewed: 2,
+    });
+  });
+
+  it("resets only the requested ids in the active mode", () => {
+    const now = new Date("2026-03-11T10:00:00.000Z");
+    const p1 = applyRating(
+      createEmptyProgress(),
+      "words",
+      "chan",
+      "known",
+      now,
+    );
+    const p2 = applyRating(p1, "conversation", "conv-sawasdee", "known", now);
+
+    const afterReset = resetProgressForItemIds(p2, "conversation", [
+      "conv-sawasdee",
+    ]);
+
+    expect(afterReset.words.chan?.state).toBe("mastered");
+    expect(afterReset.conversation["conv-sawasdee"]).toBeUndefined();
+  });
+
+  it("migrates legacy dense progress into sparse SRS entries", () => {
+    const sparse = migrateProgressToSparse({
+      words: {
+        chan: {
+          familiarity: 2,
+          exposureCount: 2,
+          lastRating: "known",
+          lastReviewedAt: "2026-01-01T00:00:00.000Z",
+          dueAt: "2026-01-04T00:00:00.000Z",
+        },
+        baan: {
+          familiarity: 0,
+          exposureCount: 0,
+          lastRating: null,
+          lastReviewedAt: null,
+          dueAt: null,
+        },
+      },
+      conversation: {},
+    });
+
+    expect(Object.keys(sparse.words)).toEqual(["chan"]);
+    expect(sparse.words.chan.state).toBe("mastered");
   });
 });
