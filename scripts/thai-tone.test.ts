@@ -54,6 +54,14 @@ const KNOWN_TONES: [string, string][] = [
   ["ต่ำ", "low"],
   ["หนัก", "low"],
   ["เบา", "mid"],
+  ["เกลียด", "low"],
+  ["เกือบ", "low"],
+  ["เลือก", "falling"],
+  ["เรียก", "falling"],
+  ["เงียบ", "falling"],
+  ["เครียด", "falling"],
+  ["หิว", "rising"],
+  ["เห็น", "rising"],
 ];
 
 /**
@@ -87,6 +95,20 @@ describe("thai-tone", () => {
       "low",
       "low",
       "mid",
+    ]);
+
+    const khanom = segmentSyllables("ขนม");
+    expect(khanom.map((span) => span.text)).toEqual(["ข", "นม"]);
+    expect(khanom.map((span) => deriveTone(span).tone)).toEqual([
+      "low",
+      "rising",
+    ]);
+
+    const thanon = segmentSyllables("ถนน");
+    expect(thanon.map((span) => span.text)).toEqual(["ถ", "นน"]);
+    expect(thanon.map((span) => deriveTone(span).tone)).toEqual([
+      "low",
+      "rising",
     ]);
   });
 

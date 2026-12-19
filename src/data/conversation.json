@@ -152,7 +152,8 @@
     ],
     "tokens": [
       {
-        "text": "สบาย"
+        "text": "สบาย",
+        "wordId": "sabaai"
       },
       {
         "text": "ดี",
@@ -212,7 +213,8 @@
         "wordId": "chan"
       },
       {
-        "text": "สบาย"
+        "text": "สบาย",
+        "wordId": "sabaai"
       },
       {
         "text": "ดี",
@@ -273,54 +275,12 @@
         "text": "พบ"
       },
       {
-        "text": "กัน"
+        "text": "กัน",
+        "wordId": "kan"
       },
       {
         "text": "ใหม่",
         "wordId": "mai"
-      }
-    ]
-  },
-  {
-    "id": "conv-ratri-sawat",
-    "thai": "ราตรีสวัสดิ์",
-    "transliteration": "ra-tri sà-wàt",
-    "meaning": "Good night.",
-    "note": "This is a more formal night-time goodbye.",
-    "difficulty": 2,
-    "tags": ["greetings"],
-    "syllables": [
-      {
-        "thai": "",
-        "roman": "ra",
-        "tone": "mid",
-        "irregular": true
-      },
-      {
-        "thai": "",
-        "roman": "tri",
-        "tone": "mid",
-        "irregular": true
-      },
-      {
-        "thai": "",
-        "roman": "sà",
-        "tone": "low",
-        "irregular": true
-      },
-      {
-        "thai": "",
-        "roman": "wàt",
-        "tone": "low",
-        "irregular": true
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ราตรี"
-      },
-      {
-        "text": "สวัสดิ์"
       }
     ]
   },
@@ -382,77 +342,12 @@
         "wordId": "sawatdi"
       },
       {
-        "text": "ตอน"
+        "text": "ตอน",
+        "wordId": "ton"
       },
       {
         "text": "เช้า",
         "wordId": "chao"
-      }
-    ]
-  },
-  {
-    "id": "conv-sawatdi-ton-bai",
-    "thai": "สวัสดีตอนบ่าย",
-    "transliteration": "sà-wàt-di ton bài",
-    "meaning": "Good afternoon.",
-    "note": "ตอนบ่าย means in the afternoon.",
-    "difficulty": 1,
-    "tags": ["greetings"],
-    "syllables": [
-      {
-        "thai": "ส",
-        "roman": "sà",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "วัส",
-        "roman": "wàt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short",
-        "inheritedClass": "high"
-      },
-      {
-        "thai": "ดี",
-        "roman": "di",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ตอน",
-        "roman": "ton",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "บ่าย",
-        "roman": "bài",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "สวัสดี",
-        "wordId": "sawatdi"
-      },
-      {
-        "text": "ตอน"
-      },
-      {
-        "text": "บ่าย",
-        "wordId": "bai"
       }
     ]
   },
@@ -522,10 +417,12 @@
         "wordId": "joe"
       },
       {
-        "text": "กัน"
+        "text": "กัน",
+        "wordId": "kan"
       },
       {
-        "text": "นาน"
+        "text": "นาน",
+        "wordId": "naan"
       }
     ]
   },
@@ -601,7 +498,8 @@
         "wordId": "nii-this"
       },
       {
-        "text": "เป็น"
+        "text": "เป็น",
+        "wordId": "pen-be"
       },
       {
         "text": "อย่างไร",
@@ -610,82 +508,6 @@
       {
         "text": "บ้าง",
         "wordId": "bang"
-      }
-    ]
-  },
-  {
-    "id": "conv-chan-sabai-di-khop-khun",
-    "thai": "ฉันสบายดี ขอบคุณ",
-    "transliteration": "chǎn sà-bai di khòp khun",
-    "meaning": "I am fine, thank you.",
-    "note": "This is a natural polite answer after someone asks how you are.",
-    "difficulty": 1,
-    "tags": ["greetings"],
-    "syllables": [
-      {
-        "thai": "ฉัน",
-        "roman": "chǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ส",
-        "roman": "sà",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "บาย",
-        "roman": "bai",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ดี",
-        "roman": "di",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ขอบ",
-        "roman": "khòp",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "คุณ",
-        "roman": "khun",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ฉัน",
-        "wordId": "chan"
-      },
-      {
-        "text": "สบาย"
-      },
-      {
-        "text": "ดี",
-        "wordId": "dii"
-      },
-      {
-        "text": "ขอบคุณ",
-        "wordId": "khopkhun"
       }
     ]
   },
@@ -739,48 +561,12 @@
         "wordId": "joe"
       },
       {
-        "text": "กัน"
+        "text": "กัน",
+        "wordId": "kan"
       },
       {
         "text": "พรุ่งนี้",
         "wordId": "phrung-nii"
-      }
-    ]
-  },
-  {
-    "id": "conv-la-kon",
-    "thai": "ลาก่อน",
-    "transliteration": "la kòn",
-    "meaning": "Goodbye.",
-    "note": "This is a direct goodbye and can sound more final than แล้วพบกันใหม่.",
-    "difficulty": 2,
-    "tags": ["greetings"],
-    "syllables": [
-      {
-        "thai": "ลา",
-        "roman": "la",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ก่อน",
-        "roman": "kòn",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ลา"
-      },
-      {
-        "text": "ก่อน",
-        "wordId": "gon-before"
       }
     ]
   },
@@ -832,10 +618,12 @@
         "text": "ค่อย"
       },
       {
-        "text": "คุย"
+        "text": "คุย",
+        "wordId": "khui"
       },
       {
-        "text": "กัน"
+        "text": "กัน",
+        "wordId": "kan"
       },
       {
         "text": "นะ",
@@ -958,11 +746,8 @@
     ],
     "tokens": [
       {
-        "text": "ไม่",
-        "wordId": "mai-not"
-      },
-      {
-        "text": "เป็นไร"
+        "text": "ไม่เป็นไร",
+        "wordId": "mai-pen-rai"
       }
     ]
   },
@@ -996,63 +781,6 @@
       {
         "text": "ขอโทษ",
         "wordId": "khothot"
-      }
-    ]
-  },
-  {
-    "id": "conv-karuna-phut-cha-cha",
-    "thai": "กรุณาพูดช้าๆ",
-    "transliteration": "kàruna phut châ chá",
-    "meaning": "Please speak slowly.",
-    "note": "กรุณา is a formal way to say please in requests.",
-    "difficulty": 3,
-    "tags": ["courtesy"],
-    "syllables": [
-      {
-        "thai": "กรุ",
-        "roman": "kàruna",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ณา",
-        "roman": "phut",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "พูด",
-        "roman": "châ",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ช้าๆ",
-        "roman": "chá",
-        "tone": "high",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "กรุณา",
-        "wordId": "phleez"
-      },
-      {
-        "text": "พูด",
-        "wordId": "phuut"
-      },
-      {
-        "text": "ช้าๆ"
       }
     ]
   },
@@ -1482,7 +1210,8 @@
         "wordId": "khun"
       },
       {
-        "text": "ใจดี"
+        "text": "ใจดี",
+        "wordId": "jai-dii"
       },
       {
         "text": "มาก",
@@ -1544,13 +1273,16 @@
     ],
     "tokens": [
       {
-        "text": "ขอ"
+        "text": "ขอ",
+        "wordId": "kho-ask"
       },
       {
-        "text": "ถาม"
+        "text": "ถาม",
+        "wordId": "thaam"
       },
       {
-        "text": "หน่อย"
+        "text": "หน่อย",
+        "wordId": "noi-please"
       },
       {
         "text": "ได้",
@@ -1638,7 +1370,8 @@
         "wordId": "hai"
       },
       {
-        "text": "หน่อย"
+        "text": "หน่อย",
+        "wordId": "noi-please"
       },
       {
         "text": "ได้",
@@ -1736,7 +1469,8 @@
         "wordId": "phom"
       },
       {
-        "text": "ชื่อ"
+        "text": "ชื่อ",
+        "wordId": "chue"
       },
       {
         "text": "ทอม"
@@ -1792,7 +1526,8 @@
         "wordId": "chan"
       },
       {
-        "text": "ชื่อ"
+        "text": "ชื่อ",
+        "wordId": "chue"
       },
       {
         "text": "แอ"
@@ -1854,7 +1589,8 @@
         "wordId": "khun"
       },
       {
-        "text": "ชื่อ"
+        "text": "ชื่อ",
+        "wordId": "chue"
       },
       {
         "text": "อะไร",
@@ -1888,13 +1624,13 @@
         "vowelLength": "long"
       },
       {
-        "thai": "จา",
+        "thai": "",
         "roman": "chàk",
         "tone": "low",
         "irregular": true
       },
       {
-        "thai": "กอ",
+        "thai": "",
         "roman": "À",
         "tone": "low",
         "irregular": true
@@ -2082,7 +1818,8 @@
         "wordId": "dai-yes"
       },
       {
-        "text": "รู้จัก"
+        "text": "รู้จัก",
+        "wordId": "ruu-jak"
       }
     ]
   },
@@ -2134,10 +1871,12 @@
         "wordId": "chan"
       },
       {
-        "text": "เป็น"
+        "text": "เป็น",
+        "wordId": "pen-be"
       },
       {
-        "text": "นักเรียน"
+        "text": "นักเรียน",
+        "wordId": "nak-rian"
       }
     ]
   },
@@ -2433,15 +2172,12 @@
         "wordId": "khao-pronoun"
       },
       {
-        "text": "เป็น"
+        "text": "เป็น",
+        "wordId": "pen-be"
       },
       {
-        "text": "น้อง",
-        "wordId": "nong"
-      },
-      {
-        "text": "ชาย",
-        "wordId": "chaai-sign"
+        "text": "น้องชาย",
+        "wordId": "nong-chaai"
       },
       {
         "text": "ของ",
@@ -2518,14 +2254,12 @@
         "wordId": "khao-pronoun"
       },
       {
-        "text": "เป็น"
+        "text": "เป็น",
+        "wordId": "pen-be"
       },
       {
-        "text": "พี่",
-        "wordId": "phi"
-      },
-      {
-        "text": "สาว"
+        "text": "พี่สาว",
+        "wordId": "phii-saao"
       },
       {
         "text": "ของ",
@@ -2704,10 +2438,8 @@
         "wordId": "dai-yes"
       },
       {
-        "text": "นิด"
-      },
-      {
-        "text": "หน่อย"
+        "text": "นิดหน่อย",
+        "wordId": "nit-noi"
       }
     ]
   },
@@ -2793,7 +2525,8 @@
         "wordId": "mai-not"
       },
       {
-        "text": "เก่ง"
+        "text": "เก่ง",
+        "wordId": "keng"
       }
     ]
   },
@@ -2869,7 +2602,7 @@
   {
     "id": "conv-chan-hiu",
     "thai": "ฉันหิว",
-    "transliteration": "chǎn hìu",
+    "transliteration": "chǎn hǐu",
     "meaning": "I am hungry.",
     "note": "หิว is used for hunger and works as the full predicate here.",
     "difficulty": 1,
@@ -2885,10 +2618,10 @@
       },
       {
         "thai": "หิว",
-        "roman": "hìu",
-        "tone": "low",
+        "roman": "hǐu",
+        "tone": "rising",
         "consonantClass": "high",
-        "ending": "dead",
+        "ending": "live",
         "vowelLength": "short"
       }
     ],
@@ -2906,7 +2639,7 @@
   {
     "id": "conv-chan-hiu-nam",
     "thai": "ฉันหิวน้ำ",
-    "transliteration": "chǎn hìu nám",
+    "transliteration": "chǎn hǐu nám",
     "meaning": "I am thirsty.",
     "note": "หิวน้ำ literally means hungry for water.",
     "difficulty": 1,
@@ -2922,10 +2655,10 @@
       },
       {
         "thai": "หิว",
-        "roman": "hìu",
-        "tone": "low",
+        "roman": "hǐu",
+        "tone": "rising",
         "consonantClass": "high",
-        "ending": "dead",
+        "ending": "live",
         "vowelLength": "short"
       },
       {
@@ -2944,12 +2677,8 @@
         "wordId": "chan"
       },
       {
-        "text": "หิว",
-        "wordId": "hiu"
-      },
-      {
-        "text": "น้ำ",
-        "wordId": "naam"
+        "text": "หิวน้ำ",
+        "wordId": "hiu-naam"
       }
     ]
   },
@@ -3058,7 +2787,7 @@
       },
       {
         "text": "ห้องน้ำ",
-        "wordId": "hongnam-sign"
+        "wordId": "hongnam"
       }
     ]
   },
@@ -3069,7 +2798,7 @@
     "meaning": "Can I have some water?",
     "note": "หน่อย softens the request and makes it sound more natural.",
     "difficulty": 2,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "ขอ",
@@ -3117,14 +2846,16 @@
     ],
     "tokens": [
       {
-        "text": "ขอ"
+        "text": "ขอ",
+        "wordId": "kho-ask"
       },
       {
         "text": "น้ำ",
         "wordId": "naam"
       },
       {
-        "text": "หน่อย"
+        "text": "หน่อย",
+        "wordId": "noi-please"
       },
       {
         "text": "ได้",
@@ -3199,7 +2930,8 @@
         "wordId": "chan"
       },
       {
-        "text": "หน่อย"
+        "text": "หน่อย",
+        "wordId": "noi-please"
       },
       {
         "text": "ได้",
@@ -3212,94 +2944,13 @@
     ]
   },
   {
-    "id": "conv-chan-tongkan-khwam-chuai-luea",
-    "thai": "ฉันต้องการความช่วยเหลือ",
-    "transliteration": "chǎn tông-kan khwam chûai lǔea",
-    "meaning": "I need help.",
-    "note": "ต้องการ is a direct way to say need or want.",
-    "difficulty": 3,
-    "tags": ["needs"],
-    "syllables": [
-      {
-        "thai": "ฉัน",
-        "roman": "chǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ต้อง",
-        "roman": "tông",
-        "tone": "falling",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "การ",
-        "roman": "kan",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ความ",
-        "roman": "khwam",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ช่วย",
-        "roman": "chûai",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "ek"
-      },
-      {
-        "thai": "เหลือ",
-        "roman": "lǔea",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ฉัน",
-        "wordId": "chan"
-      },
-      {
-        "text": "ต้องการ"
-      },
-      {
-        "text": "ความ",
-        "wordId": "khwaam"
-      },
-      {
-        "text": "ช่วย",
-        "wordId": "chuai"
-      },
-      {
-        "text": "เหลือ"
-      }
-    ]
-  },
-  {
     "id": "conv-chan-mai-khao-jai",
     "thai": "ฉันไม่เข้าใจ",
     "transliteration": "chǎn mâi khâo jai",
     "meaning": "I do not understand.",
     "note": "เข้าใจ means understand.",
     "difficulty": 1,
-    "tags": ["needs"],
+    "tags": ["courtesy"],
     "syllables": [
       {
         "thai": "ฉัน",
@@ -3346,7 +2997,8 @@
         "wordId": "mai-not"
       },
       {
-        "text": "เข้าใจ"
+        "text": "เข้าใจ",
+        "wordId": "khao-jai"
       }
     ]
   },
@@ -3357,7 +3009,7 @@
     "meaning": "I am lost.",
     "note": "หลงทาง is the common phrase for losing your way.",
     "difficulty": 2,
-    "tags": ["needs"],
+    "tags": ["directions"],
     "syllables": [
       {
         "thai": "ฉัน",
@@ -3390,10 +3042,8 @@
         "wordId": "chan"
       },
       {
-        "text": "หลง"
-      },
-      {
-        "text": "ทาง"
+        "text": "หลงทาง",
+        "wordId": "long-thaang"
       }
     ]
   },
@@ -3450,63 +3100,8 @@
         "wordId": "mai-not"
       },
       {
-        "text": "สบาย"
-      }
-    ]
-  },
-  {
-    "id": "conv-chan-tongkan-mo",
-    "thai": "ฉันต้องการหมอ",
-    "transliteration": "chǎn tông-kan mǒ",
-    "meaning": "I need a doctor.",
-    "note": "หมอ means doctor in everyday speech.",
-    "difficulty": 2,
-    "tags": ["needs"],
-    "syllables": [
-      {
-        "thai": "ฉัน",
-        "roman": "chǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ต้อง",
-        "roman": "tông",
-        "tone": "falling",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "การ",
-        "roman": "kan",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หมอ",
-        "roman": "mǒ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ฉัน",
-        "wordId": "chan"
-      },
-      {
-        "text": "ต้องการ"
-      },
-      {
-        "text": "หมอ"
+        "text": "สบาย",
+        "wordId": "sabaai"
       }
     ]
   },
@@ -3517,7 +3112,7 @@
     "meaning": "I do not eat meat.",
     "note": "ไม่ goes before the verb to make it negative.",
     "difficulty": 2,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "ฉัน",
@@ -3580,7 +3175,7 @@
     "meaning": "Can I see the menu?",
     "note": "ดู means look or see.",
     "difficulty": 2,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "ขอ",
@@ -3634,7 +3229,8 @@
     ],
     "tokens": [
       {
-        "text": "ขอ"
+        "text": "ขอ",
+        "wordId": "kho-ask"
       },
       {
         "text": "ดู",
@@ -3661,7 +3257,7 @@
     "meaning": "The food is delicious.",
     "note": "อร่อย is the everyday word for delicious.",
     "difficulty": 1,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "อา",
@@ -3680,13 +3276,13 @@
         "vowelLength": "long"
       },
       {
-        "thai": "รอ",
+        "thai": "",
         "roman": "à",
         "tone": "low",
         "irregular": true
       },
       {
-        "thai": "ร่อย",
+        "thai": "",
         "roman": "ròi",
         "tone": "low",
         "irregular": true
@@ -3710,7 +3306,7 @@
     "meaning": "Check, please.",
     "note": "ด้วย adds please or with to many everyday requests.",
     "difficulty": 2,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "คิด",
@@ -3750,70 +3346,6 @@
       {
         "text": "ด้วย",
         "wordId": "duai"
-      }
-    ]
-  },
-  {
-    "id": "conv-chan-tongkan-wifi",
-    "thai": "ฉันต้องการไวไฟ",
-    "transliteration": "chǎn tông-kan wi-fi",
-    "meaning": "I need Wi-Fi.",
-    "note": "ไวไฟ is the Thai spelling for Wi-Fi.",
-    "difficulty": 2,
-    "tags": ["needs"],
-    "syllables": [
-      {
-        "thai": "ฉัน",
-        "roman": "chǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ต้อง",
-        "roman": "tông",
-        "tone": "falling",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "การ",
-        "roman": "kan",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ไว",
-        "roman": "wi",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ไฟ",
-        "roman": "fi",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ฉัน",
-        "wordId": "chan"
-      },
-      {
-        "text": "ต้องการ"
-      },
-      {
-        "text": "ไวไฟ"
       }
     ]
   },
@@ -3871,7 +3403,8 @@
     ],
     "tokens": [
       {
-        "text": "ขอ"
+        "text": "ขอ",
+        "wordId": "kho-ask"
       },
       {
         "text": "ชาร์จ"
@@ -3897,7 +3430,7 @@
     "meaning": "I am full now.",
     "note": "แล้ว marks that the state has already happened.",
     "difficulty": 1,
-    "tags": ["needs"],
+    "tags": ["food"],
     "syllables": [
       {
         "thai": "ฉัน",
@@ -3998,7 +3531,7 @@
     "tokens": [
       {
         "text": "ห้องน้ำ",
-        "wordId": "hongnam-sign"
+        "wordId": "hongnam"
       },
       {
         "text": "อยู่",
@@ -4250,18 +3783,16 @@
     ],
     "tokens": [
       {
-        "text": "เลี้ยว"
+        "text": "เลี้ยว",
+        "wordId": "liao"
       },
       {
-        "text": "ซ้าย"
+        "text": "ซ้าย",
+        "wordId": "saai-left"
       },
       {
-        "text": "ที่",
-        "wordId": "thi"
-      },
-      {
-        "text": "นี่",
-        "wordId": "nii"
+        "text": "ที่นี่",
+        "wordId": "thii-nii"
       }
     ]
   },
@@ -4293,7 +3824,8 @@
     ],
     "tokens": [
       {
-        "text": "ตรง"
+        "text": "ตรง",
+        "wordId": "trong"
       },
       {
         "text": "ไป",
@@ -4330,10 +3862,12 @@
     ],
     "tokens": [
       {
-        "text": "เลี้ยว"
+        "text": "เลี้ยว",
+        "wordId": "liao"
       },
       {
-        "text": "ขวา"
+        "text": "ขวา",
+        "wordId": "khwaa"
       }
     ]
   },
@@ -4356,13 +3890,13 @@
         "toneMark": "tho"
       },
       {
-        "thai": "มถ",
+        "thai": "",
         "roman": "thà",
         "tone": "low",
         "irregular": true
       },
       {
-        "thai": "นน",
+        "thai": "",
         "roman": "nǒn",
         "tone": "rising",
         "irregular": true
@@ -4370,7 +3904,8 @@
     ],
     "tokens": [
       {
-        "text": "ข้าม"
+        "text": "ข้าม",
+        "wordId": "khaam"
       },
       {
         "text": "ถนน",
@@ -4420,10 +3955,12 @@
         "wordId": "yuu"
       },
       {
-        "text": "ทาง"
+        "text": "ทาง",
+        "wordId": "thaang"
       },
       {
-        "text": "ซ้าย"
+        "text": "ซ้าย",
+        "wordId": "saai-left"
       }
     ]
   },
@@ -4463,13 +4000,13 @@
         "toneMark": "tho"
       },
       {
-        "thai": "มต",
+        "thai": "",
         "roman": "tà",
         "tone": "low",
         "irregular": true
       },
       {
-        "thai": "ลาด",
+        "thai": "",
         "roman": "làt",
         "tone": "low",
         "irregular": true
@@ -4481,10 +4018,8 @@
         "wordId": "yuu"
       },
       {
-        "text": "ตรง"
-      },
-      {
-        "text": "ข้าม"
+        "text": "ตรงข้าม",
+        "wordId": "trong-khaam"
       },
       {
         "text": "ตลาด",
@@ -4955,15 +4490,12 @@
     ],
     "tokens": [
       {
-        "text": "จอด"
+        "text": "จอด",
+        "wordId": "jot"
       },
       {
-        "text": "ที่",
-        "wordId": "thi"
-      },
-      {
-        "text": "นี่",
-        "wordId": "nii"
+        "text": "ที่นี่",
+        "wordId": "thii-nii"
       },
       {
         "text": "ได้",
@@ -5105,14 +4637,16 @@
     ],
     "tokens": [
       {
-        "text": "พา"
+        "text": "พา",
+        "wordId": "phaa"
       },
       {
         "text": "ไป",
         "wordId": "pai"
       },
       {
-        "text": "โรงแรม"
+        "text": "โรงแรม",
+        "wordId": "rong-raem"
       },
       {
         "text": "ได้",
@@ -5178,7 +4712,8 @@
         "wordId": "kii-how-many"
       },
       {
-        "text": "โมง"
+        "text": "โมง",
+        "wordId": "mong"
       }
     ]
   },
@@ -5455,7 +4990,8 @@
         "wordId": "kii-how-many"
       },
       {
-        "text": "โมง"
+        "text": "โมง",
+        "wordId": "mong"
       }
     ]
   },
@@ -5513,7 +5049,8 @@
         "wordId": "wang"
       },
       {
-        "text": "ตอน"
+        "text": "ตอน",
+        "wordId": "ton"
       },
       {
         "text": "บ่าย",
@@ -5559,14 +5096,15 @@
     "tokens": [
       {
         "text": "เปิด",
-        "wordId": "poet-sign"
+        "wordId": "poet"
       },
       {
         "text": "กี่",
         "wordId": "kii-how-many"
       },
       {
-        "text": "โมง"
+        "text": "โมง",
+        "wordId": "mong"
       }
     ]
   },
@@ -5615,7 +5153,8 @@
         "wordId": "kii-how-many"
       },
       {
-        "text": "โมง"
+        "text": "โมง",
+        "wordId": "mong"
       }
     ]
   },
@@ -5666,55 +5205,6 @@
       {
         "text": "แล้ว",
         "wordId": "laeo"
-      }
-    ]
-  },
-  {
-    "id": "conv-chan-ma-rew",
-    "thai": "ฉันมาเร็ว",
-    "transliteration": "chǎn ma rew",
-    "meaning": "I came early.",
-    "note": "เร็ว can mean early or fast depending on context.",
-    "difficulty": 1,
-    "tags": ["time"],
-    "syllables": [
-      {
-        "thai": "ฉัน",
-        "roman": "chǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "มา",
-        "roman": "ma",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "เร็ว",
-        "roman": "rew",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ฉัน",
-        "wordId": "chan"
-      },
-      {
-        "text": "มา",
-        "wordId": "maa"
-      },
-      {
-        "text": "เร็ว",
-        "wordId": "rew"
       }
     ]
   },
@@ -5832,7 +5322,7 @@
   {
     "id": "conv-muea-wan-akhat-ron",
     "thai": "เมื่อวานอากาศร้อน",
-    "transliteration": "mûea wan a-khàt rón",
+    "transliteration": "mûea wan aa-kàat rón",
     "meaning": "Yesterday was hot.",
     "note": "เมื่อวาน means yesterday.",
     "difficulty": 2,
@@ -5857,20 +5347,20 @@
       },
       {
         "thai": "อา",
-        "roman": "a",
+        "roman": "aa",
         "tone": "mid",
         "consonantClass": "mid",
         "ending": "live",
         "vowelLength": "long"
       },
       {
-        "thai": "กา",
-        "roman": "khàt",
+        "thai": "",
+        "roman": "kàat",
         "tone": "low",
         "irregular": true
       },
       {
-        "thai": "ศร้อน",
+        "thai": "",
         "roman": "rón",
         "tone": "high",
         "irregular": true
@@ -5959,14 +5449,16 @@
         "text": "ประชุม"
       },
       {
-        "text": "เริ่ม"
+        "text": "เริ่ม",
+        "wordId": "roem"
       },
       {
         "text": "เก้า",
         "wordId": "kao-number"
       },
       {
-        "text": "โมง"
+        "text": "โมง",
+        "wordId": "mong"
       }
     ]
   },
@@ -6178,7 +5670,8 @@
         "wordId": "mai"
       },
       {
-        "text": "ทีหลัง"
+        "text": "ทีหลัง",
+        "wordId": "thii-lang"
       }
     ]
   },
@@ -6242,158 +5735,13 @@
     ]
   },
   {
-    "id": "conv-mo-du",
-    "thai": "หมอดู",
-    "transliteration": "mǒ du",
-    "meaning": "fortune-teller",
-    "note": "Read it as two chunks: หมอ and ดู.",
-    "difficulty": 2,
-    "tags": ["people", "occupation", "practice"],
-    "syllables": [
-      {
-        "thai": "หมอ",
-        "roman": "mǒ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ดู",
-        "roman": "du",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมอดู"
-      }
-    ]
-  },
-  {
-    "id": "conv-naa-lang",
-    "thai": "หน้าหลัง",
-    "transliteration": "nâa lǎng",
-    "meaning": "front and back; before and after",
-    "note": "Read it as หน้า plus หลัง.",
-    "difficulty": 2,
-    "tags": ["place", "time", "practice"],
-    "syllables": [
-      {
-        "thai": "หน้า",
-        "roman": "nâa",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "หลัง",
-        "roman": "lǎng",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หน้า"
-      },
-      {
-        "text": "หลัง",
-        "wordId": "lang"
-      }
-    ]
-  },
-  {
-    "id": "conv-wang-wai",
-    "thai": "หวังไว้",
-    "transliteration": "wǎng wái",
-    "meaning": "hope for; expect",
-    "note": "The leading ห in หวัง helps determine the tone.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หวัง",
-        "roman": "wǎng",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ไว้",
-        "roman": "wái",
-        "tone": "high",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หวัง"
-      },
-      {
-        "text": "ไว้",
-        "wordId": "wai"
-      }
-    ]
-  },
-  {
-    "id": "conv-kao-mai",
-    "thai": "เก่าใหม่",
-    "transliteration": "kào mài",
-    "meaning": "old and new",
-    "note": "Both chunks carry tone marks and contrast two adjectives.",
-    "difficulty": 2,
-    "tags": ["adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "เก่า",
-        "roman": "kào",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      },
-      {
-        "thai": "ใหม่",
-        "roman": "mài",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เก่า",
-        "wordId": "kao"
-      },
-      {
-        "text": "ใหม่",
-        "wordId": "mai"
-      }
-    ]
-  },
-  {
     "id": "conv-pai-nai",
     "thai": "ไปไหน",
     "transliteration": "pai nǎi",
-    "meaning": "where are you going?",
-    "note": "Read ไป first, then ไหน with its silent leading ห.",
+    "meaning": "Where are you going?",
+    "note": "A classic casual Thai greeting — people often ask this just to say hi.",
     "difficulty": 1,
-    "tags": ["question", "place", "practice"],
+    "tags": ["greetings"],
     "syllables": [
       {
         "thai": "ไป",
@@ -6424,22 +5772,30 @@
     ]
   },
   {
-    "id": "conv-chai-rue",
-    "thai": "ใช่หรือ",
-    "transliteration": "châi rǔe",
-    "meaning": "is that right?; really?",
-    "note": "หรือ turns the statement into a yes-or-no question.",
-    "difficulty": 2,
-    "tags": ["question", "conversation", "practice"],
+    "id": "conv-kin-khao-rue-yang",
+    "thai": "กินข้าวหรือยัง",
+    "transliteration": "kin khâo rǔe yang",
+    "meaning": "Have you eaten yet?",
+    "note": "One of the warmest everyday Thai greetings, used like 'How are you?'.",
+    "difficulty": 1,
+    "tags": ["greetings"],
     "syllables": [
       {
-        "thai": "ใช่",
-        "roman": "châi",
-        "tone": "falling",
-        "consonantClass": "low",
+        "thai": "กิน",
+        "roman": "kin",
+        "tone": "mid",
+        "consonantClass": "mid",
         "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ข้าว",
+        "roman": "khâo",
+        "tone": "falling",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
       },
       {
         "thai": "หรือ",
@@ -6448,34 +5804,922 @@
         "consonantClass": "high",
         "ending": "live",
         "vowelLength": "long"
+      },
+      {
+        "thai": "ยัง",
+        "roman": "yang",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
       }
     ],
     "tokens": [
       {
-        "text": "ใช่",
-        "wordId": "chai"
+        "text": "กินข้าว",
+        "wordId": "kin-khao"
       },
       {
         "text": "หรือ",
         "wordId": "reu"
+      },
+      {
+        "text": "ยัง",
+        "wordId": "yang"
       }
     ]
   },
   {
-    "id": "conv-mue-nai",
-    "thai": "มือไหน",
-    "transliteration": "mue nǎi",
-    "meaning": "which hand?",
-    "note": "Read it as มือ plus the question word ไหน.",
-    "difficulty": 2,
-    "tags": ["body", "question", "practice"],
+    "id": "conv-tham-arai-yuu",
+    "thai": "ทำอะไรอยู่",
+    "transliteration": "tham à-rai yùu",
+    "meaning": "What are you doing?",
+    "note": "อยู่ at the end marks an action happening right now.",
+    "difficulty": 1,
+    "tags": ["greetings"],
     "syllables": [
       {
-        "thai": "มือ",
-        "roman": "mue",
+        "thai": "ทำ",
+        "roman": "tham",
         "tone": "mid",
         "consonantClass": "low",
         "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อยู่",
+        "roman": "yùu",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ทำ",
+        "wordId": "tham"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      },
+      {
+        "text": "อยู่",
+        "wordId": "yuu"
+      }
+    ]
+  },
+  {
+    "id": "conv-sabai-di-laeo-khun-la",
+    "thai": "สบายดี แล้วคุณล่ะ",
+    "transliteration": "sà-bai di láeo khun lâ",
+    "meaning": "I'm good, and you?",
+    "note": "แล้ว...ล่ะ is the natural way to bounce a question back.",
+    "difficulty": 2,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "ส",
+        "roman": "sà",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "บาย",
+        "roman": "bai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ดี",
+        "roman": "di",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "แล้ว",
+        "roman": "láeo",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "คุณ",
+        "roman": "khun",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ล่ะ",
+        "roman": "lâ",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "สบาย",
+        "wordId": "sabaai"
+      },
+      {
+        "text": "ดี",
+        "wordId": "dii"
+      },
+      {
+        "text": "แล้ว",
+        "wordId": "laeo"
+      },
+      {
+        "text": "คุณ",
+        "wordId": "khun"
+      },
+      {
+        "text": "ล่ะ"
+      }
+    ]
+  },
+  {
+    "id": "conv-pai-laeo-na",
+    "thai": "ไปแล้วนะ",
+    "transliteration": "pai láeo ná",
+    "meaning": "I'm heading off now. / Bye.",
+    "note": "The everyday Thai goodbye — much more natural than formal ลาก่อน.",
+    "difficulty": 1,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "ไป",
+        "roman": "pai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แล้ว",
+        "roman": "láeo",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "นะ",
+        "roman": "ná",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไป",
+        "wordId": "pai"
+      },
+      {
+        "text": "แล้ว",
+        "wordId": "laeo"
+      },
+      {
+        "text": "นะ",
+        "wordId": "na-kha"
+      }
+    ]
+  },
+  {
+    "id": "conv-fan-di-na",
+    "thai": "ฝันดีนะ",
+    "transliteration": "fǎn di ná",
+    "meaning": "Good night. / Sweet dreams.",
+    "note": "Literally 'dream well'; what Thais actually say before bed.",
+    "difficulty": 1,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "ฝัน",
+        "roman": "fǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ดี",
+        "roman": "di",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "นะ",
+        "roman": "ná",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฝัน"
+      },
+      {
+        "text": "ดี",
+        "wordId": "dii"
+      },
+      {
+        "text": "นะ",
+        "wordId": "na-kha"
+      }
+    ]
+  },
+  {
+    "id": "conv-doen-thang-plot-phai",
+    "thai": "เดินทางปลอดภัยนะ",
+    "transliteration": "doen thang plòt phai ná",
+    "meaning": "Have a safe trip.",
+    "note": "เดินทาง means to travel, and ปลอดภัย means safe.",
+    "difficulty": 2,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "เดิน",
+        "roman": "doen",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ทาง",
+        "roman": "thang",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ปลอด",
+        "roman": "plòt",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ภัย",
+        "roman": "phai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นะ",
+        "roman": "ná",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เดิน",
+        "wordId": "doen"
+      },
+      {
+        "text": "ทาง",
+        "wordId": "thaang"
+      },
+      {
+        "text": "ปลอดภัย",
+        "wordId": "plot-phai"
+      },
+      {
+        "text": "นะ",
+        "wordId": "na-kha"
+      }
+    ]
+  },
+  {
+    "id": "conv-wan-ni-ron-mak",
+    "thai": "วันนี้ร้อนมาก",
+    "transliteration": "wan ní rón mâk",
+    "meaning": "It's really hot today.",
+    "note": "Weather small talk is a staple icebreaker in Thailand.",
+    "difficulty": 1,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "วัน",
+        "roman": "wan",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ร้อน",
+        "roman": "rón",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "มาก",
+        "roman": "mâk",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "วันนี้",
+        "wordId": "wan-nii"
+      },
+      {
+        "text": "ร้อน",
+        "wordId": "ron"
+      },
+      {
+        "text": "มาก",
+        "wordId": "mak"
+      }
+    ]
+  },
+  {
+    "id": "conv-fon-kamlang-tok",
+    "thai": "ฝนกำลังตก",
+    "transliteration": "fǒn kam-lang tòk",
+    "meaning": "It's raining right now.",
+    "note": "กำลัง before the verb ตก (fall) expresses an action in progress.",
+    "difficulty": 2,
+    "tags": ["greetings"],
+    "syllables": [
+      {
+        "thai": "ฝน",
+        "roman": "fǒn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "กำ",
+        "roman": "kam",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ลัง",
+        "roman": "lang",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ตก",
+        "roman": "tòk",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฝน",
+        "wordId": "fon"
+      },
+      {
+        "text": "กำลัง",
+        "wordId": "kamlang"
+      },
+      {
+        "text": "ตก"
+      }
+    ]
+  },
+  {
+    "id": "conv-chuai-phut-cha-long-noi",
+    "thai": "ช่วยพูดช้าลงหน่อยได้ไหม",
+    "transliteration": "chûai phût chá long nòi dâi mǎi",
+    "meaning": "Could you speak a bit slower?",
+    "note": "ช่วย...หน่อยได้ไหม is the go-to polite request frame in spoken Thai.",
+    "difficulty": 3,
+    "tags": ["courtesy"],
+    "syllables": [
+      {
+        "thai": "ช่วย",
+        "roman": "chûai",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "พูด",
+        "roman": "phût",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ช้า",
+        "roman": "chá",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ลง",
+        "roman": "long",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หน่อย",
+        "roman": "nòi",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ช่วย",
+        "wordId": "chuai"
+      },
+      {
+        "text": "พูด",
+        "wordId": "phuut"
+      },
+      {
+        "text": "ช้า",
+        "wordId": "cha-cha"
+      },
+      {
+        "text": "ลง",
+        "wordId": "long"
+      },
+      {
+        "text": "หน่อย",
+        "wordId": "noi-please"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-an-ni-plae-wa-arai",
+    "thai": "อันนี้แปลว่าอะไร",
+    "transliteration": "an ní plae wâ à-rai",
+    "meaning": "What does this mean?",
+    "note": "Point to a word or sign and ask this to learn on the spot.",
+    "difficulty": 2,
+    "tags": ["courtesy"],
+    "syllables": [
+      {
+        "thai": "อัน",
+        "roman": "an",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "แปล",
+        "roman": "plae",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ว่า",
+        "roman": "wâ",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "อันนี้",
+        "wordId": "an-nii"
+      },
+      {
+        "text": "แปล",
+        "wordId": "plae"
+      },
+      {
+        "text": "ว่า",
+        "wordId": "waa"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      }
+    ]
+  },
+  {
+    "id": "conv-phasa-thai-riak-wa-arai",
+    "thai": "ภาษาไทยเรียกว่าอะไร",
+    "transliteration": "pha-sǎ thai rîak wâ à-rai",
+    "meaning": "What is this called in Thai?",
+    "note": "เรียกว่า means 'is called'; essential for picking up new words.",
+    "difficulty": 2,
+    "tags": ["courtesy"],
+    "syllables": [
+      {
+        "thai": "ภา",
+        "roman": "pha",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ษา",
+        "roman": "sǎ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไทย",
+        "roman": "thai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "",
+        "roman": "rîak",
+        "tone": "falling",
+        "irregular": true
+      },
+      {
+        "thai": "",
+        "roman": "wâ",
+        "tone": "falling",
+        "irregular": true
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ภาษา",
+        "wordId": "phaasaa"
+      },
+      {
+        "text": "ไทย",
+        "wordId": "thai-country"
+      },
+      {
+        "text": "เรียก",
+        "wordId": "riak"
+      },
+      {
+        "text": "ว่า",
+        "wordId": "waa"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      }
+    ]
+  },
+  {
+    "id": "conv-chan-mai-dai-yin",
+    "thai": "ฉันไม่ได้ยิน",
+    "transliteration": "chǎn mâi dâi yin",
+    "meaning": "I couldn't hear that.",
+    "note": "ได้ยิน means to hear; handy in noisy markets or on calls.",
+    "difficulty": 2,
+    "tags": ["courtesy"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ยิน",
+        "roman": "yin",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "ได้ยิน",
+        "wordId": "dai-yin"
+      }
+    ]
+  },
+  {
+    "id": "conv-khao-jai-laeo",
+    "thai": "เข้าใจแล้ว",
+    "transliteration": "khâo jai láeo",
+    "meaning": "Got it. / I understand now.",
+    "note": "แล้ว at the end signals a change of state ('understand now').",
+    "difficulty": 1,
+    "tags": ["courtesy"],
+    "syllables": [
+      {
+        "thai": "เข้า",
+        "roman": "khâo",
+        "tone": "falling",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ใจ",
+        "roman": "jai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แล้ว",
+        "roman": "láeo",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เข้าใจ",
+        "wordId": "khao-jai"
+      },
+      {
+        "text": "แล้ว",
+        "wordId": "laeo"
+      }
+    ]
+  },
+  {
+    "id": "conv-khun-chue-len-arai",
+    "thai": "คุณชื่อเล่นอะไร",
+    "transliteration": "khun chûe lên à-rai",
+    "meaning": "What is your nickname?",
+    "note": "In Thailand people almost always go by their ชื่อเล่น (nickname).",
+    "difficulty": 1,
+    "tags": ["introductions"],
+    "syllables": [
+      {
+        "thai": "คุณ",
+        "roman": "khun",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ชื่อ",
+        "roman": "chûe",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "เล่น",
+        "roman": "lên",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "คุณ",
+        "wordId": "khun"
+      },
+      {
+        "text": "ชื่อเล่น",
+        "wordId": "chue-len"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      }
+    ]
+  },
+  {
+    "id": "conv-khun-ma-chak-nai",
+    "thai": "คุณมาจากไหน",
+    "transliteration": "khun ma jàk nǎi",
+    "meaning": "Where are you from?",
+    "note": "มาจาก means 'come from'; add ครับ or คะ at the end to make it polite.",
+    "difficulty": 1,
+    "tags": ["introductions"],
+    "syllables": [
+      {
+        "thai": "คุณ",
+        "roman": "khun",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "มา",
+        "roman": "ma",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "จาก",
+        "roman": "jàk",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
         "vowelLength": "long"
       },
       {
@@ -6489,8 +6733,16 @@
     ],
     "tokens": [
       {
-        "text": "มือ",
-        "wordId": "mue"
+        "text": "คุณ",
+        "wordId": "khun"
+      },
+      {
+        "text": "มา",
+        "wordId": "maa"
+      },
+      {
+        "text": "จาก",
+        "wordId": "jaak-from"
       },
       {
         "text": "ไหน",
@@ -6499,17 +6751,978 @@
     ]
   },
   {
-    "id": "conv-no-mai",
-    "thai": "หน่อไม้",
-    "transliteration": "nò mái",
-    "meaning": "bamboo shoot",
-    "note": "The silent leading ห shapes the tone of หน่อ.",
-    "difficulty": 2,
-    "tags": ["food", "plant", "practice"],
+    "id": "conv-khun-tham-ngan-arai",
+    "thai": "คุณทำงานอะไร",
+    "transliteration": "khun tham ngan à-rai",
+    "meaning": "What do you do for work?",
+    "note": "Literally 'You do what work?'.",
+    "difficulty": 1,
+    "tags": ["introductions"],
     "syllables": [
       {
-        "thai": "หน่อ",
-        "roman": "nò",
+        "thai": "คุณ",
+        "roman": "khun",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ทำ",
+        "roman": "tham",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "งาน",
+        "roman": "ngan",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "คุณ",
+        "wordId": "khun"
+      },
+      {
+        "text": "ทำงาน",
+        "wordId": "tham-ngaan"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      }
+    ]
+  },
+  {
+    "id": "conv-chan-ma-thiao",
+    "thai": "ฉันมาเที่ยว",
+    "transliteration": "chǎn ma thîao",
+    "meaning": "I'm here traveling / on vacation.",
+    "note": "มาเที่ยว is the most natural reply when asked why you're visiting.",
+    "difficulty": 1,
+    "tags": ["introductions"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "มา",
+        "roman": "ma",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "เที่ยว",
+        "roman": "thîao",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "มา",
+        "wordId": "maa"
+      },
+      {
+        "text": "เที่ยว",
+        "wordId": "thiao"
+      }
+    ]
+  },
+  {
+    "id": "conv-mi-arai-naenam-mai",
+    "thai": "มีอะไรแนะนำไหม",
+    "transliteration": "mi à-rai náe-nam mǎi",
+    "meaning": "Do you have any recommendations?",
+    "note": "แนะนำ means recommend; great for asking what's best on the menu.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "มี",
+        "roman": "mi",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แนะ",
+        "roman": "náe",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นำ",
+        "roman": "nam",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "มี",
+        "wordId": "mii"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      },
+      {
+        "text": "แนะนำ"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-ao-an-ni-khrap",
+    "thai": "เอาอันนี้ครับ",
+    "transliteration": "ao an ní khráp",
+    "meaning": "I'll have this one. (male speaker)",
+    "note": "เอาอันนี้ is the simplest way to order while pointing at a menu.",
+    "difficulty": 1,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "เอา",
+        "roman": "ao",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อัน",
+        "roman": "an",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ครับ",
+        "roman": "khráp",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เอา",
+        "wordId": "ao"
+      },
+      {
+        "text": "อันนี้",
+        "wordId": "an-nii"
+      },
+      {
+        "text": "ครับ",
+        "wordId": "khrap"
+      }
+    ]
+  },
+  {
+    "id": "conv-kho-mai-phet",
+    "thai": "ขอไม่เผ็ดนะ",
+    "transliteration": "khǒ mâi phèt ná",
+    "meaning": "Not spicy, please.",
+    "note": "Add นะ at the end to keep the request warm and friendly.",
+    "difficulty": 1,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ขอ",
+        "roman": "khǒ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "เผ็ด",
+        "roman": "phèt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นะ",
+        "roman": "ná",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ขอ",
+        "wordId": "kho-ask"
+      },
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "เผ็ด",
+        "wordId": "phet"
+      },
+      {
+        "text": "นะ",
+        "wordId": "na-kha"
+      }
+    ]
+  },
+  {
+    "id": "conv-phet-nit-noi",
+    "thai": "เผ็ดนิดหน่อย",
+    "transliteration": "phèt nít nòi",
+    "meaning": "A little spicy.",
+    "note": "Useful when you want mild heat without losing the flavor.",
+    "difficulty": 1,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "เผ็ด",
+        "roman": "phèt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นิด",
+        "roman": "nít",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หน่อย",
+        "roman": "nòi",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เผ็ด",
+        "wordId": "phet"
+      },
+      {
+        "text": "นิดหน่อย",
+        "wordId": "nit-noi"
+      }
+    ]
+  },
+  {
+    "id": "conv-waan-noi",
+    "thai": "หวานน้อย",
+    "transliteration": "wǎn nói",
+    "meaning": "Less sweet.",
+    "note": "Essential at Thai coffee shops and tea stalls, where drinks default sweet.",
+    "difficulty": 1,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "หวาน",
+        "roman": "wǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "น้อย",
+        "roman": "nói",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "หวาน",
+        "wordId": "waan"
+      },
+      {
+        "text": "น้อย",
+        "wordId": "noi"
+      }
+    ]
+  },
+  {
+    "id": "conv-mai-sai-namtaan",
+    "thai": "ไม่ใส่น้ำตาล",
+    "transliteration": "mâi sài nám-tan",
+    "meaning": "No sugar.",
+    "note": "ไม่ใส่ (don't add) works with any ingredient, like ไม่ใส่พริก (no chili).",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ใส่",
+        "roman": "sài",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "น้ำ",
+        "roman": "nám",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ตาล",
+        "roman": "tan",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "ใส่",
+        "wordId": "sai-put"
+      },
+      {
+        "text": "น้ำตาล",
+        "wordId": "namtaan"
+      }
+    ]
+  },
+  {
+    "id": "conv-mai-sai-nam-khaeng",
+    "thai": "ไม่ใส่น้ำแข็ง",
+    "transliteration": "mâi sài nám khǎeng",
+    "meaning": "No ice.",
+    "note": "น้ำแข็ง (ice) is standard in Thai drinks unless you ask without it.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ใส่",
+        "roman": "sài",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "น้ำ",
+        "roman": "nám",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "แข็ง",
+        "roman": "khǎeng",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "ใส่",
+        "wordId": "sai-put"
+      },
+      {
+        "text": "น้ำแข็ง",
+        "wordId": "naam-khaeng"
+      }
+    ]
+  },
+  {
+    "id": "conv-chan-phae-thua",
+    "thai": "ฉันแพ้ถั่ว",
+    "transliteration": "chǎn pháe thùa",
+    "meaning": "I'm allergic to peanuts.",
+    "note": "Swap ถั่ว for กุ้ง (shrimp) or นม (milk) for other allergies.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แพ้",
+        "roman": "pháe",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ถั่ว",
+        "roman": "thùa",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "แพ้",
+        "wordId": "phae"
+      },
+      {
+        "text": "ถั่ว",
+        "wordId": "thua"
+      }
+    ]
+  },
+  {
+    "id": "conv-kin-thi-ni",
+    "thai": "กินที่นี่",
+    "transliteration": "kin thî nî",
+    "meaning": "For here. / Eating here.",
+    "note": "Quick reply when a vendor asks whether you're dining in or taking away.",
+    "difficulty": 1,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "กิน",
+        "roman": "kin",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ที่",
+        "roman": "thî",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "นี่",
+        "roman": "nî",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "กิน",
+        "wordId": "kin"
+      },
+      {
+        "text": "ที่นี่",
+        "wordId": "thii-nii"
+      }
+    ]
+  },
+  {
+    "id": "conv-sai-thung-klap-baan",
+    "thai": "ใส่ถุงกลับบ้าน",
+    "transliteration": "sài thǔng klàp bân",
+    "meaning": "To go. / Takeaway.",
+    "note": "Literally 'put in a bag to take home'; standard street-food phrasing.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ใส่",
+        "roman": "sài",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ถุง",
+        "roman": "thǔng",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "กลับ",
+        "roman": "klàp",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "บ้าน",
+        "roman": "bân",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ใส่",
+        "wordId": "sai-put"
+      },
+      {
+        "text": "ถุง",
+        "wordId": "thung"
+      },
+      {
+        "text": "กลับ",
+        "wordId": "klap"
+      },
+      {
+        "text": "บ้าน",
+        "wordId": "baan"
+      }
+    ]
+  },
+  {
+    "id": "conv-kho-khao-phat-kai",
+    "thai": "ขอข้าวผัดไก่จานหนึ่ง",
+    "transliteration": "khǒ khâo phàt kài jan nùeng",
+    "meaning": "One plate of chicken fried rice, please.",
+    "note": "Thai puts the classifier (จาน, plate) before หนึ่ง (one) in casual speech.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ขอ",
+        "roman": "khǒ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ข้าว",
+        "roman": "khâo",
+        "tone": "falling",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ผัด",
+        "roman": "phàt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไก่",
+        "roman": "kài",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "จาน",
+        "roman": "jan",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "หนึ่ง",
+        "roman": "nùeng",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ขอ",
+        "wordId": "kho-ask"
+      },
+      {
+        "text": "ข้าวผัด",
+        "wordId": "khao-phat"
+      },
+      {
+        "text": "ไก่",
+        "wordId": "kai"
+      },
+      {
+        "text": "จาน",
+        "wordId": "jaan"
+      },
+      {
+        "text": "หนึ่ง",
+        "wordId": "nueng"
+      }
+    ]
+  },
+  {
+    "id": "conv-kho-kaafae-yen",
+    "thai": "ขอกาแฟเย็นแก้วหนึ่ง",
+    "transliteration": "khǒ ka-fae yen kâeo nùeng",
+    "meaning": "One iced coffee, please.",
+    "note": "เย็น after a drink name means 'iced'; แก้ว is the classifier for cups.",
+    "difficulty": 2,
+    "tags": ["food"],
+    "syllables": [
+      {
+        "thai": "ขอ",
+        "roman": "khǒ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "กา",
+        "roman": "ka",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "แฟ",
+        "roman": "fae",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "เย็น",
+        "roman": "yen",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แก้ว",
+        "roman": "kâeo",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "หนึ่ง",
+        "roman": "nùeng",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ขอ",
+        "wordId": "kho-ask"
+      },
+      {
+        "text": "กาแฟ",
+        "wordId": "kaafae"
+      },
+      {
+        "text": "เย็น",
+        "wordId": "yen"
+      },
+      {
+        "text": "แก้ว",
+        "wordId": "kaeo-glass"
+      },
+      {
+        "text": "หนึ่ง",
+        "wordId": "nueng"
+      }
+    ]
+  },
+  {
+    "id": "conv-an-ni-thao-rai",
+    "thai": "อันนี้เท่าไร",
+    "transliteration": "an ní thâo rai",
+    "meaning": "How much is this?",
+    "note": "The single most useful shopping question in Thailand.",
+    "difficulty": 1,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "อัน",
+        "roman": "an",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "เท่า",
+        "roman": "thâo",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "อันนี้",
+        "wordId": "an-nii"
+      },
+      {
+        "text": "เท่าไร",
+        "wordId": "thao-rai"
+      }
+    ]
+  },
+  {
+    "id": "conv-thangmot-thao-rai",
+    "thai": "ทั้งหมดเท่าไร",
+    "transliteration": "tháng mòt thâo rai",
+    "meaning": "How much is it altogether?",
+    "note": "ทั้งหมด means 'all / total'; ask this at checkout.",
+    "difficulty": 2,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "ทั้ง",
+        "roman": "tháng",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "หมด",
+        "roman": "mòt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "เท่า",
+        "roman": "thâo",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ทั้งหมด",
+        "wordId": "thangmot"
+      },
+      {
+        "text": "เท่าไร",
+        "wordId": "thao-rai"
+      }
+    ]
+  },
+  {
+    "id": "conv-lot-noi-dai-mai",
+    "thai": "ลดหน่อยได้ไหม",
+    "transliteration": "lót nòi dâi mǎi",
+    "meaning": "Can you give a little discount?",
+    "note": "Polite, friendly way to negotiate at markets.",
+    "difficulty": 2,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "ลด",
+        "roman": "lót",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หน่อย",
+        "roman": "nòi",
         "tone": "low",
         "consonantClass": "high",
         "ending": "live",
@@ -6517,143 +7730,109 @@
         "toneMark": "ek"
       },
       {
-        "thai": "ไม้",
-        "roman": "mái",
-        "tone": "high",
-        "consonantClass": "low",
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
         "ending": "live",
         "vowelLength": "short",
         "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
       }
     ],
     "tokens": [
       {
-        "text": "หน่อ"
+        "text": "ลด",
+        "wordId": "lot"
       },
       {
-        "text": "ไม้"
+        "text": "หน่อย",
+        "wordId": "noi-please"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
       }
     ]
   },
   {
-    "id": "conv-fai-mai",
-    "thai": "ไฟไหม้",
-    "transliteration": "fai mâi",
-    "meaning": "fire; be on fire",
-    "note": "The two ไ vowel signs make this phrase visually distinctive.",
+    "id": "conv-phaeng-pai-noi",
+    "thai": "แพงไปหน่อย",
+    "transliteration": "phaeng pai nòi",
+    "meaning": "It's a bit too expensive.",
+    "note": "ไปหน่อย after an adjective softens 'too...' to 'a bit too...'.",
     "difficulty": 2,
-    "tags": ["event", "verb", "practice"],
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "ไฟ",
-        "roman": "fai",
+        "thai": "แพง",
+        "roman": "phaeng",
         "tone": "mid",
         "consonantClass": "low",
         "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไป",
+        "roman": "pai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
         "vowelLength": "short"
       },
       {
-        "thai": "ไหม้",
-        "roman": "mâi",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ไฟ",
-        "wordId": "fai"
-      },
-      {
-        "text": "ไหม้"
-      }
-    ]
-  },
-  {
-    "id": "conv-mat-ma",
-    "thai": "หมัดหมา",
-    "transliteration": "màt mǎ",
-    "meaning": "dog flea",
-    "note": "Both syllables begin with a leading ห consonant pattern.",
-    "difficulty": 2,
-    "tags": ["animal", "practice"],
-    "syllables": [
-      {
-        "thai": "หมัด",
-        "roman": "màt",
+        "thai": "หน่อย",
+        "roman": "nòi",
         "tone": "low",
         "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "หมา",
-        "roman": "mǎ",
-        "tone": "rising",
-        "consonantClass": "high",
         "ending": "live",
-        "vowelLength": "long"
+        "vowelLength": "long",
+        "toneMark": "ek"
       }
     ],
     "tokens": [
       {
-        "text": "หมัด"
+        "text": "แพง",
+        "wordId": "phaeng"
       },
       {
-        "text": "หมา",
-        "wordId": "maa-dog"
+        "text": "ไป",
+        "wordId": "pai"
+      },
+      {
+        "text": "หน่อย",
+        "wordId": "noi-please"
       }
     ]
   },
   {
-    "id": "conv-kha-mu",
-    "thai": "ขาหมู",
-    "transliteration": "khǎ mǔ",
-    "meaning": "pork leg",
-    "note": "Read it as ขา, leg, plus หมู, pork.",
+    "id": "conv-kho-du-kon-na",
+    "thai": "ขอดูก่อนนะ",
+    "transliteration": "khǒ du kòn ná",
+    "meaning": "Just looking for now.",
+    "note": "Polite way to tell shop staff you're still browsing.",
     "difficulty": 1,
-    "tags": ["food", "practice"],
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "ขา",
-        "roman": "khǎ",
+        "thai": "ขอ",
+        "roman": "khǒ",
         "tone": "rising",
         "consonantClass": "high",
         "ending": "live",
         "vowelLength": "long"
       },
-      {
-        "thai": "หมู",
-        "roman": "mǔ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ขา",
-        "wordId": "khaa-leg"
-      },
-      {
-        "text": "หมู",
-        "wordId": "muu"
-      }
-    ]
-  },
-  {
-    "id": "conv-du-mi",
-    "thai": "ดูหมี",
-    "transliteration": "du mǐ",
-    "meaning": "look at the bear",
-    "note": "Both chunks use a long vowel sound.",
-    "difficulty": 1,
-    "tags": ["verb", "animal", "practice"],
-    "syllables": [
       {
         "thai": "ดู",
         "roman": "du",
@@ -6663,112 +7842,150 @@
         "vowelLength": "long"
       },
       {
-        "thai": "หมี",
-        "roman": "mǐ",
-        "tone": "rising",
-        "consonantClass": "high",
+        "thai": "ก่อน",
+        "roman": "kòn",
+        "tone": "low",
+        "consonantClass": "mid",
         "ending": "live",
-        "vowelLength": "long"
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "นะ",
+        "roman": "ná",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
       }
     ],
     "tokens": [
+      {
+        "text": "ขอ",
+        "wordId": "kho-ask"
+      },
       {
         "text": "ดู",
         "wordId": "duu"
       },
       {
-        "text": "หมี",
-        "wordId": "mii-bear"
+        "text": "ก่อน",
+        "wordId": "gon-before"
+      },
+      {
+        "text": "นะ",
+        "wordId": "na-kha"
       }
     ]
   },
   {
-    "id": "conv-pi-naa",
-    "thai": "ปีหน้า",
-    "transliteration": "pi nâa",
-    "meaning": "next year",
-    "note": "หน้า means next when it follows a unit of time.",
+    "id": "conv-kho-long-dai-mai",
+    "thai": "ขอลองได้ไหม",
+    "transliteration": "khǒ long dâi mǎi",
+    "meaning": "Can I try this on / try this?",
+    "note": "Works both for trying on clothes and sampling food.",
     "difficulty": 1,
-    "tags": ["time", "practice"],
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "ปี",
-        "roman": "pi",
-        "tone": "mid",
-        "consonantClass": "mid",
+        "thai": "ขอ",
+        "roman": "khǒ",
+        "tone": "rising",
+        "consonantClass": "high",
         "ending": "live",
         "vowelLength": "long"
       },
       {
-        "thai": "หน้า",
-        "roman": "nâa",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ปี",
-        "wordId": "pii"
-      },
-      {
-        "text": "หน้า"
-      }
-    ]
-  },
-  {
-    "id": "conv-ya-kha",
-    "thai": "หญ้าคา",
-    "transliteration": "yâ kha",
-    "meaning": "cogon grass",
-    "note": "Read the initial หญ cluster in หญ้า as a y sound.",
-    "difficulty": 3,
-    "tags": ["plant", "practice"],
-    "syllables": [
-      {
-        "thai": "หญ้า",
-        "roman": "yâ",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "คา",
-        "roman": "kha",
+        "thai": "ลอง",
+        "roman": "long",
         "tone": "mid",
         "consonantClass": "low",
         "ending": "live",
         "vowelLength": "long"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
       }
     ],
     "tokens": [
       {
-        "text": "หญ้า"
+        "text": "ขอ",
+        "wordId": "kho-ask"
       },
       {
-        "text": "คา"
+        "text": "ลอง",
+        "wordId": "long-try"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
       }
     ]
   },
   {
-    "id": "conv-pha-mai",
-    "thai": "ผ้าไหม",
-    "transliteration": "phâ mǎi",
-    "meaning": "silk cloth",
-    "note": "Read it as ผ้า, cloth, plus ไหม, silk.",
-    "difficulty": 2,
-    "tags": ["object", "clothing", "practice"],
+    "id": "conv-mi-sais-yai-kwa-ni-mai",
+    "thai": "มีไซส์ใหญ่กว่านี้ไหม",
+    "transliteration": "mi sái yài kwà ní mǎi",
+    "meaning": "Do you have a bigger size?",
+    "note": "Swap ใหญ่ (big) for เล็ก (small) to ask for a smaller size.",
+    "difficulty": 3,
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "ผ้า",
-        "roman": "phâ",
-        "tone": "falling",
+        "thai": "มี",
+        "roman": "mi",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไซส์",
+        "roman": "sái",
+        "tone": "high",
+        "irregular": true
+      },
+      {
+        "thai": "ใหญ่",
+        "roman": "yài",
+        "tone": "low",
         "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "กว่า",
+        "roman": "kwà",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
         "ending": "live",
         "vowelLength": "long",
         "toneMark": "tho"
@@ -6784,7 +8001,24 @@
     ],
     "tokens": [
       {
-        "text": "ผ้า"
+        "text": "มี",
+        "wordId": "mii"
+      },
+      {
+        "text": "ไซส์",
+        "wordId": "sais"
+      },
+      {
+        "text": "ใหญ่",
+        "wordId": "yai"
+      },
+      {
+        "text": "กว่า",
+        "wordId": "kwaa"
+      },
+      {
+        "text": "นี้",
+        "wordId": "nii-this"
       },
       {
         "text": "ไหม",
@@ -6793,724 +8027,210 @@
     ]
   },
   {
-    "id": "conv-phu-yai",
-    "thai": "ผู้ใหญ่",
-    "transliteration": "phû yài",
-    "meaning": "adult; elder",
-    "note": "The silent ห in ใหญ่ helps determine the tone.",
-    "difficulty": 2,
-    "tags": ["people", "practice"],
-    "syllables": [
-      {
-        "thai": "ผู้",
-        "roman": "phû",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "ใหญ่",
-        "roman": "yài",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ผู้ใหญ่",
-        "wordId": "phuu-yai"
-      }
-    ]
-  },
-  {
-    "id": "conv-wing-ni",
-    "thai": "วิ่งหนี",
-    "transliteration": "wîng nǐ",
-    "meaning": "run away",
-    "note": "Read it as วิ่ง, run, plus หนี, escape.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "วิ่ง",
-        "roman": "wîng",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      },
-      {
-        "thai": "หนี",
-        "roman": "nǐ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "วิ่ง",
-        "wordId": "wing"
-      },
-      {
-        "text": "หนี",
-        "wordId": "nii-run-away"
-      }
-    ]
-  },
-  {
-    "id": "conv-wi-phom",
-    "thai": "หวีผม",
-    "transliteration": "wǐ phòm",
-    "meaning": "comb one's hair",
-    "note": "Read it as หวี, comb, plus ผม, hair.",
-    "difficulty": 2,
-    "tags": ["verb", "body", "practice"],
-    "syllables": [
-      {
-        "thai": "หวี",
-        "roman": "wǐ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ผม",
-        "roman": "phòm",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หวี"
-      },
-      {
-        "text": "ผม",
-        "wordId": "phom"
-      }
-    ]
-  },
-  {
-    "id": "conv-wap-wam",
-    "thai": "วาบหวาม",
-    "transliteration": "wâp wǎm",
-    "meaning": "sensually thrilled; stirred",
-    "note": "The leading ห in หวาม shapes the second syllable's tone.",
-    "difficulty": 3,
-    "tags": ["feeling", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "วาบ",
-        "roman": "wâp",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หวาม",
-        "roman": "wǎm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "วาบหวาม"
-      }
-    ]
-  },
-  {
-    "id": "conv-wat-wan",
-    "thai": "หวาดหวั่น",
-    "transliteration": "wàt wàn",
-    "meaning": "fearful; apprehensive",
-    "note": "Both halves begin with the หว consonant cluster.",
-    "difficulty": 3,
-    "tags": ["feeling", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "หวาด",
-        "roman": "wàt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หวั่น",
-        "roman": "wàn",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หวาดหวั่น"
-      }
-    ]
-  },
-  {
-    "id": "conv-ta-le",
-    "thai": "ตาเหล่",
-    "transliteration": "ta lè",
-    "meaning": "cross-eyed; squinting",
-    "note": "Read it as ตา, eye, plus เหล่, squinting.",
-    "difficulty": 2,
-    "tags": ["body", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "ตา",
-        "roman": "ta",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "เหล่",
-        "roman": "lè",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ตาเหล่"
-      }
-    ]
-  },
-  {
-    "id": "conv-khao-lam",
-    "thai": "ข้าวหลาม",
-    "transliteration": "khâo lǎm",
-    "meaning": "sticky rice roasted in bamboo",
-    "note": "This food name is read as ข้าว plus หลาม.",
-    "difficulty": 2,
-    "tags": ["food", "practice"],
-    "syllables": [
-      {
-        "thai": "ข้าว",
-        "roman": "khâo",
-        "tone": "falling",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      },
-      {
-        "thai": "หลาม",
-        "roman": "lǎm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ข้าวหลาม"
-      }
-    ]
-  },
-  {
-    "id": "conv-yiat-yam",
-    "thai": "เหยียดหยาม",
-    "transliteration": "yìat yǎm",
-    "meaning": "disdain; look down on",
-    "note": "The final ด in เหยียด is pronounced as a t stop.",
-    "difficulty": 3,
-    "tags": ["verb", "feeling", "practice"],
-    "syllables": [
-      {
-        "thai": "เหยียด",
-        "roman": "yìat",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หยาม",
-        "roman": "yǎm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เหยียด"
-      },
-      {
-        "text": "หยาม"
-      }
-    ]
-  },
-  {
-    "id": "conv-luk-lan",
-    "thai": "ลูกหลาน",
-    "transliteration": "lûk lǎn",
-    "meaning": "children and descendants",
-    "note": "Read it as ลูก plus หลาน.",
-    "difficulty": 2,
-    "tags": ["family", "people", "practice"],
-    "syllables": [
-      {
-        "thai": "ลูก",
-        "roman": "lûk",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หลาน",
-        "roman": "lǎn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ลูก",
-        "wordId": "luk"
-      },
-      {
-        "text": "หลาน"
-      }
-    ]
-  },
-  {
-    "id": "conv-len-lon",
-    "thai": "เหลนโหลน",
-    "transliteration": "lěn lǒn",
-    "meaning": "great-grandchildren and later descendants",
-    "note": "The leading ห is silent in both family terms.",
-    "difficulty": 3,
-    "tags": ["family", "people", "practice"],
-    "syllables": [
-      {
-        "thai": "เหลน",
-        "roman": "lěn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "โหลน",
-        "roman": "lǒn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เหลน"
-      },
-      {
-        "text": "โหลน"
-      }
-    ]
-  },
-  {
-    "id": "conv-nam-tam",
-    "thai": "หนามตำ",
-    "transliteration": "nǎm tam",
-    "meaning": "be pricked by a thorn",
-    "note": "Read it as หนาม, thorn, plus ตำ, prick.",
-    "difficulty": 2,
-    "tags": ["event", "plant", "practice"],
-    "syllables": [
-      {
-        "thai": "หนาม",
-        "roman": "nǎm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ตำ",
-        "roman": "tam",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หนาม"
-      },
-      {
-        "text": "ตำ"
-      }
-    ]
-  },
-  {
-    "id": "conv-yot-laem",
-    "thai": "ยอดแหลม",
-    "transliteration": "yôt lǎem",
-    "meaning": "pointed tip; sharp peak",
-    "note": "The final ด in ยอด is pronounced as a t stop.",
-    "difficulty": 2,
-    "tags": ["shape", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "ยอด",
-        "roman": "yôt",
-        "tone": "falling",
-        "consonantClass": "low",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "แหลม",
-        "roman": "lǎem",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ยอด"
-      },
-      {
-        "text": "แหลม"
-      }
-    ]
-  },
-  {
-    "id": "conv-ya-rang",
-    "thai": "หย่าร้าง",
-    "transliteration": "yà ráng",
-    "meaning": "separate; divorce",
-    "note": "Read it as two related verbs: หย่า and ร้าง.",
-    "difficulty": 3,
-    "tags": ["verb", "family", "practice"],
-    "syllables": [
-      {
-        "thai": "หย่า",
-        "roman": "yà",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "ek"
-      },
-      {
-        "thai": "ร้าง",
-        "roman": "ráng",
-        "tone": "high",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หย่า"
-      },
-      {
-        "text": "ร้าง"
-      }
-    ]
-  },
-  {
-    "id": "conv-yot-yoi",
-    "thai": "หยดย้อย",
-    "transliteration": "yòt yói",
-    "meaning": "drip down; hang in drops",
-    "note": "The final ด in หยด is pronounced as a t stop.",
-    "difficulty": 3,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หยด",
-        "roman": "yòt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ย้อย",
-        "roman": "yói",
-        "tone": "high",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หยด"
-      },
-      {
-        "text": "ย้อย"
-      }
-    ]
-  },
-  {
-    "id": "conv-tok-lon",
-    "thai": "ตกหล่น",
-    "transliteration": "tòk lòn",
-    "meaning": "fall off; be omitted",
-    "note": "Both chunks end with a short final consonant sound.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "ตก",
-        "roman": "tòk",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "dead",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "หล่น",
-        "roman": "lòn",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ตกหล่น"
-      }
-    ]
-  },
-  {
-    "id": "conv-ngon-kai",
-    "thai": "หงอนไก่",
-    "transliteration": "ngǒn kài",
-    "meaning": "rooster's comb",
-    "note": "Read it as หงอน, comb, plus ไก่, chicken.",
-    "difficulty": 2,
-    "tags": ["animal", "body", "practice"],
-    "syllables": [
-      {
-        "thai": "หงอน",
-        "roman": "ngǒn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ไก่",
-        "roman": "kài",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "ek"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หงอน"
-      },
-      {
-        "text": "ไก่",
-        "wordId": "kai"
-      }
-    ]
-  },
-  {
-    "id": "conv-phom-ngok",
-    "thai": "ผมหงอก",
-    "transliteration": "phǒm ngòk",
-    "meaning": "gray hair",
-    "note": "Read it as ผม, hair, plus หงอก, gray.",
-    "difficulty": 2,
-    "tags": ["body", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "ผม",
-        "roman": "phǒm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "หงอก",
-        "roman": "ngòk",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ผม",
-        "wordId": "phom"
-      },
-      {
-        "text": "หงอก"
-      }
-    ]
-  },
-  {
-    "id": "conv-mon-nun",
-    "thai": "หมอนหนุน",
-    "transliteration": "mǒn nǔn",
-    "meaning": "supporting pillow",
-    "note": "Both chunks use a silent leading ห.",
-    "difficulty": 2,
-    "tags": ["home", "object", "practice"],
-    "syllables": [
-      {
-        "thai": "หมอน",
-        "roman": "mǒn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หนุน",
-        "roman": "nǔn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมอน"
-      },
-      {
-        "text": "หนุน"
-      }
-    ]
-  },
-  {
-    "id": "conv-mun-klap",
-    "thai": "หมุนกลับ",
-    "transliteration": "mǔn klàp",
-    "meaning": "turn back; rotate back",
-    "note": "Read it as หมุน, turn, plus กลับ, return.",
-    "difficulty": 2,
-    "tags": ["verb", "movement", "practice"],
-    "syllables": [
-      {
-        "thai": "หมุน",
-        "roman": "mǔn",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "กลับ",
-        "roman": "klàp",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "dead",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมุน"
-      },
-      {
-        "text": "กลับ",
-        "wordId": "klap"
-      }
-    ]
-  },
-  {
-    "id": "conv-long-lai",
-    "thai": "หลงใหล",
-    "transliteration": "lǒng lǎi",
-    "meaning": "be fascinated; be infatuated",
-    "note": "The leading ห is silent in both syllables.",
-    "difficulty": 3,
-    "tags": ["feeling", "verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หลง",
-        "roman": "lǒng",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ใหล",
-        "roman": "lǎi",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หลงใหล"
-      }
-    ]
-  },
-  {
-    "id": "conv-nam-lai",
-    "thai": "น้ำไหล",
-    "transliteration": "nám lǎi",
-    "meaning": "water flows",
-    "note": "Read it as น้ำ, water, plus ไหล, flow.",
+    "id": "conv-mi-si-uen-mai",
+    "thai": "มีสีอื่นไหม",
+    "transliteration": "mi sǐ ùen mǎi",
+    "meaning": "Do you have other colors?",
+    "note": "สีอื่น literally means 'other color'.",
     "difficulty": 1,
-    "tags": ["nature", "verb", "practice"],
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "น้ำ",
-        "roman": "nám",
+        "thai": "มี",
+        "roman": "mi",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "สี",
+        "roman": "sǐ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "อื่น",
+        "roman": "ùen",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "มี",
+        "wordId": "mii"
+      },
+      {
+        "text": "สี",
+        "wordId": "sii-color"
+      },
+      {
+        "text": "อื่น",
+        "wordId": "uen"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-ao-an-ni-loei",
+    "thai": "เอาอันนี้เลย",
+    "transliteration": "ao an ní loei",
+    "meaning": "I'll take this one.",
+    "note": "เลย adds decisiveness ('I'll go ahead and take this one').",
+    "difficulty": 1,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "เอา",
+        "roman": "ao",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อัน",
+        "roman": "an",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
         "tone": "high",
         "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "เลย",
+        "roman": "loei",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เอา",
+        "wordId": "ao"
+      },
+      {
+        "text": "อันนี้",
+        "wordId": "an-nii"
+      },
+      {
+        "text": "เลย",
+        "wordId": "loei"
+      }
+    ]
+  },
+  {
+    "id": "conv-rap-bat-mai",
+    "thai": "รับบัตรไหม",
+    "transliteration": "ráp bàt mǎi",
+    "meaning": "Do you accept cards?",
+    "note": "รับ means accept/receive, and บัตร means card.",
+    "difficulty": 1,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "",
+        "roman": "ráp",
+        "tone": "high",
+        "irregular": true
+      },
+      {
+        "thai": "",
+        "roman": "bàt",
+        "tone": "low",
+        "irregular": true
+      },
+      {
+        "thai": "",
+        "roman": "mǎi",
+        "tone": "rising",
+        "irregular": true
+      }
+    ],
+    "tokens": [
+      {
+        "text": "รับบัตร",
+        "wordId": "rap-bat"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-sakaen-jaai-dai-mai",
+    "thai": "สแกนจ่ายได้ไหม",
+    "transliteration": "sà-kaen jài dâi mǎi",
+    "meaning": "Can I scan to pay?",
+    "note": "QR PromptPay scanning is the standard way to pay across modern Thailand.",
+    "difficulty": 2,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "ส",
+        "roman": "sà",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แกน",
+        "roman": "kaen",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "จ่าย",
+        "roman": "jài",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
         "ending": "live",
         "vowelLength": "short",
         "toneMark": "tho"
       },
       {
-        "thai": "ไหล",
-        "roman": "lǎi",
+        "thai": "ไหม",
+        "roman": "mǎi",
         "tone": "rising",
         "consonantClass": "high",
         "ending": "live",
@@ -7519,179 +8239,534 @@
     ],
     "tokens": [
       {
-        "text": "น้ำ",
-        "wordId": "naam"
+        "text": "สแกน"
       },
       {
-        "text": "ไหล",
-        "wordId": "lai"
+        "text": "จ่าย",
+        "wordId": "jaai"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
       }
     ]
   },
   {
-    "id": "conv-lai-khwa",
-    "thai": "ไหล่ขวา",
-    "transliteration": "lài khwǎ",
-    "meaning": "right shoulder",
-    "note": "Read it as ไหล่, shoulder, plus ขวา, right.",
-    "difficulty": 2,
-    "tags": ["body", "direction", "practice"],
+    "id": "conv-mai-rap-thung",
+    "thai": "ไม่รับถุง",
+    "transliteration": "mâi ráp thǔng",
+    "meaning": "No bag, thanks.",
+    "note": "Standard reply at 7-Eleven and convenience stores.",
+    "difficulty": 1,
+    "tags": ["shopping"],
     "syllables": [
       {
-        "thai": "ไหล่",
-        "roman": "lài",
-        "tone": "low",
-        "consonantClass": "high",
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
         "ending": "live",
         "vowelLength": "short",
         "toneMark": "ek"
       },
       {
-        "thai": "ขวา",
-        "roman": "khwǎ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ไหล่"
-      },
-      {
-        "text": "ขวา"
-      }
-    ]
-  },
-  {
-    "id": "conv-lok-luang",
-    "thai": "หลอกลวง",
-    "transliteration": "lǒk luang",
-    "meaning": "deceive; trick",
-    "note": "The first syllable ends with a k stop before ลวง.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หลอ",
-        "roman": "lǒk",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "กลวง",
-        "roman": "luang",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หลอก"
-      },
-      {
-        "text": "ลวง"
-      }
-    ]
-  },
-  {
-    "id": "conv-ngao-ngoi",
-    "thai": "เหงาหงอย",
-    "transliteration": "ngǎo ngǒi",
-    "meaning": "lonely and dejected",
-    "note": "Both syllables end in open vowel sounds.",
-    "difficulty": 3,
-    "tags": ["feeling", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "เหงา",
-        "roman": "ngǎo",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "หงอย",
-        "roman": "ngǒi",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เหงา",
-        "wordId": "ngao"
-      },
-      {
-        "text": "หงอย"
-      }
-    ]
-  },
-  {
-    "id": "conv-lum-luek",
-    "thai": "หลุมลึก",
-    "transliteration": "lǔm lúek",
-    "meaning": "deep hole",
-    "note": "Read it as หลุม, hole, plus ลึก, deep.",
-    "difficulty": 2,
-    "tags": ["place", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "หลุม",
-        "roman": "lǔm",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "short"
-      },
-      {
-        "thai": "ลึก",
-        "roman": "lúek",
+        "thai": "รับ",
+        "roman": "ráp",
         "tone": "high",
         "consonantClass": "low",
         "ending": "dead",
         "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หลุม"
       },
       {
-        "text": "ลึก"
-      }
-    ]
-  },
-  {
-    "id": "conv-men-naa",
-    "thai": "เหม็นหน้า",
-    "transliteration": "měn nâa",
-    "meaning": "dislike intensely; cannot stand the sight of",
-    "note": "This idiom combines เหม็น, stink, with หน้า, face.",
-    "difficulty": 3,
-    "tags": ["feeling", "verb", "practice"],
-    "syllables": [
-      {
-        "thai": "เหม็น",
-        "roman": "měn",
+        "thai": "ถุง",
+        "roman": "thǔng",
         "tone": "rising",
         "consonantClass": "high",
         "ending": "live",
         "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "รับ",
+        "wordId": "rap"
+      },
+      {
+        "text": "ถุง",
+        "wordId": "thung"
+      }
+    ]
+  },
+  {
+    "id": "conv-mai-tong-thon",
+    "thai": "ไม่ต้องทอน",
+    "transliteration": "mâi tông thon",
+    "meaning": "Keep the change.",
+    "note": "Literally 'no need to give change'; handy for taxis and stalls.",
+    "difficulty": 2,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "ไม่",
+        "roman": "mâi",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ต้อง",
+        "roman": "tông",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ทอน",
+        "roman": "thon",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไม่",
+        "wordId": "mai-not"
+      },
+      {
+        "text": "ต้อง",
+        "wordId": "tong"
+      },
+      {
+        "text": "ทอน"
+      }
+    ]
+  },
+  {
+    "id": "conv-kho-bai-set-dai-mai",
+    "thai": "ขอใบเสร็จได้ไหม",
+    "transliteration": "khǒ bai sèt dâi mǎi",
+    "meaning": "Can I have a receipt?",
+    "note": "ใบเสร็จ (receipt) drops the ร sound in เสร็จ.",
+    "difficulty": 2,
+    "tags": ["shopping"],
+    "syllables": [
+      {
+        "thai": "ขอ",
+        "roman": "khǒ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ใบ",
+        "roman": "bai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "เสร็จ",
+        "roman": "sèt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ขอ",
+        "wordId": "kho-ask"
+      },
+      {
+        "text": "ใบเสร็จ",
+        "wordId": "bai-set"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-poet-mitoe-dai-mai",
+    "thai": "เปิดมิเตอร์ได้ไหม",
+    "transliteration": "pòet mí-toe dâi mǎi",
+    "meaning": "Can you turn on the meter?",
+    "note": "Essential Bangkok taxi phrase.",
+    "difficulty": 2,
+    "tags": ["directions"],
+    "syllables": [
+      {
+        "thai": "เปิด",
+        "roman": "pòet",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "มิ",
+        "roman": "mí",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "เตอร์",
+        "roman": "toe",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "เปิด",
+        "wordId": "poet"
+      },
+      {
+        "text": "มิเตอร์"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-jot-khaang-naa",
+    "thai": "จอดข้างหน้าได้ไหม",
+    "transliteration": "jòt khâng nâ dâi mǎi",
+    "meaning": "Can you stop just ahead?",
+    "note": "ข้างหน้า means ahead / up front.",
+    "difficulty": 2,
+    "tags": ["directions"],
+    "syllables": [
+      {
+        "thai": "จอด",
+        "roman": "jòt",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ข้าง",
+        "roman": "khâng",
+        "tone": "falling",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
       },
       {
         "thai": "หน้า",
-        "roman": "nâa",
+        "roman": "nâ",
         "tone": "falling",
         "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "จอด",
+        "wordId": "jot"
+      },
+      {
+        "text": "ข้างหน้า",
+        "wordId": "khaang-naa"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-rot-tit-mak",
+    "thai": "รถติดมาก",
+    "transliteration": "rót tìt mâk",
+    "meaning": "The traffic is really bad.",
+    "note": "รถติด (literally 'cars stuck') is Bangkok's most common everyday complaint.",
+    "difficulty": 1,
+    "tags": ["directions"],
+    "syllables": [
+      {
+        "thai": "รถ",
+        "roman": "rót",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ติด",
+        "roman": "tìt",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "มาก",
+        "roman": "mâk",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "รถ",
+        "wordId": "rot"
+      },
+      {
+        "text": "ติด",
+        "wordId": "tit"
+      },
+      {
+        "text": "มาก",
+        "wordId": "mak"
+      }
+    ]
+  },
+  {
+    "id": "conv-yak-pai-ha-mo",
+    "thai": "ฉันอยากไปหาหมอ",
+    "transliteration": "chǎn yàk pai hǎ mǒ",
+    "meaning": "I need to see a doctor.",
+    "note": "ไปหาหมอ (go see a doctor) is the natural everyday phrasing.",
+    "difficulty": 2,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อยาก",
+        "roman": "yàk",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไป",
+        "roman": "pai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หา",
+        "roman": "hǎ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "หมอ",
+        "roman": "mǒ",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "อยาก",
+        "wordId": "yaak"
+      },
+      {
+        "text": "ไป",
+        "wordId": "pai"
+      },
+      {
+        "text": "หา",
+        "wordId": "haa-find"
+      },
+      {
+        "text": "หมอ",
+        "wordId": "mo-doctor"
+      }
+    ]
+  },
+  {
+    "id": "conv-chan-puat-hua",
+    "thai": "ฉันปวดหัว",
+    "transliteration": "chǎn pùat hǔa",
+    "meaning": "I have a headache.",
+    "note": "ปวด + body part expresses aches like headache or backache.",
+    "difficulty": 1,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ปวด",
+        "roman": "pùat",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "หัว",
+        "roman": "hǔa",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "ปวด",
+        "wordId": "puat"
+      },
+      {
+        "text": "หัว",
+        "wordId": "hua"
+      }
+    ]
+  },
+  {
+    "id": "conv-chan-puat-thong",
+    "thai": "ฉันปวดท้อง",
+    "transliteration": "chǎn pùat thóng",
+    "meaning": "I have a stomachache.",
+    "note": "ท้อง means stomach or belly.",
+    "difficulty": 1,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ปวด",
+        "roman": "pùat",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ท้อง",
+        "roman": "thóng",
+        "tone": "high",
+        "consonantClass": "low",
         "ending": "live",
         "vowelLength": "long",
         "toneMark": "tho"
@@ -7699,27 +8774,753 @@
     ],
     "tokens": [
       {
-        "text": "เหม็น"
+        "text": "ฉัน",
+        "wordId": "chan"
       },
       {
-        "text": "หน้า"
+        "text": "ปวด",
+        "wordId": "puat"
+      },
+      {
+        "text": "ท้อง",
+        "wordId": "thong"
       }
     ]
   },
   {
-    "id": "conv-muean-kan",
-    "thai": "เหมือนกัน",
-    "transliteration": "mǔean kan",
-    "meaning": "the same; alike; too",
-    "note": "Read it as เหมือน plus กัน.",
-    "difficulty": 2,
-    "tags": ["adjective", "conversation", "practice"],
+    "id": "conv-chan-jep-kho",
+    "thai": "ฉันเจ็บคอ",
+    "transliteration": "chǎn jèp kho",
+    "meaning": "I have a sore throat.",
+    "note": "เจ็บ is used for sore or sharp pain, and คอ means throat/neck.",
+    "difficulty": 1,
+    "tags": ["needs"],
     "syllables": [
       {
-        "thai": "เหมือน",
-        "roman": "mǔean",
+        "thai": "ฉัน",
+        "roman": "chǎn",
         "tone": "rising",
         "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "เจ็บ",
+        "roman": "jèp",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "คอ",
+        "roman": "kho",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "เจ็บ",
+        "wordId": "jep"
+      },
+      {
+        "text": "คอ",
+        "wordId": "kho-neck"
+      }
+    ]
+  },
+  {
+    "id": "conv-raan-khaai-yaa-yu-thi-nai",
+    "thai": "ร้านขายยาอยู่ที่ไหน",
+    "transliteration": "rán khǎi ya yù thî nǎi",
+    "meaning": "Where is the pharmacy?",
+    "note": "ร้านขายยา literally means 'medicine-selling shop'.",
+    "difficulty": 2,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ร้าน",
+        "roman": "rán",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ขาย",
+        "roman": "khǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ยา",
+        "roman": "ya",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "อยู่",
+        "roman": "yù",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ที่",
+        "roman": "thî",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ไหน",
+        "roman": "nǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ร้านขายยา",
+        "wordId": "raan-khaai-yaa"
+      },
+      {
+        "text": "อยู่",
+        "wordId": "yuu"
+      },
+      {
+        "text": "ที่ไหน",
+        "wordId": "thinai"
+      }
+    ]
+  },
+  {
+    "id": "conv-mi-wifi-mai",
+    "thai": "ที่นี่มีไวไฟไหม",
+    "transliteration": "thî nî mi wai-fai mǎi",
+    "meaning": "Do you have Wi-Fi here?",
+    "note": "Natural café and hotel question using มี...ไหม (do you have...?).",
+    "difficulty": 1,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ที่",
+        "roman": "thî",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "นี่",
+        "roman": "nî",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "มี",
+        "roman": "mi",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไว",
+        "roman": "wai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไฟ",
+        "roman": "fai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ที่นี่",
+        "wordId": "thii-nii"
+      },
+      {
+        "text": "มี",
+        "wordId": "mii"
+      },
+      {
+        "text": "ไวไฟ",
+        "wordId": "wai-fai"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-rahat-wifi-arai",
+    "thai": "รหัสไวไฟอะไร",
+    "transliteration": "rá-hàt wai-fai à-rai",
+    "meaning": "What is the Wi-Fi password?",
+    "note": "รหัส means password or code.",
+    "difficulty": 2,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ร",
+        "roman": "rá",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หัส",
+        "roman": "hàt",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไว",
+        "roman": "wai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไฟ",
+        "roman": "fai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "อะ",
+        "roman": "à",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไร",
+        "roman": "rai",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "รหัส",
+        "wordId": "rahat"
+      },
+      {
+        "text": "ไวไฟ",
+        "wordId": "wai-fai"
+      },
+      {
+        "text": "อะไร",
+        "wordId": "arai"
+      }
+    ]
+  },
+  {
+    "id": "conv-chuai-thaai-ruup-hai-noi",
+    "thai": "ช่วยถ่ายรูปให้หน่อยได้ไหม",
+    "transliteration": "chûai thài rûp hâi nòi dâi mǎi",
+    "meaning": "Could you take a photo for me?",
+    "note": "ให้หน่อย means 'for me, please'; very natural when asking a favor.",
+    "difficulty": 3,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "ช่วย",
+        "roman": "chûai",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ถ่าย",
+        "roman": "thài",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "รูป",
+        "roman": "rûp",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "dead",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ให้",
+        "roman": "hâi",
+        "tone": "falling",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "หน่อย",
+        "roman": "nòi",
+        "tone": "low",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ได้",
+        "roman": "dâi",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ช่วย",
+        "wordId": "chuai"
+      },
+      {
+        "text": "ถ่ายรูป",
+        "wordId": "thaai-ruup"
+      },
+      {
+        "text": "ให้",
+        "wordId": "hai"
+      },
+      {
+        "text": "หน่อย",
+        "wordId": "noi-please"
+      },
+      {
+        "text": "ได้",
+        "wordId": "dai-yes"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-ae-sia-laeo",
+    "thai": "แอร์เสียแล้ว",
+    "transliteration": "ae sǐa láeo",
+    "meaning": "The air conditioner is broken.",
+    "note": "เสียแล้ว means 'broken / out of order now'.",
+    "difficulty": 2,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "แอร์",
+        "roman": "ae",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "เสีย",
+        "roman": "sǐa",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "แล้ว",
+        "roman": "láeo",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "แอร์",
+        "wordId": "ae"
+      },
+      {
+        "text": "เสีย",
+        "wordId": "sia"
+      },
+      {
+        "text": "แล้ว",
+        "wordId": "laeo"
+      }
+    ]
+  },
+  {
+    "id": "conv-krapao-chan-haai",
+    "thai": "กระเป๋าฉันหาย",
+    "transliteration": "krà-pǎo chǎn hǎi",
+    "meaning": "My bag is missing / lost.",
+    "note": "Swap กระเป๋า for โทรศัพท์ (phone) or กุญแจ (key) when something is lost.",
+    "difficulty": 2,
+    "tags": ["needs"],
+    "syllables": [
+      {
+        "thai": "กระ",
+        "roman": "krà",
+        "tone": "low",
+        "consonantClass": "mid",
+        "ending": "dead",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "เป๋า",
+        "roman": "pǎo",
+        "tone": "rising",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "chattawa"
+      },
+      {
+        "thai": "ฉัน",
+        "roman": "chǎn",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "หาย",
+        "roman": "hǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "long"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "กระเป๋า",
+        "wordId": "krapao"
+      },
+      {
+        "text": "ฉัน",
+        "wordId": "chan"
+      },
+      {
+        "text": "หาย",
+        "wordId": "haai"
+      }
+    ]
+  },
+  {
+    "id": "conv-wan-ni-wang-mai",
+    "thai": "วันนี้ว่างไหม",
+    "transliteration": "wan ní wâng mǎi",
+    "meaning": "Are you free today?",
+    "note": "ว่าง means free / available; standard way to start making plans.",
+    "difficulty": 1,
+    "tags": ["time"],
+    "syllables": [
+      {
+        "thai": "วัน",
+        "roman": "wan",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "นี้",
+        "roman": "ní",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "ว่าง",
+        "roman": "wâng",
+        "tone": "falling",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "ek"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "วันนี้",
+        "wordId": "wan-nii"
+      },
+      {
+        "text": "ว่าง",
+        "wordId": "wang"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-pai-duai-kan-mai",
+    "thai": "ไปด้วยกันไหม",
+    "transliteration": "pai dûai kan mǎi",
+    "meaning": "Want to go together?",
+    "note": "ด้วยกัน means together; friendly everyday invitation.",
+    "difficulty": 1,
+    "tags": ["time"],
+    "syllables": [
+      {
+        "thai": "ไป",
+        "roman": "pai",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ด้วย",
+        "roman": "dûai",
+        "tone": "falling",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "กัน",
+        "roman": "kan",
+        "tone": "mid",
+        "consonantClass": "mid",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ไป",
+        "wordId": "pai"
+      },
+      {
+        "text": "ด้วยกัน",
+        "wordId": "duai-kan"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-ma-thueng-laeo",
+    "thai": "มาถึงแล้ว",
+    "transliteration": "ma thǔeng láeo",
+    "meaning": "I've arrived.",
+    "note": "What you text or say as soon as you reach a meeting spot.",
+    "difficulty": 1,
+    "tags": ["time"],
+    "syllables": [
+      {
+        "thai": "มา",
+        "roman": "ma",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ถึง",
+        "roman": "thǔeng",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      },
+      {
+        "thai": "แล้ว",
+        "roman": "láeo",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long",
+        "toneMark": "tho"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "มา",
+        "wordId": "maa"
+      },
+      {
+        "text": "ถึง",
+        "wordId": "thueng"
+      },
+      {
+        "text": "แล้ว",
+        "wordId": "laeo"
+      }
+    ]
+  },
+  {
+    "id": "conv-chai-wela-naan-mai",
+    "thai": "ใช้เวลานานไหม",
+    "transliteration": "chái we-la nan mǎi",
+    "meaning": "Does it take long?",
+    "note": "ใช้เวลา means 'take/use time', and นาน means 'a long time'.",
+    "difficulty": 2,
+    "tags": ["time"],
+    "syllables": [
+      {
+        "thai": "ใช้",
+        "roman": "chái",
+        "tone": "high",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "short",
+        "toneMark": "tho"
+      },
+      {
+        "thai": "เว",
+        "roman": "we",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ลา",
+        "roman": "la",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "นาน",
+        "roman": "nan",
+        "tone": "mid",
+        "consonantClass": "low",
+        "ending": "live",
+        "vowelLength": "long"
+      },
+      {
+        "thai": "ไหม",
+        "roman": "mǎi",
+        "tone": "rising",
+        "consonantClass": "high",
+        "ending": "live",
+        "vowelLength": "short"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "ใช้",
+        "wordId": "chai-verb"
+      },
+      {
+        "text": "เวลา",
+        "wordId": "welaa"
+      },
+      {
+        "text": "นาน",
+        "wordId": "naan"
+      },
+      {
+        "text": "ไหม",
+        "wordId": "mai-question"
+      }
+    ]
+  },
+  {
+    "id": "conv-joe-kan-hok-mong",
+    "thai": "เจอกันหกโมงนะ",
+    "transliteration": "joe kan hòk mong ná",
+    "meaning": "See you at six.",
+    "note": "เจอกัน (meet each other) + time + นะ is how Thais confirm plans.",
+    "difficulty": 2,
+    "tags": ["time"],
+    "syllables": [
+      {
+        "thai": "เจอ",
+        "roman": "joe",
+        "tone": "mid",
+        "consonantClass": "mid",
         "ending": "live",
         "vowelLength": "long"
       },
@@ -7730,363 +9531,52 @@
         "consonantClass": "mid",
         "ending": "live",
         "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เหมือน",
-        "wordId": "muean"
       },
       {
-        "text": "กัน"
-      }
-    ]
-  },
-  {
-    "id": "conv-luea-kho",
-    "thai": "เหลือขอ",
-    "transliteration": "lǔea khǒ",
-    "meaning": "incorrigible; outrageous",
-    "note": "This fixed expression is read as two chunks.",
-    "difficulty": 3,
-    "tags": ["adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "เหลือ",
-        "roman": "lǔea",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ขอ",
-        "roman": "khǒ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "เหลือ"
-      },
-      {
-        "text": "ขอ"
-      }
-    ]
-  },
-  {
-    "id": "conv-lak-lai",
-    "thai": "หลากหลาย",
-    "transliteration": "làk lǎi",
-    "meaning": "varied; diverse; many kinds",
-    "note": "The first chunk ends in a k stop before หลาย.",
-    "difficulty": 2,
-    "tags": ["adjective", "quantifier", "practice"],
-    "syllables": [
-      {
-        "thai": "หลาก",
-        "roman": "làk",
+        "thai": "หก",
+        "roman": "hòk",
         "tone": "low",
         "consonantClass": "high",
         "ending": "dead",
-        "vowelLength": "long"
+        "vowelLength": "short"
       },
       {
-        "thai": "หลาย",
-        "roman": "lǎi",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หลาก"
-      },
-      {
-        "text": "หลาย",
-        "wordId": "laai"
-      }
-    ]
-  },
-  {
-    "id": "conv-thong-yot",
-    "thai": "ทองหยอด",
-    "transliteration": "thong yòt",
-    "meaning": "golden egg-yolk drop dessert",
-    "note": "This Thai dessert name literally combines gold and drops.",
-    "difficulty": 2,
-    "tags": ["food", "practice"],
-    "syllables": [
-      {
-        "thai": "ทอง",
-        "roman": "thong",
+        "thai": "โมง",
+        "roman": "mong",
         "tone": "mid",
         "consonantClass": "low",
         "ending": "live",
         "vowelLength": "long"
       },
       {
-        "thai": "หยอด",
-        "roman": "yòt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "ทอง"
-      },
-      {
-        "text": "หยอด"
-      }
-    ]
-  },
-  {
-    "id": "conv-lot-nam",
-    "thai": "หลอดน้ำ",
-    "transliteration": "lòt nám",
-    "meaning": "drinking straw",
-    "note": "The final ด in หลอด is pronounced as a t stop.",
-    "difficulty": 2,
-    "tags": ["object", "food", "practice"],
-    "syllables": [
-      {
-        "thai": "หลอด",
-        "roman": "lòt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "น้ำ",
-        "roman": "nám",
+        "thai": "นะ",
+        "roman": "ná",
         "tone": "high",
         "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "short",
-        "toneMark": "tho"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หลอด"
-      },
-      {
-        "text": "น้ำ",
-        "wordId": "naam"
-      }
-    ]
-  },
-  {
-    "id": "conv-mai-ta",
-    "thai": "หมายตา",
-    "transliteration": "mǎi ta",
-    "meaning": "set one's sights on; have one's eye on",
-    "note": "This idiom combines หมาย, intend, with ตา, eye.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หมาย",
-        "roman": "mǎi",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "ตา",
-        "roman": "ta",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมายตา"
-      }
-    ]
-  },
-  {
-    "id": "conv-mong-moen",
-    "thai": "หมองเมิน",
-    "transliteration": "mǒng moen",
-    "meaning": "be distant; ignore",
-    "note": "Read this rhyming expression as two chunks.",
-    "difficulty": 3,
-    "tags": ["feeling", "verb", "practice"],
-    "syllables": [
-      {
-        "thai": "หมอง",
-        "roman": "mǒng",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "เมิน",
-        "roman": "moen",
-        "tone": "mid",
-        "consonantClass": "low",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมอง"
-      },
-      {
-        "text": "เมิน"
-      }
-    ]
-  },
-  {
-    "id": "conv-wat-klua",
-    "thai": "หวาดกลัว",
-    "transliteration": "wàt klua",
-    "meaning": "afraid; terrified",
-    "note": "Read it as two related fear words: หวาด and กลัว.",
-    "difficulty": 2,
-    "tags": ["feeling", "adjective", "practice"],
-    "syllables": [
-      {
-        "thai": "หวาด",
-        "roman": "wàt",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "กลัว",
-        "roman": "klua",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หวาด"
-      },
-      {
-        "text": "กลัว"
-      }
-    ]
-  },
-  {
-    "id": "conv-aep-yik",
-    "thai": "แอบหยิก",
-    "transliteration": "àep yìk",
-    "meaning": "secretly pinch",
-    "note": "Read it as แอบ, secretly, plus หยิก, pinch.",
-    "difficulty": 2,
-    "tags": ["verb", "practice"],
-    "syllables": [
-      {
-        "thai": "แอบ",
-        "roman": "àep",
-        "tone": "low",
-        "consonantClass": "mid",
-        "ending": "dead",
-        "vowelLength": "long"
-      },
-      {
-        "thai": "หยิก",
-        "roman": "yìk",
-        "tone": "low",
-        "consonantClass": "high",
         "ending": "dead",
         "vowelLength": "short"
       }
     ],
     "tokens": [
       {
-        "text": "แอบ"
+        "text": "เจอ",
+        "wordId": "joe"
       },
       {
-        "text": "หยิก"
-      }
-    ]
-  },
-  {
-    "id": "conv-yip-kin",
-    "thai": "หยิบกิน",
-    "transliteration": "yìp kin",
-    "meaning": "pick up and eat",
-    "note": "Read it as two consecutive actions: หยิบ and กิน.",
-    "difficulty": 2,
-    "tags": ["verb", "food", "practice"],
-    "syllables": [
-      {
-        "thai": "หยิบ",
-        "roman": "yìp",
-        "tone": "low",
-        "consonantClass": "high",
-        "ending": "dead",
-        "vowelLength": "short"
+        "text": "กัน",
+        "wordId": "kan"
       },
       {
-        "thai": "กิน",
-        "roman": "kin",
-        "tone": "mid",
-        "consonantClass": "mid",
-        "ending": "live",
-        "vowelLength": "short"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หยิบ"
+        "text": "หก",
+        "wordId": "hok"
       },
       {
-        "text": "กิน",
-        "wordId": "kin"
-      }
-    ]
-  },
-  {
-    "id": "conv-mu-yong",
-    "thai": "หมูหยอง",
-    "transliteration": "mǔ yǒng",
-    "meaning": "pork floss",
-    "note": "Read it as หมู, pork, plus หยอง, shredded and fluffy.",
-    "difficulty": 2,
-    "tags": ["food", "practice"],
-    "syllables": [
-      {
-        "thai": "หมู",
-        "roman": "mǔ",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
+        "text": "โมง",
+        "wordId": "mong"
       },
       {
-        "thai": "หยอง",
-        "roman": "yǒng",
-        "tone": "rising",
-        "consonantClass": "high",
-        "ending": "live",
-        "vowelLength": "long"
-      }
-    ],
-    "tokens": [
-      {
-        "text": "หมูหยอง"
+        "text": "นะ",
+        "wordId": "na-kha"
       }
     ]
   }

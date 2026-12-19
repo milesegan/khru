@@ -21,24 +21,26 @@ export type WordStudyCategory =
   | AgeStudyCategory
   | "all"
   | "basics"
-  | "people"
-  | "food"
-  | "places"
-  | "time"
   | "actions"
   | "describing"
+  | "food"
+  | "shopping"
+  | "places"
+  | "time"
+  | "people"
   | "home"
   | "body"
   | "signs";
 
 export type ConversationStudyCategory =
   | "all"
-  | "practice"
   | "greetings"
   | "courtesy"
   | "introductions"
-  | "needs"
+  | "food"
+  | "shopping"
   | "directions"
+  | "needs"
   | "time";
 
 export type StudyCategory = WordStudyCategory | ConversationStudyCategory;

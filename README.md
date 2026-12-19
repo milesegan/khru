@@ -12,7 +12,7 @@ A minimal, responsive web app for native English speakers learning to read and h
 
 ## Features
 
-- **Spaced repetition (`Words` & `Conversation` decks):** 547 Thai vocabulary entries plus 152 conversation, compound, and phrase cards, introducing unseen cards progressively by difficulty with real spaced review intervals (`Again`, `Got it`, `Easy`), instant Undo, and Practice Ahead
+- **Spaced repetition (`Words` & `Conversation` decks):** 750 Thai vocabulary entries plus 153 everyday conversation sentence cards, introducing unseen cards progressively by difficulty with real spaced review intervals (`Again`, `Got it`, `Easy`), instant Undo, and Practice Ahead
 - **Age 6–11 reading levels & topic categories:** Grouped category selector showing per-category mastery counts across all 349 study-sheet words and topic decks
 - **Syllable & tone-rule decoding:** Precomputed syllable breakdowns showing consonant class, live/dead ending, vowel length, tone marks, leading-consonant inheritance, and irregular spelling indicators
 - **Thai script font training:** Switch between looped (`Sarabun`), loopless (`IBM Plex Sans Thai`), or per-card mixed typography

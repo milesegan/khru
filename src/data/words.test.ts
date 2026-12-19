@@ -13,8 +13,8 @@ function getDuplicateIds(ids: string[]) {
 
 describe("study datasets", () => {
   it("passes runtime schema validation for both JSON decks", () => {
-    expect(validateDeck(words, "words")).toHaveLength(547);
-    expect(validateDeck(conversation, "conversation")).toHaveLength(152);
+    expect(validateDeck(words, "words")).toHaveLength(750);
+    expect(validateDeck(conversation, "conversation")).toHaveLength(153);
   });
 
   it("includes precomputed syllable breakdowns for every card", () => {
@@ -95,29 +95,50 @@ describe("study datasets", () => {
     expect(getDuplicateIds(allIds)).toEqual([]);
   });
 
-  it("classifies the image vocabulary by entry structure", () => {
-    const wordIds = new Set(words.map((item) => item.id));
-    const conversationIds = new Set(conversation.map((item) => item.id));
+  it("covers every topic category and avoids orphan non-age words", () => {
+    const wordTopics = [
+      "basics",
+      "actions",
+      "describing",
+      "food",
+      "shopping",
+      "places",
+      "time",
+      "people",
+      "home",
+      "body",
+      "signs",
+    ] as const;
+    for (const category of wordTopics) {
+      expect(
+        getMatchingItems(words, "words", "", category).length,
+      ).toBeGreaterThanOrEqual(20);
+    }
 
-    expect([...wordIds]).toEqual(
-      expect.arrayContaining([
-        "hru-hraa",
-        "wa-we",
-        "luk-lik",
-        "noi-naa",
-        "yum-yim",
-        "yuk-yik",
-      ]),
-    );
-    expect([...conversationIds]).toEqual(
-      expect.arrayContaining([
-        "conv-mo-du",
-        "conv-pai-nai",
-        "conv-no-mai",
-        "conv-khao-lam",
-        "conv-muean-kan",
-        "conv-mu-yong",
-      ]),
-    );
+    const conversationTopics = [
+      "greetings",
+      "courtesy",
+      "introductions",
+      "food",
+      "shopping",
+      "directions",
+      "needs",
+      "time",
+    ] as const;
+    for (const category of conversationTopics) {
+      expect(
+        getMatchingItems(conversation, "conversation", "", category).length,
+      ).toBeGreaterThanOrEqual(12);
+    }
+
+    const ageSet = new Set(Object.values(AGE_VOCABULARY).flat());
+    for (const item of words) {
+      if (ageSet.has(item.thai)) continue;
+      const inAnyTopic = wordTopics.some(
+        (category) =>
+          getMatchingItems([item], "words", "", category).length > 0,
+      );
+      expect(inAnyTopic).toBe(true);
+    }
   });
 });

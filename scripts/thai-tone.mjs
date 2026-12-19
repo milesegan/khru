@@ -52,8 +52,9 @@ const isCluster = (a, b) => CLUSTERS.has(a + b);
 const THAI_KARAN_RE =
   /[\u0e01-\u0e2e][\u0e30-\u0e39\u0e47]?[\u0e48-\u0e4b]?\u0e4c/g;
 // A syllable takes only one final consonant; a second one is silent.
+// Exclude the diphthong vowel glides ีย (เ-ียC) and ือ (เ-ือC).
 const THAI_DOUBLE_FINAL_RE =
-  /([\u0e30-\u0e39\u0e47])([\u0e01-\u0e2e])([\u0e01-\u0e2e])$/u;
+  /(?:[\u0e30-\u0e34\u0e36\u0e38-\u0e39\u0e47][\u0e01-\u0e2e]|\u0e35(?!ย)[\u0e01-\u0e2e]|\u0e37(?!อ)[\u0e01-\u0e2e])[\u0e01-\u0e2e]$/u;
 
 const isConsonant = (c) => c >= "ก" && c <= "ฮ";
 export function consonantClass(c) {
@@ -172,7 +173,12 @@ export function segmentSyllables(thai) {
         if (!text) return;
         const rest = parse(i + text.length);
         if (!rest) return;
-        const own = meta.bare ? 10 : meta.implied ? 3 : 0;
+        const isLeadingLead =
+          meta.bare &&
+          text.length === 1 &&
+          consonantClass(text[0]) !== "low" &&
+          H_LEADABLE.has(bare[i + 1]);
+        const own = isLeadingLead ? 9 : meta.bare ? 10 : meta.implied ? 3 : 0;
         const cost = own + extra + rest.cost + 1; // +1 mildly prefers fewer syllables
         if (!best || cost < best.cost) {
           best = {
@@ -246,10 +252,10 @@ export function deriveTone(span) {
   let effClass;
   let initialLen = 1;
   const [c0, c1] = consonants;
-  if (c0 === "ห" && c1 && H_LEADABLE.has(c1)) {
+  if (c0 === "ห" && c1 && H_LEADABLE.has(c1) && text.includes(`ห${c1}`)) {
     effClass = "high";
     initialLen = 2;
-  } else if (c0 === "อ" && c1 === "ย") {
+  } else if (c0 === "อ" && c1 === "ย" && text.includes("อย")) {
     effClass = "mid";
     initialLen = 2;
   } else if (c1 && isCluster(c0, c1) && !meta.bare) {
@@ -420,6 +426,24 @@ export const IRREGULARS = {
   อนาคต: ["low", "mid", "high"],
   อนุญาต: ["low", "high", "falling"],
   อุปสรรค: ["low", "low", "low"],
+  แล้วก็: ["high", "falling"],
+  ตำรวจ: ["mid", "low"],
+  ต่างชาติ: ["low", "falling"],
+  ไซส์: ["high"],
+  อันตราย: ["mid", "low", "mid"],
+  ปกติ: ["low", "low", "low"],
+  บริการ: ["mid", "high", "mid"],
+  ภาษาไทยเรียกว่าอะไร: [
+    "mid",
+    "rising",
+    "mid",
+    "falling",
+    "falling",
+    "low",
+    "mid",
+  ],
+  มีไซส์ใหญ่กว่านี้ไหม: ["mid", "high", "low", "low", "high", "rising"],
+  รับบัตรไหม: ["high", "low", "rising"],
 };
 
 /** Place a tone diacritic on the first vowel letter of a romanised syllable. */
@@ -481,6 +505,13 @@ export function analyzeSyllables(thai, transliteration) {
 
   if (irregularTones) {
     const spansAlign = spans.length === irregularTones.length;
+    const derivedInfos = spansAlign
+      ? spans.map((span) => deriveTone(span))
+      : [];
+    const mismatches = spansAlign
+      ? derivedInfos.map((info, index) => info.tone !== irregularTones[index])
+      : [];
+
     return irregularTones.map((tone, index) => {
       const roman = romanTokens[index] ?? "";
       if (!spansAlign) {
@@ -493,13 +524,16 @@ export function analyzeSyllables(thai, transliteration) {
       }
 
       const span = spans[index];
-      const info = deriveTone(span);
+      const info = derivedInfos[index];
+      const adjacentMismatch =
+        mismatches[index] &&
+        (mismatches[index - 1] === true || mismatches[index + 1] === true);
       const entry = {
-        thai: span.displayText ?? span.text,
+        thai: adjacentMismatch ? "" : (span.displayText ?? span.text),
         roman,
         tone,
       };
-      if (info.tone !== tone) {
+      if (mismatches[index]) {
         entry.irregular = true;
       } else {
         if (info.effClass) entry.consonantClass = info.effClass;

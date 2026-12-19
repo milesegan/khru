@@ -34,8 +34,8 @@ describe("generate-thai-audio", () => {
     const wordItems = await readStudyItems("words");
     const convItems = await readStudyItems("conversation");
 
-    expect(wordItems).toHaveLength(547);
-    expect(convItems).toHaveLength(152);
+    expect(wordItems).toHaveLength(750);
+    expect(convItems).toHaveLength(153);
     expect(wordItems[0]).toMatchObject({
       mode: "words",
       id: "chan",
