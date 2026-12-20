@@ -20,7 +20,7 @@ export function EmptyStudyState({
 
   return (
     <article className="flex w-full max-w-2xl flex-col items-center gap-4 text-center text-muted">
-      <p className="m-0 font-serif text-2xl font-medium text-ink">
+      <p className="m-0 font-display text-2xl font-semibold tracking-[-0.02em] text-ink">
         {hasMatches
           ? "You are caught up for now."
           : `No ${itemLabel} in this category yet.`}
@@ -36,7 +36,7 @@ export function EmptyStudyState({
             <button
               type="button"
               onClick={onPracticeAhead}
-              className="rounded-full border border-ink bg-ink px-5 py-2 text-sm font-medium text-paper transition-opacity duration-150 hover:opacity-90"
+              className="rounded-xl border border-ink bg-ink px-5 py-2 text-sm font-semibold text-paper transition-opacity duration-150 hover:opacity-90"
             >
               Practice ahead
             </button>
@@ -45,7 +45,7 @@ export function EmptyStudyState({
             <button
               type="button"
               onClick={onBrowseDeck}
-              className="rounded-full border border-edge bg-surface px-5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-hover"
+              className="studio-surface rounded-xl border border-edge bg-surface px-5 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-hover"
             >
               Browse deck
             </button>

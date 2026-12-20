@@ -33,59 +33,59 @@ export function StudyStats({
       : 0;
 
   return (
-    <section className="w-full max-w-[34rem] px-3 py-2 text-left md:px-5">
-      <div className="grid justify-items-center gap-3.5">
+    <section className="w-full max-w-[34rem] px-3 py-1.5 text-left md:px-5">
+      <div className="grid justify-items-center gap-3">
         <div
           aria-hidden="true"
-          className="h-1 w-full max-w-[24rem] overflow-hidden rounded-full bg-edge/35"
+          className="h-1 w-full max-w-[24rem] overflow-hidden rounded-full bg-edge/50"
         >
           <div
-            className="h-full rounded-full bg-accent transition-[width] duration-300"
+            className="h-full rounded-full bg-success transition-[width] duration-300"
             style={{ width: `${masteredPct}%` }}
           />
         </div>
 
         <div className="grid w-full max-w-[28rem] grid-cols-4 gap-2 text-center md:gap-4">
-          <article className="grid gap-0.5 border-r border-edge/35 pr-2">
-            <span className="text-[0.64rem] uppercase tracking-[0.16em] text-muted">
+          <article className="grid gap-0.5 border-r border-edge/50 pr-2">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
               Due
             </span>
             <strong
               data-testid="due-count"
-              className="font-serif text-[1.4rem] font-medium leading-none text-ink md:text-[1.6rem]"
+              className="font-mono text-[1.3rem] font-semibold leading-none tabular-nums text-ink md:text-[1.45rem]"
             >
               {dueWords}
             </strong>
           </article>
-          <article className="grid gap-0.5 border-r border-edge/35 pr-2">
-            <span className="text-[0.64rem] uppercase tracking-[0.16em] text-muted">
+          <article className="grid gap-0.5 border-r border-edge/50 pr-2">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
               New
             </span>
             <strong
               data-testid="new-count"
-              className="font-serif text-[1.4rem] font-medium leading-none text-ink md:text-[1.6rem]"
+              className="font-mono text-[1.3rem] font-semibold leading-none tabular-nums text-ink md:text-[1.45rem]"
             >
               {newWords}
             </strong>
           </article>
-          <article className="grid gap-0.5 border-r border-edge/35 pr-2">
-            <span className="text-[0.64rem] uppercase tracking-[0.16em] text-muted">
+          <article className="grid gap-0.5 border-r border-edge/50 pr-2">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
               Mastered
             </span>
             <strong
               data-testid="known-count"
-              className="font-serif text-[1.4rem] font-medium leading-none text-ink md:text-[1.6rem]"
+              className="font-mono text-[1.3rem] font-semibold leading-none tabular-nums text-success md:text-[1.45rem]"
             >
               {knownWords}
             </strong>
           </article>
           <article className="grid gap-0.5">
-            <span className="text-[0.64rem] uppercase tracking-[0.16em] text-muted">
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
               Deck
             </span>
             <strong
               data-testid="total-count"
-              className="font-serif text-[1.4rem] font-medium leading-none text-ink md:text-[1.6rem]"
+              className="font-mono text-[1.3rem] font-semibold leading-none tabular-nums text-ink md:text-[1.45rem]"
             >
               {totalWords}
             </strong>
@@ -96,7 +96,7 @@ export function StudyStats({
           {onUndo && canUndo && (
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-3 py-1.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-hover"
+              className="studio-surface inline-flex items-center gap-1.5 rounded-lg border border-edge bg-surface px-3 py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-hover"
               aria-label="Undo last rating"
               onClick={onUndo}
             >
@@ -106,7 +106,7 @@ export function StudyStats({
           )}
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-full border border-edge/55 bg-transparent px-3 py-1.5 text-[0.68rem] font-medium uppercase tracking-[0.14em] text-muted transition-[border-color,color,background] duration-200 hover:border-accent/40 hover:bg-surface hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-edge/65 bg-transparent px-3 py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-muted transition-[border-color,color,background] duration-150 hover:border-accent/50 hover:bg-surface hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-45"
             aria-label="Reset study progress"
             title={resetLabel}
             onClick={onRequestReset}

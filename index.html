@@ -2,34 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c10" />
     <script>
       try {
         var storedScheme = localStorage.getItem("color-scheme");
         if (storedScheme === "light" || storedScheme === "dark") {
           document.querySelector('meta[name="color-scheme"]').content =
             storedScheme;
+          document.querySelector('meta[name="theme-color"]').content =
+            storedScheme === "light" ? "#f3f4f6" : "#0b0c10";
+        } else if (storedScheme === "system") {
+          document.querySelector('meta[name="color-scheme"]').content =
+            "light dark";
+          document.querySelector('meta[name="theme-color"]').content =
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "#0b0c10"
+              : "#f3f4f6";
         }
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#faf6ee"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#1d1a16"
-    />
     <title>Khru Thai Tutor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Sarabun:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sarabun:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
   </head>

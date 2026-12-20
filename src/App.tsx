@@ -211,7 +211,7 @@ function StudyView({ decks }: StudyViewProps) {
           <div
             role="status"
             aria-live="polite"
-            className="known-celebration pointer-events-auto absolute top-0 z-10 flex animate-fade-in items-center gap-2 rounded-full border border-success/40 bg-success-soft px-3.5 py-1 text-xs font-medium text-success shadow-sm"
+            className="known-celebration pointer-events-auto absolute top-0 z-10 flex animate-fade-in items-center gap-2 rounded-xl border border-success/40 bg-success-soft px-3.5 py-1 font-mono text-xs font-medium text-success shadow-sm"
           >
             <span>Scheduled for later review</span>
             {undoStack.length > 0 && (

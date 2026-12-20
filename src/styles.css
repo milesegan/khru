@@ -1,32 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: light-dark(oklch(98% 0.02 75), oklch(20% 0.018 55));
-  --color-paper-strong: light-dark(oklch(94% 0.03 70), oklch(25% 0.02 52));
-  --color-surface: light-dark(
-    color-mix(in oklch, oklch(99% 0.012 78) 88%, white),
-    oklch(24% 0.018 52)
-  );
-  --color-surface-hover: light-dark(
-    color-mix(in oklch, oklch(90% 0.045 62) 65%, white),
-    oklch(29% 0.025 52)
-  );
-  --color-ink: light-dark(oklch(24% 0.03 30), oklch(93% 0.015 72));
-  --color-muted: light-dark(oklch(44% 0.03 38), oklch(71% 0.02 65));
-  --color-accent: light-dark(oklch(53% 0.12 45), oklch(73% 0.12 58));
-  --color-accent-soft: light-dark(oklch(86% 0.06 58), oklch(34% 0.055 52));
-  --color-edge: light-dark(oklch(78% 0.03 60), oklch(36% 0.022 52));
-  --color-success: light-dark(oklch(50% 0.14 152), oklch(74% 0.14 152));
-  --color-success-soft: light-dark(oklch(94% 0.05 152), oklch(28% 0.06 152));
-  --color-danger: light-dark(oklch(52% 0.17 25), oklch(72% 0.16 25));
+  --color-paper: light-dark(#f3f4f6, #0b0c10);
+  --color-paper-strong: light-dark(#e6e9ef, #11131a);
+  --color-surface: light-dark(#ffffff, #14161e);
+  --color-surface-hover: light-dark(#f6f7fa, #1c1f2b);
+  --color-ink: light-dark(#101319, #f3f5f9);
+  --color-muted: light-dark(#525a6a, #949cb0);
+  --color-accent: light-dark(#df4c17, #ff6b35);
+  --color-accent-soft: light-dark(#ffe2d4, #381e16);
+  --color-highlight: light-dark(#fde68a, #5c4310);
+  --color-highlight-ink: light-dark(#101319, #ffe999);
+  --color-edge: light-dark(#d4d9e3, #272c3a);
+  --color-success: light-dark(#059669, #34d399);
+  --color-success-soft: light-dark(#d1fae5, #0f2c22);
+  --color-danger: #dc2626;
 
-  --font-sans: "Atkinson Hyperlegible Next", "Sarabun", "Segoe UI", sans-serif;
-  --font-serif: "Fraunces", "Sarabun", Georgia, serif;
-  --font-thai-looped: "Sarabun", "Atkinson Hyperlegible Next", sans-serif;
-  --font-thai-loopless:
-    "IBM Plex Sans Thai", "Atkinson Hyperlegible Next", sans-serif;
+  --color-tone-mid: light-dark(#475569, #cbd5e1);
+  --color-tone-low: light-dark(#0284c7, #38bdf8);
+  --color-tone-falling: light-dark(#df4c17, #ff6b35);
+  --color-tone-high: light-dark(#b45309, #ffd166);
+  --color-tone-rising: light-dark(#059669, #34d399);
 
-  --animate-fade-in: fade-in 0.28s ease-out forwards;
+  --font-sans:
+    "Plus Jakarta Sans", "IBM Plex Sans Thai", "Sarabun", "Segoe UI", sans-serif;
+  --font-display:
+    "Plus Jakarta Sans", "IBM Plex Sans Thai", "Sarabun", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-thai-looped: "Sarabun", "Plus Jakarta Sans", sans-serif;
+  --font-thai-loopless: "IBM Plex Sans Thai", "Plus Jakarta Sans", sans-serif;
+
+  --animate-fade-in: fade-in 0.24s ease-out forwards;
   --animate-known-word-pulse: known-word-pulse 0.56s linear;
   --animate-known-glow-bloom: known-glow-bloom 0.56s ease-out both;
 }
@@ -115,14 +119,14 @@
     color: var(--color-ink);
     background:
       radial-gradient(
-        130% 85% at 50% -20%,
-        light-dark(oklch(94% 0.05 82), oklch(26% 0.032 52)),
-        transparent 60%
+        95% 55% at 50% -18%,
+        light-dark(rgb(223 76 23 / 0.055), rgb(255 107 53 / 0.08)),
+        transparent 62%
       ),
       linear-gradient(
         180deg,
-        light-dark(oklch(98% 0.02 82), oklch(19% 0.016 55)),
-        light-dark(oklch(96% 0.028 68), oklch(16% 0.014 48))
+        light-dark(#f8f9fb, #0e1017),
+        light-dark(#eef0f4, #0a0b0f)
       );
     background-attachment: fixed;
   }
@@ -140,18 +144,15 @@
   dialog:modal {
     overscroll-behavior: contain;
     color: var(--color-ink);
-    background-color: var(--color-paper);
+    background-color: light-dark(#f8f9fb, #11131a);
     border: 1px solid var(--color-edge);
   }
 
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: light-dark(
-      oklch(22% 0.02 45 / 0.42),
-      oklch(8% 0.01 45 / 0.68)
-    );
-    backdrop-filter: blur(3px);
+    background-color: light-dark(rgb(16 19 25 / 0.45), rgb(4 5 8 / 0.76));
+    backdrop-filter: blur(4px);
   }
 }
 
@@ -254,6 +255,12 @@
     content: "";
   }
 
+  .studio-surface {
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.06)),
+      0 1px 2px light-dark(rgb(16 19 25 / 0.06), rgb(0 0 0 / 0.35));
+  }
+
   .spoken-token {
     border-radius: 0.2em;
     transition:
@@ -263,9 +270,9 @@
   }
 
   .spoken-token-active {
-    background-color: var(--color-accent-soft);
-    box-shadow: 0 0 0 0.08em var(--color-accent-soft);
-    color: var(--color-ink);
+    background-color: var(--color-highlight);
+    box-shadow: 0 0 0 0.08em var(--color-highlight);
+    color: var(--color-highlight-ink);
   }
 
   /* Native popover for tappable conversation word glosses.
@@ -275,12 +282,13 @@
   .word-gloss-popover[popover] {
     border: 1px solid var(--color-edge);
     border-radius: 1rem;
-    background-color: var(--color-paper);
+    background-color: var(--color-surface);
     color: var(--color-ink);
     padding: 0.875rem 1rem;
     max-width: min(20rem, calc(100vw - 2rem));
-    box-shadow: 0 12px 32px
-      light-dark(oklch(24% 0.03 30 / 0.14), oklch(5% 0.01 30 / 0.52));
+    box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.08)),
+      0 14px 36px light-dark(rgb(16 19 25 / 0.16), rgb(0 0 0 / 0.6));
   }
 
   @supports (position-area: block-end) {

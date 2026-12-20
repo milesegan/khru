@@ -77,7 +77,7 @@ export function SettingsDialog({
   }
 
   const segmentClass = (active: boolean) =>
-    `flex-1 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+    `flex-1 rounded-[0.55rem] px-3 py-1.5 text-xs font-medium transition-colors ${
       active ? "bg-ink text-paper" : "text-muted hover:text-ink"
     }`;
 
@@ -97,7 +97,7 @@ export function SettingsDialog({
       <div className="flex items-center justify-between gap-4 border-b border-edge/50 pb-3">
         <h1
           id={titleId}
-          className="m-0 font-serif text-xl font-medium text-ink"
+          className="m-0 font-display text-xl font-semibold tracking-[-0.02em] text-ink"
         >
           Study settings
         </h1>
@@ -112,7 +112,7 @@ export function SettingsDialog({
               }
             }
           }}
-          className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-surface text-muted hover:border-accent hover:text-ink"
+          className="inline-grid h-8 w-8 place-items-center rounded-xl border border-edge bg-surface text-muted hover:border-accent hover:text-ink"
         >
           <LuX aria-hidden="true" className="h-4 w-4" />
         </button>
@@ -120,15 +120,15 @@ export function SettingsDialog({
 
       <div className="mt-5 grid gap-5">
         <fieldset className="m-0 grid gap-2 border-0 p-0">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          <legend className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Appearance
           </legend>
-          <div className="flex rounded-full border border-edge/80 bg-surface p-0.5">
+          <div className="flex rounded-xl border border-edge bg-surface p-0.5">
             {(
               [
-                ["system", `System (${systemScheme})`],
-                ["light", "Light"],
                 ["dark", "Dark"],
+                ["light", "Light"],
+                ["system", `System (${systemScheme})`],
               ] as const
             ).map(([value, label]) => (
               <button
@@ -145,10 +145,10 @@ export function SettingsDialog({
         </fieldset>
 
         <fieldset className="m-0 grid gap-2 border-0 p-0">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          <legend className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Thai script font
           </legend>
-          <div className="flex rounded-full border border-edge/80 bg-surface p-0.5">
+          <div className="flex rounded-xl border border-edge bg-surface p-0.5">
             {(
               [
                 ["looped", "Looped"],
@@ -174,10 +174,10 @@ export function SettingsDialog({
         </fieldset>
 
         <fieldset className="m-0 grid gap-2 border-0 p-0">
-          <legend className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          <legend className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Audio speed
           </legend>
-          <div className="flex rounded-full border border-edge/80 bg-surface p-0.5">
+          <div className="flex rounded-xl border border-edge bg-surface p-0.5">
             {([1, 0.75] as const).map((rate) => (
               <button
                 key={rate}
@@ -220,14 +220,14 @@ export function SettingsDialog({
         </div>
 
         <div className="grid gap-2 border-t border-edge/50 pt-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">
             Backup &amp; transfer
           </span>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:border-accent"
+              className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:border-accent"
             >
               <LuDownload aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Export JSON</span>
@@ -235,7 +235,7 @@ export function SettingsDialog({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-edge bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:border-accent"
+              className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1.5 text-xs font-medium text-ink hover:border-accent"
             >
               <LuUpload aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Import JSON</span>

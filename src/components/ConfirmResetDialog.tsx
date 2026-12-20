@@ -67,7 +67,10 @@ export function ConfirmResetDialog({
       onClose={handleClose}
       className="app-dialog m-auto w-[min(26rem,calc(100%-2rem))] rounded-2xl p-6 shadow-xl"
     >
-      <h1 id={titleId} className="m-0 font-serif text-xl font-medium text-ink">
+      <h1
+        id={titleId}
+        className="m-0 font-display text-xl font-semibold tracking-[-0.02em] text-ink"
+      >
         Reset study progress?
       </h1>
       <p className="mt-2 mb-5 text-sm leading-relaxed text-muted">{message}</p>
@@ -76,14 +79,14 @@ export function ConfirmResetDialog({
           type="button"
           autoFocus
           onClick={() => closeWithValue("cancel")}
-          className="rounded-full border border-edge bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent"
+          className="rounded-xl border border-edge bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={() => closeWithValue("confirm")}
-          className="rounded-full border border-danger bg-danger px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+          className="rounded-xl border border-danger bg-danger px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Reset
         </button>

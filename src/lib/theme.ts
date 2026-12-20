@@ -2,20 +2,20 @@ import type { ThemePreference } from "../types";
 
 export const THEME_STORAGE_KEY = "color-scheme";
 
-function isValidStoredTheme(value: string | null): value is "light" | "dark" {
-  return value === "light" || value === "dark";
+function isValidStoredTheme(value: string | null): value is ThemePreference {
+  return value === "light" || value === "dark" || value === "system";
 }
 
 export function readStoredTheme(): ThemePreference {
   if (typeof window === "undefined") {
-    return "system";
+    return "dark";
   }
 
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return isValidStoredTheme(stored) ? stored : "system";
+    return isValidStoredTheme(stored) ? stored : "dark";
   } catch {
-    return "system";
+    return "dark";
   }
 }
 
@@ -34,6 +34,18 @@ export function applyThemeMeta(preference: ThemePreference) {
     document.head.appendChild(meta);
   }
   meta.content = content;
+
+  const resolvedScheme =
+    preference === "system" ? getResolvedSystemScheme() : preference;
+  let themeColor = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  );
+  if (!themeColor) {
+    themeColor = document.createElement("meta");
+    themeColor.name = "theme-color";
+    document.head.appendChild(themeColor);
+  }
+  themeColor.content = resolvedScheme === "dark" ? "#0b0c10" : "#f3f4f6";
 }
 
 export function setThemePreference(preference: ThemePreference) {
@@ -44,11 +56,7 @@ export function setThemePreference(preference: ThemePreference) {
   }
 
   try {
-    if (preference === "system") {
-      window.localStorage.removeItem(THEME_STORAGE_KEY);
-    } else {
-      window.localStorage.setItem(THEME_STORAGE_KEY, preference);
-    }
+    window.localStorage.setItem(THEME_STORAGE_KEY, preference);
   } catch {
     // Theme still applies in-memory even if localStorage is blocked.
   }

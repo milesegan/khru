@@ -182,7 +182,7 @@ function ActionIconButton({
       </button>
       <span
         aria-hidden="true"
-        className="flex items-center gap-1 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-muted"
+        className="flex items-center gap-1 font-mono text-[0.66rem] font-medium uppercase tracking-[0.12em] text-muted"
       >
         <span>{label}</span>
         {sublabel && (
@@ -194,7 +194,7 @@ function ActionIconButton({
       {shortcut && (
         <kbd
           aria-hidden="true"
-          className="hidden rounded border border-edge/70 bg-surface px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
+          className="hidden rounded-md border border-edge bg-surface px-1.5 py-0.5 font-mono text-[0.64rem] font-medium text-muted md:inline-block"
         >
           {shortcut}
         </kbd>
@@ -239,10 +239,10 @@ export function StudyCard({
   const playRequestIdRef = useRef(0);
   const highlightRafRef = useRef<number | null>(null);
 
-  const actionButtonClassName =
-    "inline-grid h-[4rem] w-[4rem] place-items-center rounded-full border text-ink transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-60 md:h-[4.4rem] md:w-[4.4rem]";
-  const lightActionButtonClassName = `${actionButtonClassName} border-edge bg-surface hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover`;
-  const darkActionButtonClassName = `${actionButtonClassName} border-ink bg-ink text-paper hover:-translate-y-0.5 hover:opacity-90`;
+  const baseActionButtonClassName =
+    "inline-grid h-[3.85rem] w-[3.85rem] place-items-center rounded-2xl border transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-55 md:h-[4.25rem] md:w-[4.25rem]";
+  const neutralActionButtonClassName = `${baseActionButtonClassName} studio-surface border-edge bg-surface text-ink hover:-translate-y-0.5 hover:border-accent hover:bg-surface-hover`;
+  const primaryActionButtonClassName = `${baseActionButtonClassName} border-ink bg-ink text-paper hover:-translate-y-0.5 hover:opacity-90`;
 
   const thaiFontClass = resolveFontClass(fontStyle, item.id);
   const tokens =
@@ -556,12 +556,18 @@ export function StudyCard({
   const okayInterval = formatIntervalLabel(progressEntry, "okay");
   const knownInterval = formatIntervalLabel(progressEntry, "known");
 
+  const isExamplePlaying = activeHighlight?.kind === "example";
+
   const audioButton = (
     <ActionIconButton
       ariaLabel={audioAriaLabel}
       label={audioLabel}
       shortcut="P"
-      className={`${lightActionButtonClassName} text-[1.45rem] md:text-[1.55rem]`}
+      className={`${baseActionButtonClassName} studio-surface text-[1.4rem] text-accent hover:-translate-y-0.5 hover:border-accent md:text-[1.5rem] ${
+        audioStatus === "playing"
+          ? "border-accent bg-accent-soft/60"
+          : "border-edge bg-surface hover:bg-surface-hover"
+      }`}
       icon={audioIcon}
       onClick={() => void handlePlayAudio()}
       disabled={audioStatus === "missing"}
@@ -574,7 +580,7 @@ export function StudyCard({
       label="Easy"
       sublabel={knownInterval}
       shortcut="3"
-      className={`${lightActionButtonClassName} text-[1.4rem] md:text-[1.5rem]`}
+      className={`${baseActionButtonClassName} studio-surface border-edge bg-surface text-[1.35rem] text-ink hover:-translate-y-0.5 hover:border-success hover:bg-surface-hover hover:text-success md:text-[1.45rem]`}
       icon={<LuStar aria-hidden="true" />}
       onClick={() => handleRate("known")}
     />
@@ -595,7 +601,7 @@ export function StudyCard({
               onClick={() => void handlePlayAudio()}
               disabled={audioStatus === "missing"}
               aria-label={`Listen to prompt (${audioLabel})`}
-              className="inline-grid h-24 w-24 place-items-center rounded-full border-2 border-accent/60 bg-surface text-4xl text-accent transition-transform duration-150 hover:scale-105 hover:border-accent"
+              className="studio-surface inline-grid h-24 w-24 place-items-center rounded-3xl border-2 border-accent/60 bg-surface text-4xl text-accent transition-transform duration-150 hover:scale-105 hover:border-accent"
             >
               <LuHeadphones aria-hidden="true" />
             </button>
@@ -714,12 +720,12 @@ export function StudyCard({
                     type="button"
                     aria-label={`Play pronunciation for ${linkedWord.thai}`}
                     onClick={() => void handlePlayWordGloss(linkedWord.id)}
-                    className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
+                    className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-edge bg-surface text-accent hover:border-accent hover:bg-surface-hover"
                   >
                     <LuVolume2 aria-hidden="true" className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="mt-1.5 mb-0 font-serif text-lg font-medium text-ink">
+                <p className="mt-1.5 mb-0 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
                   {linkedWord.meaning}
                 </p>
                 {linkedWord.note && (
@@ -739,10 +745,10 @@ export function StudyCard({
       >
         {revealed ? (
           <div className="flex w-full animate-fade-in flex-col items-center gap-1.5">
-            <p className="m-0 text-lg tracking-[0.04em] text-muted md:text-xl">
+            <p className="m-0 font-mono text-base tracking-[0.02em] text-muted md:text-lg">
               {item.transliteration}
             </p>
-            <p className="m-0 font-serif text-[1.75rem] leading-tight font-medium text-ink md:text-[2rem]">
+            <p className="m-0 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink md:text-[2rem]">
               {item.meaning}
             </p>
             {item.note && (
@@ -753,13 +759,19 @@ export function StudyCard({
             {mode === "words" && item.example && (
               <div
                 data-testid="study-card-example"
-                className="mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border border-edge/70 bg-surface px-4 py-2.5 text-left"
+                className={`studio-surface mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border bg-surface px-4 py-2.5 text-left transition-colors duration-150 ${
+                  isExamplePlaying ? "border-accent/70" : "border-edge"
+                }`}
               >
                 <button
                   type="button"
                   aria-label={`Play example sentence ${item.example.thai}`}
                   onClick={() => void handlePlayExample()}
-                  className="inline-grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className={`inline-grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isExamplePlaying
+                      ? "border-accent bg-accent-soft text-accent"
+                      : "border-edge bg-paper text-accent hover:border-accent hover:bg-surface-hover"
+                  }`}
                 >
                   <LuVolume2 aria-hidden="true" className="h-5 w-5" />
                 </button>
@@ -777,7 +789,7 @@ export function StudyCard({
                     )}
                   </p>
                   <p className="mt-0.5 mb-0 flex flex-wrap items-baseline gap-x-2 text-sm md:text-base">
-                    <span className="text-muted">
+                    <span className="font-mono text-[0.82rem] text-muted md:text-sm">
                       {item.example.transliteration}
                     </span>
                     <span aria-hidden="true" className="text-edge">
@@ -788,7 +800,7 @@ export function StudyCard({
                 </div>
                 <kbd
                   aria-hidden="true"
-                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-2 py-0.5 font-sans text-xs font-medium text-muted md:inline-block"
+                  className="hidden shrink-0 rounded-md border border-edge bg-paper px-2 py-0.5 font-mono text-xs font-medium text-muted md:inline-block"
                 >
                   E
                 </kbd>
@@ -800,7 +812,7 @@ export function StudyCard({
                   type="button"
                   aria-expanded={showDecode}
                   onClick={() => setShowDecode((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-4 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+                  className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
                 >
                   <LuChevronDown
                     aria-hidden="true"
@@ -823,10 +835,11 @@ export function StudyCard({
           <button
             type="button"
             onClick={onReveal}
-            className="rounded-xl border border-dashed border-edge/60 bg-transparent px-5 py-3 text-sm text-muted transition-colors hover:border-accent/60 hover:text-ink"
+            className="rounded-xl border border-dashed border-edge bg-transparent px-5 py-3 text-sm text-muted transition-colors hover:border-accent/70 hover:text-ink"
           >
             Tap here or press{" "}
-            <kbd className="font-sans font-semibold">Space</kbd> to reveal
+            <kbd className="font-mono font-semibold text-ink">Space</kbd> to
+            reveal
           </button>
         )}
       </div>
@@ -842,7 +855,7 @@ export function StudyCard({
                 label="Again"
                 sublabel={againInterval}
                 shortcut="1"
-                className={`${lightActionButtonClassName} text-[1.4rem] md:text-[1.5rem]`}
+                className={`${neutralActionButtonClassName} text-[1.4rem] md:text-[1.5rem]`}
                 icon={<LuRotateCcw aria-hidden="true" />}
                 onClick={() => handleRate("again")}
               />
@@ -851,7 +864,7 @@ export function StudyCard({
                 label="Got it"
                 sublabel={okayInterval}
                 shortcut="2"
-                className={`${darkActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
+                className={`${primaryActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
                 icon={<LuCheck aria-hidden="true" />}
                 onClick={() => handleRate("okay")}
               />
@@ -863,7 +876,7 @@ export function StudyCard({
                 ariaLabel="Reveal"
                 label="Reveal"
                 shortcut="Space"
-                className={`${darkActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
+                className={`${primaryActionButtonClassName} text-[1.55rem] md:text-[1.65rem]`}
                 icon={<LuEye aria-hidden="true" />}
                 onClick={onReveal}
               />
@@ -877,13 +890,13 @@ export function StudyCard({
             type="button"
             onClick={onTogglePlaybackRate}
             aria-label={`Audio speed ${playbackRate}x, click to toggle`}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs font-medium transition-colors ${
               playbackRate === 0.75
-                ? "border-accent bg-accent-soft/50 text-ink"
-                : "border-edge/60 bg-transparent text-muted hover:border-accent hover:text-ink"
+                ? "border-accent bg-accent-soft/60 text-accent"
+                : "border-edge bg-transparent text-muted hover:border-accent hover:text-ink"
             }`}
           >
-            <LuGauge aria-hidden="true" className="h-4 w-4" />
+            <LuGauge aria-hidden="true" className="h-3.5 w-3.5" />
             <span>{playbackRate === 0.75 ? "0.75× Slow" : "1× Normal"}</span>
           </button>
         )}

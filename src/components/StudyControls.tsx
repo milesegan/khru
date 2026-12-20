@@ -51,13 +51,13 @@ export function StudyControls({
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex flex-wrap items-end gap-4 sm:gap-6">
         <div className="grid gap-1">
-          <span className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+          <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-muted">
             Deck
           </span>
           <div
             role="group"
             aria-label="Study mode"
-            className="inline-flex rounded-full border border-edge/80 bg-surface p-0.5"
+            className="studio-surface inline-flex rounded-xl border border-edge bg-surface p-0.5"
           >
             {STUDY_MODE_OPTIONS.map((option) => {
               const active = option.value === mode;
@@ -67,7 +67,7 @@ export function StudyControls({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onModeChange(option.value)}
-                  className={`rounded-full px-3.5 py-1 text-sm font-medium transition-colors duration-150 ${
+                  className={`rounded-[0.6rem] px-3.5 py-1 text-sm font-medium transition-colors duration-150 ${
                     active ? "bg-ink text-paper" : "text-muted hover:text-ink"
                   }`}
                 >
@@ -78,11 +78,11 @@ export function StudyControls({
           </div>
         </div>
 
-        <label className="grid min-w-[12.5rem] gap-1 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+        <label className="grid min-w-[12.5rem] gap-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-muted">
           <span>Category</span>
           <div className="relative">
             <select
-              className="w-full cursor-pointer appearance-none rounded-none border-0 border-b-2 border-edge bg-transparent px-0 py-1 pr-6 text-base font-normal normal-case tracking-normal text-ink transition-colors duration-200 outline-none focus:border-accent"
+              className="w-full cursor-pointer appearance-none rounded-none border-0 border-b-2 border-edge bg-transparent px-0 py-1 pr-6 font-sans text-base font-medium normal-case tracking-normal text-ink transition-colors duration-150 outline-none focus:border-accent"
               aria-label="Study category"
               value={category}
               onChange={(event) =>
@@ -129,19 +129,19 @@ export function StudyControls({
 
       {onDrillModeChange && (
         <div className="grid gap-1">
-          <span className="text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted">
+          <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-muted">
             Drill
           </span>
           <div
             role="group"
             aria-label="Drill direction"
-            className="inline-flex rounded-full border border-edge/80 bg-surface p-0.5"
+            className="studio-surface inline-flex rounded-xl border border-edge bg-surface p-0.5"
           >
             <button
               type="button"
               aria-pressed={drillMode === "read"}
               onClick={() => onDrillModeChange("read")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+              className={`inline-flex items-center gap-1.5 rounded-[0.6rem] px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                 drillMode === "read"
                   ? "bg-ink text-paper"
                   : "text-muted hover:text-ink"
@@ -154,7 +154,7 @@ export function StudyControls({
               type="button"
               aria-pressed={drillMode === "listen"}
               onClick={() => onDrillModeChange("listen")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors duration-150 ${
+              className={`inline-flex items-center gap-1.5 rounded-[0.6rem] px-3 py-1 text-xs font-medium transition-colors duration-150 ${
                 drillMode === "listen"
                   ? "bg-ink text-paper"
                   : "text-muted hover:text-ink"

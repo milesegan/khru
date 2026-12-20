@@ -10,12 +10,16 @@ type HeroHeaderProps = {
  */
 export function HeroHeader({ onOpenBrowser, onOpenSettings }: HeroHeaderProps) {
   const iconButtonClassName =
-    "inline-flex h-9 items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-3 text-xs font-medium text-muted transition-colors duration-200 hover:border-accent hover:bg-surface-hover hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    "studio-surface inline-flex h-9 items-center gap-1.5 rounded-xl border border-edge bg-surface px-3 text-xs font-medium text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-hover hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <p className="m-0 text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-muted">
-        Khru Thai Tutor
+      <p className="m-0 flex items-center gap-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-muted">
+        <span
+          aria-hidden="true"
+          className="inline-block h-2 w-2 rounded-[3px] bg-accent"
+        />
+        <span>Khru Thai Tutor</span>
       </p>
       {(onOpenBrowser || onOpenSettings) && (
         <div className="flex items-center gap-2">

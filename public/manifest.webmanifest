@@ -4,8 +4,8 @@
   "description": "Spaced-repetition Thai reading and listening practice with syllable tone decoding and native pronunciation audio.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf6ee",
-  "theme_color": "#faf6ee",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
   "icons": [
     {
       "src": "/favicon.svg",

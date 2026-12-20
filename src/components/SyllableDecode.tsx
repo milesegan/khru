@@ -1,11 +1,14 @@
 import type { SyllableBreakdown, ToneMarkName, ToneName } from "../types";
 
-const TONE_LABELS: Record<ToneName, { label: string; glyph: string }> = {
-  mid: { label: "Mid", glyph: "─" },
-  low: { label: "Low", glyph: "↘" },
-  falling: { label: "Falling", glyph: "↷" },
-  high: { label: "High", glyph: "↗" },
-  rising: { label: "Rising", glyph: "◡" },
+const TONE_LABELS: Record<
+  ToneName,
+  { label: string; glyph: string; colorClass: string }
+> = {
+  mid: { label: "Mid", glyph: "─", colorClass: "text-tone-mid" },
+  low: { label: "Low", glyph: "↘", colorClass: "text-tone-low" },
+  falling: { label: "Falling", glyph: "↷", colorClass: "text-tone-falling" },
+  high: { label: "High", glyph: "↗", colorClass: "text-tone-high" },
+  rising: { label: "Rising", glyph: "◡", colorClass: "text-tone-rising" },
 };
 
 const TONE_MARK_LABELS: Record<ToneMarkName, string> = {
@@ -68,7 +71,7 @@ export function SyllableDecode({
         return (
           <div
             key={`${syllable.thai}-${syllable.roman}-${index}`}
-            className="flex min-w-[7.5rem] flex-col items-center gap-0.5 rounded-xl border border-edge/70 bg-surface px-3.5 py-2 text-center"
+            className="studio-surface flex min-w-[7.5rem] flex-col items-center gap-0.5 rounded-xl border border-edge bg-surface px-3.5 py-2 text-center"
           >
             <div className="flex items-baseline gap-1.5">
               {syllable.thai && (
@@ -79,12 +82,14 @@ export function SyllableDecode({
                 </span>
               )}
               {syllable.roman && (
-                <span className="text-sm font-medium text-muted md:text-base">
+                <span className="font-mono text-sm font-medium text-muted">
                   {syllable.roman}
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
+            <div
+              className={`flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.08em] ${toneInfo.colorClass}`}
+            >
               <span aria-hidden="true">{toneInfo.glyph}</span>
               <span>{toneInfo.label}</span>
             </div>

@@ -120,7 +120,7 @@ export function DeckBrowserDialog({
       <div className="flex items-center justify-between gap-4 border-b border-edge/50 pb-3">
         <h1
           id={titleId}
-          className="m-0 font-serif text-xl font-medium text-ink"
+          className="m-0 font-display text-xl font-semibold tracking-[-0.02em] text-ink"
         >
           Browse &amp; search deck
         </h1>
@@ -128,7 +128,7 @@ export function DeckBrowserDialog({
           type="button"
           aria-label="Close deck browser"
           onClick={handleDismiss}
-          className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-surface text-muted hover:border-accent hover:text-ink"
+          className="inline-grid h-8 w-8 place-items-center rounded-xl border border-edge bg-surface text-muted hover:border-accent hover:text-ink"
         >
           <LuX aria-hidden="true" className="h-4 w-4" />
         </button>
@@ -136,14 +136,14 @@ export function DeckBrowserDialog({
 
       <div className="mt-4 grid gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-edge/80 bg-surface p-0.5">
+          <div className="inline-flex rounded-xl border border-edge bg-surface p-0.5">
             {(["words", "conversation"] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
                 aria-pressed={browseMode === tab}
                 onClick={() => setBrowseModeOverride(tab)}
-                className={`rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors ${
+                className={`rounded-[0.55rem] px-3 py-1 text-xs font-medium capitalize transition-colors ${
                   browseMode === tab
                     ? "bg-ink text-paper"
                     : "text-muted hover:text-ink"
@@ -166,7 +166,7 @@ export function DeckBrowserDialog({
               placeholder="Search Thai, transliteration, or English..."
               aria-label="Search deck cards"
               autoFocus
-              className="w-full rounded-full border border-edge bg-surface py-1.5 pr-3 pl-9 text-sm text-ink outline-none focus:border-accent"
+              className="w-full rounded-xl border border-edge bg-surface py-1.5 pr-3 pl-9 text-sm text-ink outline-none focus:border-accent"
             />
           </div>
         </div>
@@ -187,17 +187,17 @@ export function DeckBrowserDialog({
                 type="button"
                 aria-pressed={statusFilter === filter}
                 onClick={() => setStatusFilter(filter)}
-                className={`rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors ${
+                className={`rounded-lg border px-2.5 py-0.5 text-xs font-medium transition-colors ${
                   statusFilter === filter
                     ? "border-ink bg-ink text-paper"
-                    : "border-edge/70 bg-transparent text-muted hover:border-accent hover:text-ink"
+                    : "border-edge bg-transparent text-muted hover:border-accent hover:text-ink"
                 }`}
               >
                 {label}
               </button>
             ))}
           </div>
-          <span className="text-xs text-muted">
+          <span className="font-mono text-xs text-muted">
             {filteredItems.length}{" "}
             {filteredItems.length === 1 ? "card" : "cards"}
           </span>
@@ -227,17 +227,23 @@ export function DeckBrowserDialog({
             return (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-edge/60 bg-surface px-3.5 py-2.5"
+                className="studio-surface flex items-center justify-between gap-3 rounded-xl border border-edge bg-surface px-3.5 py-2.5"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-2">
                     <span className="text-lg font-medium text-ink">
                       {item.thai}
                     </span>
-                    <span className="text-xs text-muted">
+                    <span className="font-mono text-xs text-muted">
                       {item.transliteration}
                     </span>
-                    <span className="rounded-full bg-paper-strong px-2 py-0.5 text-[0.65rem] font-medium text-muted">
+                    <span
+                      className={`rounded-md px-2 py-0.5 font-mono text-[0.65rem] font-medium ${
+                        mastered
+                          ? "bg-success-soft text-success"
+                          : "bg-paper-strong text-muted"
+                      }`}
+                    >
                       {badge}
                     </span>
                   </div>
@@ -256,7 +262,7 @@ export function DeckBrowserDialog({
                         playbackRate,
                       )
                     }
-                    className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-paper text-muted hover:border-accent hover:text-ink"
+                    className="inline-grid h-8 w-8 place-items-center rounded-lg border border-edge bg-paper text-accent hover:border-accent hover:bg-surface-hover"
                   >
                     <LuVolume2 aria-hidden="true" className="h-3.5 w-3.5" />
                   </button>
@@ -267,7 +273,7 @@ export function DeckBrowserDialog({
                       onStudyCard(browseMode, item.id);
                       handleDismiss();
                     }}
-                    className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-paper text-muted hover:border-accent hover:text-ink"
+                    className="inline-grid h-8 w-8 place-items-center rounded-lg border border-edge bg-paper text-muted hover:border-accent hover:text-ink"
                   >
                     <LuPlay aria-hidden="true" className="h-3.5 w-3.5" />
                   </button>
@@ -276,7 +282,7 @@ export function DeckBrowserDialog({
                       type="button"
                       aria-label={`Reset progress for ${item.thai}`}
                       onClick={() => onResetCard(browseMode, item.id)}
-                      className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-paper text-muted hover:border-accent hover:text-ink"
+                      className="inline-grid h-8 w-8 place-items-center rounded-lg border border-edge bg-paper text-muted hover:border-accent hover:text-ink"
                     >
                       <LuRotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
                     </button>
@@ -287,7 +293,7 @@ export function DeckBrowserDialog({
                       suspended ? `Restore ${item.thai}` : `Retire ${item.thai}`
                     }
                     onClick={() => onToggleSuspend(browseMode, item.id)}
-                    className="inline-grid h-8 w-8 place-items-center rounded-full border border-edge/70 bg-paper text-muted hover:border-accent hover:text-ink"
+                    className="inline-grid h-8 w-8 place-items-center rounded-lg border border-edge bg-paper text-muted hover:border-accent hover:text-ink"
                   >
                     {suspended ? (
                       <LuArchiveRestore
