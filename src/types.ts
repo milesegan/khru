@@ -62,6 +62,13 @@ export type WordToken = {
   wordId?: string;
 };
 
+export type StudyExample = {
+  thai: string;
+  transliteration: string;
+  meaning: string;
+  conversationId?: string;
+};
+
 export type StudyEntry = {
   id: string;
   thai: string;
@@ -72,6 +79,7 @@ export type StudyEntry = {
   tags: string[];
   syllables?: SyllableBreakdown[];
   tokens?: WordToken[];
+  example?: StudyExample;
 };
 
 export type CardLearningState = "learning" | "review" | "mastered";
@@ -110,5 +118,6 @@ export type StudyPreferences = {
 export type AudioManifest = {
   words: Record<string, string>;
   conversation: Record<string, string>;
+  examples?: Record<string, string>;
   ui: Record<string, string>;
 };

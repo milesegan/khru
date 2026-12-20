@@ -36,15 +36,24 @@ describe("study datasets", () => {
     }
   });
 
-  it("has content hashes in audio-manifest.json for every card and reward chime", () => {
+  it("has content hashes in audio-manifest.json for every card, example, and reward chime", () => {
     const manifest = audioManifest as {
       words: Record<string, string>;
       conversation: Record<string, string>;
+      examples: Record<string, string>;
       ui: Record<string, string>;
     };
+    const conversationIds = new Set(conversation.map((item) => item.id));
 
     for (const item of words) {
       expect(manifest.words[item.id]).toMatch(/^[0-9a-f]{8}$/);
+      expect(item.example).toBeDefined();
+      expect(item.example?.thai).toContain(item.thai);
+      if (item.example?.conversationId) {
+        expect(conversationIds.has(item.example.conversationId)).toBe(true);
+      } else {
+        expect(manifest.examples[item.id]).toMatch(/^[0-9a-f]{8}$/);
+      }
     }
     for (const item of conversation) {
       expect(manifest.conversation[item.id]).toMatch(/^[0-9a-f]{8}$/);

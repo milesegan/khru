@@ -216,4 +216,44 @@ describe("StudyCard", () => {
     expect(onPlayRewardAudio).toHaveBeenCalledTimes(1);
     expect(onRate).toHaveBeenLastCalledWith("known");
   });
+
+  it("renders a contextual example sentence with audio playback on word reveal", async () => {
+    const user = userEvent.setup();
+    const playSpy = vi.spyOn(HTMLMediaElement.prototype, "play");
+
+    render(
+      <StudyCard
+        item={{
+          id: "hiu",
+          thai: "หิว",
+          transliteration: "hǐu",
+          meaning: "hungry",
+          note: "Rising tone.",
+          difficulty: 1,
+          tags: ["feeling"],
+          example: {
+            thai: "วันนี้ฉันหิวมาก",
+            transliteration: "wan níi chǎn hǐu mâak",
+            meaning: "I'm really hungry today.",
+          },
+        }}
+        mode="words"
+        revealed={true}
+        onReveal={vi.fn()}
+        onPlayRewardAudio={vi.fn()}
+        onRate={vi.fn()}
+      />,
+    );
+
+    const example = screen.getByTestId("study-card-example");
+    expect(example).toHaveTextContent("วันนี้ฉันหิวมาก");
+    expect(example).toHaveTextContent("I'm really hungry today.");
+
+    await user.click(
+      screen.getByRole("button", {
+        name: "Play example sentence วันนี้ฉันหิวมาก",
+      }),
+    );
+    expect(playSpy).toHaveBeenCalled();
+  });
 });

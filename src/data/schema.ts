@@ -1,6 +1,7 @@
 import type {
   ConsonantClass,
   StudyEntry,
+  StudyExample,
   SyllableBreakdown,
   ToneMarkName,
   ToneName,
@@ -83,6 +84,22 @@ export function isWordToken(value: unknown): value is WordToken {
   return true;
 }
 
+export function isStudyExample(value: unknown): value is StudyExample {
+  if (!isRecord(value)) return false;
+  if (typeof value.thai !== "string" || value.thai.length === 0) return false;
+  if (typeof value.transliteration !== "string") return false;
+  if (typeof value.meaning !== "string" || value.meaning.length === 0) {
+    return false;
+  }
+  if (
+    value.conversationId !== undefined &&
+    typeof value.conversationId !== "string"
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export function isStudyEntry(value: unknown): value is StudyEntry {
   if (!isRecord(value)) return false;
   if (typeof value.id !== "string" || value.id.length === 0) return false;
@@ -117,6 +134,9 @@ export function isStudyEntry(value: unknown): value is StudyEntry {
     value.tokens !== undefined &&
     (!Array.isArray(value.tokens) || !value.tokens.every(isWordToken))
   ) {
+    return false;
+  }
+  if (value.example !== undefined && !isStudyExample(value.example)) {
     return false;
   }
   return true;

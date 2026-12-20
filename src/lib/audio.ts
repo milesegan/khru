@@ -1,11 +1,20 @@
 import audioManifestData from "../data/audio-manifest.json";
-import type { AudioManifest, StudyMode } from "../types";
+import type { AudioManifest, StudyExample, StudyMode } from "../types";
 
 const audioManifest = audioManifestData as AudioManifest;
 
 export function getStudyAudioSrc(mode: StudyMode, itemId: string) {
   const hash = audioManifest[mode]?.[itemId];
   const basePath = `/audio/th/${mode}/${itemId}.opus`;
+  return hash ? `${basePath}?v=${hash}` : basePath;
+}
+
+export function getExampleAudioSrc(wordId: string, example?: StudyExample) {
+  if (example?.conversationId) {
+    return getStudyAudioSrc("conversation", example.conversationId);
+  }
+  const hash = audioManifest.examples?.[wordId];
+  const basePath = `/audio/th/examples/${wordId}.opus`;
   return hash ? `${basePath}?v=${hash}` : basePath;
 }
 

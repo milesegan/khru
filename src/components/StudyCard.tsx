@@ -18,7 +18,11 @@ import {
   LuVolume2,
   LuVolumeX,
 } from "react-icons/lu";
-import { audioController, getStudyAudioSrc } from "../lib/audio";
+import {
+  audioController,
+  getExampleAudioSrc,
+  getStudyAudioSrc,
+} from "../lib/audio";
 import { formatIntervalLabel } from "../lib/study";
 import type {
   DrillMode,
@@ -99,6 +103,23 @@ function resolveFontClass(fontStyle: ThaiFontStyle, itemId: string): string {
     return Math.abs(hash) % 2 === 1 ? "thai-font-loopless" : "thai-font-looped";
   }
   return "thai-font-looped";
+}
+
+function renderHighlightedExample(sentence: string, target: string) {
+  if (!target || !sentence.includes(target)) {
+    return sentence;
+  }
+  const parts = sentence.split(target);
+  return parts.map((part, index) => (
+    <span key={`${index}-${part}`}>
+      {part}
+      {index < parts.length - 1 && (
+        <mark className="rounded bg-accent-soft/60 px-0.5 font-medium text-ink">
+          {target}
+        </mark>
+      )}
+    </span>
+  ));
 }
 
 function ActionIconButton({
@@ -243,6 +264,16 @@ export function StudyCard({
     );
   }
 
+  async function handlePlayExample() {
+    if (!item.example) {
+      return;
+    }
+    await audioController.playSpeech(
+      getExampleAudioSrc(item.id, item.example),
+      playbackRate,
+    );
+  }
+
   const triggerAutoPlay = useEffectEvent(() => {
     void handlePlayAudio();
   });
@@ -300,6 +331,12 @@ export function StudyCard({
     if (key === "z" && onUndo) {
       event.preventDefault();
       onUndo();
+      return;
+    }
+
+    if (key === "e" && revealed && mode === "words" && item.example) {
+      event.preventDefault();
+      void handlePlayExample();
       return;
     }
 
@@ -585,6 +622,40 @@ export function StudyCard({
               <p className="m-0 max-w-[44ch] text-sm leading-6 text-muted md:text-base">
                 {item.note}
               </p>
+            )}
+            {mode === "words" && item.example && (
+              <div
+                data-testid="study-card-example"
+                className="mt-1 flex w-full max-w-lg items-center gap-3 rounded-2xl border border-edge/70 bg-surface px-4 py-2.5 text-left"
+              >
+                <button
+                  type="button"
+                  aria-label={`Play example sentence ${item.example.thai}`}
+                  onClick={() => void handlePlayExample()}
+                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <LuVolume2 aria-hidden="true" className="h-4 w-4" />
+                </button>
+                <div className="min-w-0 flex-1">
+                  <p
+                    className={`m-0 text-lg leading-snug text-ink ${thaiFontClass}`}
+                  >
+                    {renderHighlightedExample(item.example.thai, item.thai)}
+                  </p>
+                  <p className="m-0 text-xs text-muted">
+                    {item.example.transliteration}
+                  </p>
+                  <p className="m-0 text-sm text-ink/85">
+                    {item.example.meaning}
+                  </p>
+                </div>
+                <kbd
+                  aria-hidden="true"
+                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
+                >
+                  E
+                </kbd>
+              </div>
             )}
             {item.syllables && item.syllables.length > 0 && (
               <div className="flex flex-col items-center gap-2 pt-1">

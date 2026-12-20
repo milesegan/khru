@@ -67,26 +67,30 @@ Rebuild only the hashed audio manifest from existing `.opus` files:
 pnpm audio:manifest
 ```
 
-Generate static Thai pronunciation assets with ElevenLabs (automatically updates `src/data/audio-manifest.json`):
+Generate static Thai pronunciation assets with Google Cloud TTS (native `th-TH` Chirp 3 HD / Neural2 voices, native `OGG_OPUS`) or ElevenLabs (automatically updates `src/data/audio-manifest.json`):
 
 ```bash
 cp .env.example .env
+
+# Google Cloud Text-to-Speech (set GOOGLE_TTS_API_KEY in .env; defaults to th-TH-Chirp3-HD-Zephyr at 0.8x)
+pnpm audio:generate -- --provider=google --list-voices
+pnpm audio:generate -- --provider=google --force
+pnpm audio:generate -- --provider=google --mode=examples --force
+
+# ElevenLabs (set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env)
 pnpm audio:list-voices
-pnpm audio:generate --voice-id=YOUR_THAI_VOICE_ID
-pnpm audio:generate --mode=conversation --voice-id=YOUR_THAI_VOICE_ID
+pnpm audio:generate -- --voice-id=YOUR_THAI_VOICE_ID
+pnpm audio:generate -- --mode=conversation --voice-id=YOUR_THAI_VOICE_ID
 ```
-
-The generator uses:
-
-- model: `eleven_v4`
-- language code: `th`
-- format: `opus_48000_96`
 
 Options:
 
+- `--provider=google|elevenlabs` selects the TTS provider (defaults to `TTS_PROVIDER` or `elevenlabs`).
 - `--mode=words|conversation|all` selects which deck to generate. The default is `all`.
 - `--only=<id,id>` limits generation to specific study item ids.
-- `--force` regenerates files even if they already exist.
+- `--voice=<name>` / `--voice-id=<id>` overrides the configured voice.
+- `--speaking-rate=<n>` sets Google TTS speed (`0.25` to `4.0`, e.g. `0.9`).
+- `--force` regenerates files even when they already exist.
 
 Generated files are saved to:
 

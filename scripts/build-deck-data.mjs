@@ -100,13 +100,14 @@ async function hashDirectoryOpusFiles(dirPath) {
 }
 
 export async function writeAudioManifest() {
-  const [words, conversation, ui] = await Promise.all([
+  const [words, conversation, examples, ui] = await Promise.all([
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/words")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/conversation")),
+    hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/examples")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "ui")),
   ]);
 
-  const manifest = { words, conversation, ui };
+  const manifest = { words, conversation, examples, ui };
   await fs.writeFile(
     AUDIO_MANIFEST_PATH,
     `${JSON.stringify(manifest, null, 2)}\n`,
@@ -144,6 +145,7 @@ export async function enrichDeckJsonFiles() {
     difficulty: item.difficulty,
     tags: item.tags,
     syllables: analyzeSyllables(item.thai, item.transliteration),
+    ...(item.example ? { example: item.example } : {}),
   }));
 
   const enrichedConversation = rawConversation.map((item) => ({
@@ -188,7 +190,7 @@ async function main() {
 
   const manifest = await writeAudioManifest();
   console.log(
-    `Wrote audio manifest: words=${Object.keys(manifest.words).length}, conversation=${Object.keys(manifest.conversation).length}, ui=${Object.keys(manifest.ui).length}`,
+    `Wrote audio manifest: words=${Object.keys(manifest.words).length}, conversation=${Object.keys(manifest.conversation).length}, examples=${Object.keys(manifest.examples).length}, ui=${Object.keys(manifest.ui).length}`,
   );
 }
 
