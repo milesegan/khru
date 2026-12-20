@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import audioManifest from "./audio-manifest.json";
+import audioTimings from "./audio-timings.json";
 import { AGE_VOCABULARY } from "./age-levels";
 import { conversation } from "./conversation";
 import { validateDeck } from "./schema";
@@ -36,25 +37,41 @@ describe("study datasets", () => {
     }
   });
 
-  it("has content hashes in audio-manifest.json for every word example, conversation card, and reward chime", () => {
+  it("has content hashes and word timings for every card, example, and reward chime", () => {
     const manifest = audioManifest as {
+      words: Record<string, string>;
       conversation: Record<string, string>;
       examples: Record<string, string>;
       ui: Record<string, string>;
     };
+    const timings = audioTimings as {
+      conversation: Record<string, number[]>;
+      examples: Record<string, number[]>;
+    };
     const conversationIds = new Set(conversation.map((item) => item.id));
 
     for (const item of words) {
+      expect(manifest.words[item.id]).toMatch(/^[0-9a-f]{8}$/);
       expect(item.example).toBeDefined();
       expect(item.example?.thai).toContain(item.thai);
+      expect(item.example?.tokens?.length).toBeGreaterThan(0);
       if (item.example?.conversationId) {
         expect(conversationIds.has(item.example.conversationId)).toBe(true);
+        expect(timings.conversation[item.example.conversationId]).toHaveLength(
+          item.example.tokens?.length ?? 0,
+        );
       } else {
         expect(manifest.examples[item.id]).toMatch(/^[0-9a-f]{8}$/);
+        expect(timings.examples[item.id]).toHaveLength(
+          item.example?.tokens?.length ?? 0,
+        );
       }
     }
     for (const item of conversation) {
       expect(manifest.conversation[item.id]).toMatch(/^[0-9a-f]{8}$/);
+      expect(timings.conversation[item.id]).toHaveLength(
+        item.tokens?.length ?? 0,
+      );
     }
     expect(manifest.ui["reward-known"]).toMatch(/^[0-9a-f]{8}$/);
   });

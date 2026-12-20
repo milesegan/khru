@@ -2,16 +2,22 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildGoogleSynthesizePayload,
+  buildMarkedSsml,
   getModesForOption,
   getOutputPath,
   parseArguments,
+  parseMarkTimepoints,
   readStudyItems,
 } from "./generate-thai-audio.mjs";
 
 describe("generate-thai-audio", () => {
   it("defaults to generating audio for all modes", () => {
     expect(parseArguments([]).mode).toBe("all");
-    expect(getModesForOption("all")).toEqual(["conversation", "examples"]);
+    expect(getModesForOption("all")).toEqual([
+      "words",
+      "conversation",
+      "examples",
+    ]);
   });
 
   it("supports selecting conversation-only generation", () => {
@@ -72,9 +78,48 @@ describe("generate-thai-audio", () => {
         speakingRate: 0.9,
       },
     });
+    expect(
+      buildGoogleSynthesizePayload({
+        text: "สบายดี แล้วคุณล่ะ",
+        tokens: ["สบาย", "ดี", "แล้ว", "คุณ", "ล่ะ"],
+        voiceName: "th-TH-Neural2-C",
+        speakingRate: 0.85,
+      }),
+    ).toEqual({
+      input: {
+        ssml: '<speak><mark name="t0"/>สบาย<mark name="t1"/>ดี <mark name="t2"/>แล้ว<mark name="t3"/>คุณ<mark name="t4"/>ล่ะ</speak>',
+      },
+      voice: {
+        languageCode: "th-TH",
+        name: "th-TH-Neural2-C",
+      },
+      audioConfig: {
+        audioEncoding: "OGG_OPUS",
+        speakingRate: 0.85,
+      },
+      enableTimePointing: ["SSML_MARK"],
+    });
+
+    expect(buildMarkedSsml("มันใกล้ไหม", ["มัน", "ใกล้", "ไหม"])).toBe(
+      '<speak><mark name="t0"/>มัน<mark name="t1"/>ใกล้<mark name="t2"/>ไหม</speak>',
+    );
+
+    expect(
+      parseMarkTimepoints(
+        [
+          { markName: "t2", timeSeconds: 0.6138 },
+          { markName: "t0", timeSeconds: 0.0149 },
+          { markName: "t1", timeSeconds: 0.3 },
+        ],
+        3,
+      ),
+    ).toEqual([0.015, 0.3, 0.614]);
   });
 
   it("writes files into deck-specific output folders", () => {
+    expect(getOutputPath("words", "chan")).toBe(
+      path.join(process.cwd(), "public/audio/th/words/chan.opus"),
+    );
     expect(getOutputPath("examples", "chan")).toBe(
       path.join(process.cwd(), "public/audio/th/examples/chan.opus"),
     );
@@ -87,15 +132,24 @@ describe("generate-thai-audio", () => {
   });
 
   it("reads items directly from the canonical JSON deck files", async () => {
+    const wordItems = await readStudyItems("words");
     const exampleItems = await readStudyItems("examples");
     const convItems = await readStudyItems("conversation");
 
+    expect(wordItems).toHaveLength(750);
     expect(exampleItems).toHaveLength(555);
     expect(convItems).toHaveLength(153);
+    expect(wordItems[0]).toMatchObject({
+      mode: "words",
+      id: "chan",
+      thai: "ฉัน",
+    });
     expect(exampleItems[0]).toMatchObject({
       mode: "examples",
       id: "chan",
       thai: "ฉันเรียนภาษาไทยอยู่",
     });
+    expect(exampleItems[0].tokens?.length).toBeGreaterThan(0);
+    expect(convItems[0].tokens?.length).toBeGreaterThan(0);
   });
 });

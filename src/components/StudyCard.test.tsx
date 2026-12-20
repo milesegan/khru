@@ -30,7 +30,9 @@ const wordsById = new Map<string, StudyEntry>([
 ]);
 
 describe("StudyCard", () => {
-  it("renders the active card details, interval previews, and primary actions", () => {
+  it("renders the active card details, interval previews, and primary actions", async () => {
+    const user = userEvent.setup();
+
     render(
       <StudyCard
         item={{
@@ -69,11 +71,10 @@ describe("StudyCard", () => {
     expect(
       screen.getByText(/polite particle used by male speakers/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", {
-        name: "Play pronunciation for สวัสดีครับ",
-      }),
-    ).toBeInTheDocument();
+    const playButton = screen.getByRole("button", {
+      name: "Play pronunciation for สวัสดีครับ",
+    });
+    expect(playButton).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Rate as again" }),
     ).toBeInTheDocument();
@@ -90,8 +91,18 @@ describe("StudyCard", () => {
       screen.getByRole("button", { name: "Word gloss for สวัสดี" }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Play pronunciation for สวัสดี" }),
-    ).not.toBeInTheDocument();
+      screen.getByRole("button", {
+        name: "Play pronunciation for สวัสดี",
+        hidden: true,
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(playButton);
+    expect(
+      screen
+        .getByTestId("study-card-thai")
+        .querySelector('[data-spoken="true"]'),
+    ).toHaveTextContent("สวัสดี");
   });
 
   it("toggles precomputed syllable and tone breakdowns on reveal", async () => {
@@ -235,9 +246,15 @@ describe("StudyCard", () => {
           difficulty: 1,
           tags: ["feeling"],
           example: {
-            thai: "วันนี้ฉันหิวมาก",
-            transliteration: "wan níi chǎn hǐu mâak",
+            thai: "วันนี้หิวมากเลย",
+            transliteration: "wan níi hǐu mâak loei",
             meaning: "I'm really hungry today.",
+            tokens: [
+              { text: "วันนี้" },
+              { text: "หิว" },
+              { text: "มาก" },
+              { text: "เลย" },
+            ],
           },
         }}
         mode="words"
@@ -249,19 +266,17 @@ describe("StudyCard", () => {
     );
 
     const example = screen.getByTestId("study-card-example");
-    expect(example).toHaveTextContent("วันนี้ฉันหิวมาก");
+    expect(example).toHaveTextContent("วันนี้หิวมากเลย");
     expect(example).toHaveTextContent("I'm really hungry today.");
 
     await user.click(
       screen.getByRole("button", {
-        name: "Play example sentence วันนี้ฉันหิวมาก",
+        name: "Play example sentence วันนี้หิวมากเลย",
       }),
     );
     expect(playSpy).toHaveBeenCalled();
-    expect(
-      screen.getByRole("button", {
-        name: "Replay pronunciation for หิว",
-      }),
-    ).toBeInTheDocument();
+    expect(example.querySelector('[data-spoken="true"]')).toHaveTextContent(
+      "วันนี้",
+    );
   });
 });

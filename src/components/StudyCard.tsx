@@ -18,7 +18,14 @@ import {
   LuVolume2,
   LuVolumeX,
 } from "react-icons/lu";
-import { audioController, getStudyAudioSrc } from "../lib/audio";
+import {
+  audioController,
+  findActiveTokenIndex,
+  getConversationAudioTimings,
+  getExampleAudioSrc,
+  getExampleAudioTimings,
+  getStudyAudioSrc,
+} from "../lib/audio";
 import { formatIntervalLabel } from "../lib/study";
 import type {
   DrillMode,
@@ -101,21 +108,55 @@ function resolveFontClass(fontStyle: ThaiFontStyle, itemId: string): string {
   return "thai-font-looped";
 }
 
-function renderHighlightedExample(sentence: string, target: string) {
-  if (!target || !sentence.includes(target)) {
-    return sentence;
+function renderExampleTokens(
+  sentence: string,
+  tokens: readonly WordToken[],
+  target: string,
+  activeTokenIndex: number,
+) {
+  let cursor = 0;
+  const nodes: ReactNode[] = [];
+
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    const matchIndex = sentence.indexOf(token.text, cursor);
+    if (matchIndex > cursor) {
+      nodes.push(
+        <span key={`gap-${index}`}>{sentence.slice(cursor, matchIndex)}</span>,
+      );
+    }
+    if (matchIndex !== -1) {
+      cursor = matchIndex + token.text.length;
+    }
+
+    const isTarget = Boolean(target) && token.text === target;
+    const isActive = activeTokenIndex === index;
+    const className = [
+      "spoken-token",
+      isActive ? "spoken-token-active" : "",
+      isTarget
+        ? "font-medium underline decoration-accent/70 underline-offset-4"
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    nodes.push(
+      <span
+        key={`tok-${index}-${token.text}`}
+        className={className}
+        data-spoken={isActive ? "true" : undefined}
+      >
+        {token.text}
+      </span>,
+    );
   }
-  const parts = sentence.split(target);
-  return parts.map((part, index) => (
-    <span key={`${index}-${part}`}>
-      {part}
-      {index < parts.length - 1 && (
-        <mark className="rounded bg-accent-soft/60 px-0.5 font-medium text-ink">
-          {target}
-        </mark>
-      )}
-    </span>
-  ));
+
+  if (cursor < sentence.length) {
+    nodes.push(<span key="tail">{sentence.slice(cursor)}</span>);
+  }
+
+  return nodes;
 }
 
 function ActionIconButton({
@@ -184,14 +225,19 @@ export function StudyCard({
   onUndo,
 }: StudyCardProps) {
   const popoverPrefix = useId();
-  const audioSrc = getStudyAudioSrc(mode, item);
+  const audioSrc = getStudyAudioSrc(mode, item.id);
   const [audioStatus, setAudioStatus] = useState<
     "idle" | "playing" | "retry" | "missing"
   >(() => (audioController.isKnownMissing(audioSrc) ? "missing" : "idle"));
+  const [activeHighlight, setActiveHighlight] = useState<{
+    kind: "conversation" | "example";
+    tokenIndex: number;
+  } | null>(null);
   const [showDecode, setShowDecode] = useState(showDecodeByDefault);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const prevRevealedRef = useRef(revealed);
   const playRequestIdRef = useRef(0);
+  const highlightRafRef = useRef<number | null>(null);
 
   const actionButtonClassName =
     "inline-grid h-[4rem] w-[4rem] place-items-center rounded-full border text-ink transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-60 md:h-[4.4rem] md:w-[4.4rem]";
@@ -221,14 +267,69 @@ export function StudyCard({
       : undefined;
 
   const isListeningPrompt = drillMode === "listen" && !revealed;
+  const exampleTokens =
+    mode === "words" && item.example
+      ? item.example.tokens && item.example.tokens.length > 0
+        ? item.example.tokens
+        : getFallbackTokens(item.example.thai)
+      : [];
+
+  function stopHighlightTracking() {
+    if (highlightRafRef.current !== null) {
+      cancelAnimationFrame(highlightRafRef.current);
+      highlightRafRef.current = null;
+    }
+    setActiveHighlight(null);
+  }
+
+  function startHighlightTracking(
+    kind: "conversation" | "example",
+    src: string,
+    timings: readonly number[] | undefined,
+  ) {
+    stopHighlightTracking();
+    if (!timings || timings.length === 0) {
+      return;
+    }
+
+    const tick = () => {
+      const state = audioController.getPlaybackState();
+      if (!state.playing || state.src !== src) {
+        highlightRafRef.current = null;
+        setActiveHighlight(null);
+        return;
+      }
+
+      const tokenIndex = findActiveTokenIndex(timings, state.currentTime);
+      setActiveHighlight((prev) =>
+        prev?.kind === kind && prev.tokenIndex === tokenIndex
+          ? prev
+          : { kind, tokenIndex },
+      );
+      highlightRafRef.current = requestAnimationFrame(tick);
+    };
+
+    const initialState = audioController.getPlaybackState();
+    if (initialState.playing && initialState.src === src) {
+      setActiveHighlight({
+        kind,
+        tokenIndex: findActiveTokenIndex(timings, initialState.currentTime),
+      });
+      if (typeof requestAnimationFrame === "function") {
+        highlightRafRef.current = requestAnimationFrame(tick);
+      }
+    }
+  }
 
   useEffect(() => {
     const unsubscribe = audioController.onSpeechEnded(() => {
+      stopHighlightTracking();
       setAudioStatus((prev) => (prev === "playing" ? "idle" : prev));
     });
 
     return () => {
       unsubscribe();
+      stopHighlightTracking();
       audioController.stopSpeech();
     };
   }, [audioSrc]);
@@ -238,6 +339,7 @@ export function StudyCard({
       return;
     }
 
+    stopHighlightTracking();
     const requestId = (playRequestIdRef.current += 1);
     setAudioStatus("playing");
     const result = await audioController.playSpeech(audioSrc, playbackRate);
@@ -250,6 +352,42 @@ export function StudyCard({
       setAudioStatus("retry");
     } else if (result.status === "aborted") {
       setAudioStatus("idle");
+    } else if (mode === "conversation") {
+      startHighlightTracking(
+        "conversation",
+        audioSrc,
+        getConversationAudioTimings(item.id),
+      );
+    }
+  }
+
+  async function handlePlayWordGloss(wordId: string) {
+    stopHighlightTracking();
+    setAudioStatus((prev) => (prev === "playing" ? "idle" : prev));
+    await audioController.playSpeech(
+      getStudyAudioSrc("words", wordId),
+      playbackRate,
+    );
+  }
+
+  async function handlePlayExample() {
+    if (!item.example) {
+      return;
+    }
+    stopHighlightTracking();
+    setAudioStatus((prev) => (prev === "playing" ? "idle" : prev));
+    const requestId = (playRequestIdRef.current += 1);
+    const exampleSrc = getExampleAudioSrc(item.id, item.example);
+    const result = await audioController.playSpeech(exampleSrc, playbackRate);
+    if (playRequestIdRef.current !== requestId) {
+      return;
+    }
+    if (result.status === "playing") {
+      startHighlightTracking(
+        "example",
+        exampleSrc,
+        getExampleAudioTimings(item.id, item.example),
+      );
     }
   }
 
@@ -310,6 +448,12 @@ export function StudyCard({
     if (key === "z" && onUndo) {
       event.preventDefault();
       onUndo();
+      return;
+    }
+
+    if (key === "e" && revealed && mode === "words" && item.example) {
+      event.preventDefault();
+      void handlePlayExample();
       return;
     }
 
@@ -493,13 +637,22 @@ export function StudyCard({
                     const dividerClass =
                       index > 0 ? "conversation-thai-word" : "";
 
+                    const isSpoken =
+                      activeHighlight?.kind === "conversation" &&
+                      activeHighlight.tokenIndex === index;
+
                     if (!linkedWord) {
                       return (
                         <span
                           key={`${token.text}-${index}`}
                           className={dividerClass || undefined}
                         >
-                          {token.text}
+                          <span
+                            className={`spoken-token${isSpoken ? " spoken-token-active" : ""}`}
+                            data-spoken={isSpoken ? "true" : undefined}
+                          >
+                            {token.text}
+                          </span>
                         </span>
                       );
                     }
@@ -514,7 +667,8 @@ export function StudyCard({
                           type="button"
                           popoverTarget={popoverId}
                           aria-label={`Word gloss for ${token.text}`}
-                          className="cursor-pointer rounded-md border-0 bg-transparent p-0 font-light text-inherit underline decoration-edge/70 decoration-dotted underline-offset-[0.16em] transition-colors hover:text-accent hover:decoration-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          data-spoken={isSpoken ? "true" : undefined}
+                          className={`spoken-token cursor-pointer border-0 bg-transparent p-0 font-light text-inherit underline decoration-edge/70 decoration-dotted underline-offset-[0.16em] hover:text-accent hover:decoration-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent${isSpoken ? " spoken-token-active" : ""}`}
                         >
                           {token.text}
                         </button>
@@ -545,15 +699,25 @@ export function StudyCard({
                 popover="auto"
                 className="word-gloss-popover text-left text-base leading-normal"
               >
-                <div>
-                  <p
-                    className={`m-0 text-2xl font-normal text-ink ${thaiFontClass}`}
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p
+                      className={`m-0 text-2xl font-normal text-ink ${thaiFontClass}`}
+                    >
+                      {linkedWord.thai}
+                    </p>
+                    <p className="m-0 text-sm text-muted">
+                      {linkedWord.transliteration}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Play pronunciation for ${linkedWord.thai}`}
+                    onClick={() => void handlePlayWordGloss(linkedWord.id)}
+                    className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
                   >
-                    {linkedWord.thai}
-                  </p>
-                  <p className="m-0 text-sm text-muted">
-                    {linkedWord.transliteration}
-                  </p>
+                    <LuVolume2 aria-hidden="true" className="h-4 w-4" />
+                  </button>
                 </div>
                 <p className="mt-1.5 mb-0 font-serif text-lg font-medium text-ink">
                   {linkedWord.meaning}
@@ -594,9 +758,8 @@ export function StudyCard({
                 <button
                   type="button"
                   aria-label={`Play example sentence ${item.example.thai}`}
-                  onClick={() => void handlePlayAudio()}
-                  disabled={audioStatus === "missing"}
-                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+                  onClick={() => void handlePlayExample()}
+                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <LuVolume2 aria-hidden="true" className="h-4 w-4" />
                 </button>
@@ -604,7 +767,14 @@ export function StudyCard({
                   <p
                     className={`m-0 text-lg leading-snug text-ink ${thaiFontClass}`}
                   >
-                    {renderHighlightedExample(item.example.thai, item.thai)}
+                    {renderExampleTokens(
+                      item.example.thai,
+                      exampleTokens,
+                      item.thai,
+                      activeHighlight?.kind === "example"
+                        ? activeHighlight.tokenIndex
+                        : -1,
+                    )}
                   </p>
                   <p className="m-0 text-xs text-muted">
                     {item.example.transliteration}
@@ -613,6 +783,12 @@ export function StudyCard({
                     {item.example.meaning}
                   </p>
                 </div>
+                <kbd
+                  aria-hidden="true"
+                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
+                >
+                  E
+                </kbd>
               </div>
             )}
             {item.syllables && item.syllables.length > 0 && (

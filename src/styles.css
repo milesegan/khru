@@ -243,6 +243,20 @@
     content: "";
   }
 
+  .spoken-token {
+    border-radius: 0.2em;
+    transition:
+      background-color 80ms ease-out,
+      box-shadow 80ms ease-out,
+      color 80ms ease-out;
+  }
+
+  .spoken-token-active {
+    background-color: var(--color-accent-soft);
+    box-shadow: 0 0 0 0.08em var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+
   /* Native popover for tappable conversation word glosses.
      Progressive enhancement: inset:auto & margin:0 are strictly gated
      behind @supports (position-area: block-end) so unsupported browsers

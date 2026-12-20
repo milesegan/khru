@@ -72,7 +72,7 @@ Generate static Thai pronunciation assets with Google Cloud TTS (native `th-TH` 
 ```bash
 cp .env.example .env
 
-# Google Cloud Text-to-Speech (set GOOGLE_TTS_API_KEY in .env; defaults to th-TH-Chirp3-HD-Zephyr at 0.8x)
+# Google Cloud Text-to-Speech (set GOOGLE_TTS_API_KEY in .env; defaults to th-TH-Neural2-C at 0.85x with word timestamps)
 pnpm audio:generate -- --provider=google --list-voices
 pnpm audio:generate -- --provider=google --force
 
@@ -85,13 +85,15 @@ pnpm audio:generate -- --mode=conversation --voice-id=YOUR_THAI_VOICE_ID
 Options:
 
 - `--provider=google|elevenlabs` selects the TTS provider (defaults to `TTS_PROVIDER` or `elevenlabs`).
-- `--mode=conversation|examples|all` selects which audio set to generate. The default is `all` (both conversation sentences and custom word example sentences).
+- `--mode=words|conversation|examples|all` selects which audio set to generate. The default is `all` (isolated words, conversation sentences, and custom word example sentences).
 - `--only=<id,id>` limits generation to specific study item ids.
 - `--voice=<name>` / `--voice-id=<id>` overrides the configured voice.
-- `--speaking-rate=<n>` sets Google TTS speed (`0.25` to `4.0`, e.g. `0.9`).
+- `--speaking-rate=<n>` sets Google TTS speed (`0.25` to `4.0`, e.g. `0.85`).
 - `--force` regenerates files even when they already exist.
 
 Generated files are saved to:
 
+- `public/audio/th/words/<word-id>.opus`
 - `public/audio/th/conversation/<conversation-id>.opus`
 - `public/audio/th/examples/<word-id>.opus` (for words whose example is not linked to a conversation sentence)
+- `src/data/audio-timings.json` (per-word SSML `<mark>` timestamps for live sentence highlighting)

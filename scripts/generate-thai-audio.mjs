@@ -15,14 +15,21 @@ const modelId = "eleven_v4";
 const outputFormat = "opus_48000_96";
 const languageCode = "th";
 const elevenLabsApiBaseUrl = "https://api.elevenlabs.io/v1";
-const googleTtsApiBaseUrl = "https://texttospeech.googleapis.com/v1";
-const defaultGoogleVoice = "th-TH-Chirp3-HD-Zephyr";
-const defaultGoogleSpeakingRate = 0.8;
+const googleTtsApiBaseUrl = "https://texttospeech.googleapis.com/v1beta1";
+const defaultGoogleVoice = "th-TH-Neural2-C";
+const defaultGoogleSpeakingRate = 0.85;
 const googleLanguageCode = "th-TH";
-const googleConcurrency = 2;
-const googleMinIntervalMs = 350;
+const googleConcurrency = 6;
+const googleMinIntervalMs = 100;
+export const AUDIO_TIMINGS_PATH = path.join(
+  repoRoot,
+  "src/data/audio-timings.json",
+);
 
 export const DATASET_CONFIG = {
+  words: {
+    filePath: path.join(repoRoot, "src/data/words.json"),
+  },
   conversation: {
     filePath: path.join(repoRoot, "src/data/conversation.json"),
   },
@@ -171,7 +178,7 @@ Options:
   --provider=<p>        google or elevenlabs (default: TTS_PROVIDER or elevenlabs)
   --dry-run             Show the work without calling the API
   --force               Regenerate files even when they already exist
-  --mode=<mode>         conversation, examples, or all
+  --mode=<mode>         words, conversation, examples, or all
   --only=<ids>          Comma-separated list of study item ids to generate
   --voice=<name>        Voice name (Google) or voice ID (ElevenLabs)
   --voice-id=<id>       Alias for --voice
@@ -182,7 +189,7 @@ Options:
 }
 
 export function getModesForOption(mode) {
-  return mode === "all" ? ["conversation", "examples"] : [mode];
+  return mode === "all" ? ["words", "conversation", "examples"] : [mode];
 }
 
 export async function readStudyItems(mode) {
@@ -197,6 +204,9 @@ export async function readStudyItems(mode) {
         mode,
         id: entry.id,
         thai: entry.example.thai,
+        tokens: Array.isArray(entry.example.tokens)
+          ? entry.example.tokens.map((token) => token.text)
+          : undefined,
         charCount: [...entry.example.thai].length,
       }));
   }
@@ -205,6 +215,10 @@ export async function readStudyItems(mode) {
     mode,
     id: entry.id,
     thai: entry.thai,
+    tokens:
+      mode === "conversation" && Array.isArray(entry.tokens)
+        ? entry.tokens.map((token) => token.text)
+        : undefined,
     charCount: [...entry.thai].length,
   }));
 }
@@ -254,11 +268,54 @@ function buildGoogleAuthHeaders({ apiKey, accessToken, projectId }) {
   return headers;
 }
 
+function escapeXml(text) {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
 /**
- * @param {{ text: string; voiceName: string; speakingRate?: number | null }} params
+ * Build an SSML `<speak>` string with `<mark name="t{i}"/>` inserted before
+ * each word token while preserving any original whitespace between clauses.
+ *
+ * @param {string} text
+ * @param {string[]} tokens
+ */
+export function buildMarkedSsml(text, tokens) {
+  let cursor = 0;
+  let ssml = "<speak>";
+
+  for (let i = 0; i < tokens.length; i += 1) {
+    const token = tokens[i];
+    const matchIndex = text.indexOf(token, cursor);
+    if (matchIndex === -1) {
+      ssml += `<mark name="t${i}"/>${escapeXml(token)}`;
+      continue;
+    }
+    if (matchIndex > cursor) {
+      ssml += escapeXml(text.slice(cursor, matchIndex));
+    }
+    ssml += `<mark name="t${i}"/>${escapeXml(token)}`;
+    cursor = matchIndex + token.length;
+  }
+
+  if (cursor < text.length) {
+    ssml += escapeXml(text.slice(cursor));
+  }
+
+  ssml += "</speak>";
+  return ssml;
+}
+
+/**
+ * @param {{ text: string; tokens?: string[] | null; voiceName: string; speakingRate?: number | null }} params
  */
 export function buildGoogleSynthesizePayload({
   text,
+  tokens = null,
   voiceName,
   speakingRate = null,
 }) {
@@ -270,13 +327,16 @@ export function buildGoogleSynthesizePayload({
     audioConfig.speakingRate = speakingRate;
   }
 
+  const useMarks = Array.isArray(tokens) && tokens.length > 0;
+
   return {
-    input: { text },
+    input: useMarks ? { ssml: buildMarkedSsml(text, tokens) } : { text },
     voice: {
       languageCode: googleLanguageCode,
       name: voiceName,
     },
     audioConfig,
+    ...(useMarks ? { enableTimePointing: ["SSML_MARK"] } : {}),
   };
 }
 
@@ -353,7 +413,47 @@ async function generateElevenLabsAudio({ apiKey, voiceId, item }) {
   await fs.writeFile(getOutputPath(item.mode, item.id), audioBuffer);
 }
 
+/**
+ * @param {unknown} timepoints
+ * @param {number} expectedCount
+ * @returns {number[] | null}
+ */
+export function parseMarkTimepoints(timepoints, expectedCount) {
+  if (!Array.isArray(timepoints) || timepoints.length === 0) {
+    return null;
+  }
+
+  /** @type {(number | undefined)[]} */
+  const ordered = new Array(expectedCount);
+  for (const tp of timepoints) {
+    if (
+      !tp ||
+      typeof tp !== "object" ||
+      typeof tp.markName !== "string" ||
+      typeof tp.timeSeconds !== "number"
+    ) {
+      continue;
+    }
+    const match = /^t(\d+)$/u.exec(tp.markName);
+    if (!match) continue;
+    const index = Number(match[1]);
+    if (index >= 0 && index < expectedCount) {
+      ordered[index] = Math.round(tp.timeSeconds * 1000) / 1000;
+    }
+  }
+
+  if (ordered.some((value) => typeof value !== "number")) {
+    return null;
+  }
+
+  return /** @type {number[]} */ (ordered);
+}
+
 async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
+  const tokens =
+    item.mode === "conversation" || item.mode === "examples"
+      ? item.tokens
+      : null;
   const response = await fetch(`${googleTtsApiBaseUrl}/text:synthesize`, {
     method: "POST",
     headers: {
@@ -363,6 +463,7 @@ async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
     body: JSON.stringify(
       buildGoogleSynthesizePayload({
         text: item.thai,
+        tokens,
         voiceName,
         speakingRate,
       }),
@@ -380,10 +481,24 @@ async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
 
   const audioBuffer = Buffer.from(payload.audioContent, "base64");
   await fs.writeFile(getOutputPath(item.mode, item.id), audioBuffer);
+
+  if (Array.isArray(tokens) && tokens.length > 0) {
+    const parsedTimings = parseMarkTimepoints(
+      payload.timepoints,
+      tokens.length,
+    );
+    return parsedTimings;
+  }
+  return null;
 }
 
 function isSupportedMode(mode) {
-  return mode === "conversation" || mode === "examples" || mode === "all";
+  return (
+    mode === "words" ||
+    mode === "conversation" ||
+    mode === "examples" ||
+    mode === "all"
+  );
 }
 
 function isSupportedProvider(provider) {
@@ -489,6 +604,13 @@ async function main() {
     generated: 0,
     skipped: 0,
     failed: 0,
+    timingsRecorded: 0,
+  };
+
+  /** @type {{ conversation: Record<string, number[]>; examples: Record<string, number[]> }} */
+  const collectedTimings = {
+    conversation: {},
+    examples: {},
   };
 
   if (options.dryRun) {
@@ -533,7 +655,14 @@ async function main() {
         console.log(
           `generate ${item.id} -> ${path.relative(repoRoot, outputPath)}`,
         );
-        await providerContext.generate(item);
+        const timings = await providerContext.generate(item);
+        if (
+          Array.isArray(timings) &&
+          (item.mode === "conversation" || item.mode === "examples")
+        ) {
+          collectedTimings[item.mode][item.id] = timings;
+          summary.timingsRecorded += 1;
+        }
         summary.generated += 1;
         return;
       } catch (error) {
@@ -571,13 +700,60 @@ async function main() {
     ),
   );
 
+  if (summary.timingsRecorded > 0) {
+    /** @type {{ conversation: Record<string, number[]>; examples: Record<string, number[]> }} */
+    let existing = { conversation: {}, examples: {} };
+    try {
+      const rawExisting = await fs.readFile(AUDIO_TIMINGS_PATH, "utf8");
+      const parsed = JSON.parse(rawExisting);
+      existing = {
+        conversation: parsed.conversation ?? {},
+        examples: parsed.examples ?? {},
+      };
+    } catch (error) {
+      if (!(
+        error &&
+        typeof error === "object" &&
+        "code" in error &&
+        error.code === "ENOENT"
+      )) {
+        throw error;
+      }
+    }
+
+    const sortKeys = (/** @type {Record<string, number[]>} */ record) =>
+      Object.fromEntries(
+        Object.entries(record).sort(([a], [b]) => a.localeCompare(b)),
+      );
+
+    const merged = {
+      conversation: sortKeys({
+        ...existing.conversation,
+        ...collectedTimings.conversation,
+      }),
+      examples: sortKeys({
+        ...existing.examples,
+        ...collectedTimings.examples,
+      }),
+    };
+
+    await fs.writeFile(
+      AUDIO_TIMINGS_PATH,
+      `${JSON.stringify(merged, null, 2)}\n`,
+      "utf8",
+    );
+    console.log(
+      `Updated src/data/audio-timings.json (conversation=${Object.keys(merged.conversation).length}, examples=${Object.keys(merged.examples).length}).`,
+    );
+  }
+
   if (summary.generated > 0) {
     await writeAudioManifest();
     console.log("Updated src/data/audio-manifest.json.");
   }
 
   console.log(
-    `Summary: generated=${summary.generated} skipped=${summary.skipped} failed=${summary.failed} total=${summary.total} chars=${summary.totalChars}`,
+    `Summary: generated=${summary.generated} skipped=${summary.skipped} failed=${summary.failed} timings=${summary.timingsRecorded} total=${summary.total} chars=${summary.totalChars}`,
   );
 
   if (summary.failed > 0) {

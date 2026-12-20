@@ -72,6 +72,37 @@ export function tokenizeConversation(thai, wordByThai) {
   return tokens;
 }
 
+/**
+ * Tokenize a word's example sentence while guaranteeing that every occurrence
+ * of `targetThai` remains an intact token so both visual highlighting and
+ * speech-synced word timings align with the target word.
+ */
+export function tokenizeExample(sentence, targetThai, wordByThai) {
+  if (!targetThai || !sentence.includes(targetThai)) {
+    return tokenizeConversation(sentence, wordByThai);
+  }
+
+  const parts = sentence.split(targetThai);
+  const targetWordId = wordByThai.get(targetThai);
+  const tokens = [];
+
+  for (let i = 0; i < parts.length; i += 1) {
+    const part = parts[i];
+    if (part.trim()) {
+      tokens.push(...tokenizeConversation(part, wordByThai));
+    }
+    if (i < parts.length - 1) {
+      tokens.push(
+        targetWordId
+          ? { text: targetThai, wordId: targetWordId }
+          : { text: targetThai },
+      );
+    }
+  }
+
+  return tokens;
+}
+
 async function hashDirectoryOpusFiles(dirPath) {
   let entries;
   try {
@@ -100,13 +131,14 @@ async function hashDirectoryOpusFiles(dirPath) {
 }
 
 export async function writeAudioManifest() {
-  const [conversation, examples, ui] = await Promise.all([
+  const [words, conversation, examples, ui] = await Promise.all([
+    hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/words")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/conversation")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/examples")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "ui")),
   ]);
 
-  const manifest = { conversation, examples, ui };
+  const manifest = { words, conversation, examples, ui };
   await fs.writeFile(
     AUDIO_MANIFEST_PATH,
     `${JSON.stringify(manifest, null, 2)}\n`,
@@ -135,18 +167,6 @@ export async function enrichDeckJsonFiles() {
 
   const wordByThai = buildWordLookup(rawWords);
 
-  const enrichedWords = rawWords.map((item) => ({
-    id: item.id,
-    thai: item.thai,
-    transliteration: item.transliteration,
-    meaning: item.meaning,
-    note: item.note,
-    difficulty: item.difficulty,
-    tags: item.tags,
-    syllables: analyzeSyllables(item.thai, item.transliteration),
-    ...(item.example ? { example: item.example } : {}),
-  }));
-
   const enrichedConversation = rawConversation.map((item) => ({
     id: item.id,
     thai: item.thai,
@@ -157,6 +177,33 @@ export async function enrichDeckJsonFiles() {
     tags: item.tags,
     syllables: analyzeSyllables(item.thai, item.transliteration),
     tokens: tokenizeConversation(item.thai, wordByThai),
+  }));
+
+  const conversationTokensById = new Map(
+    enrichedConversation.map((item) => [item.id, item.tokens]),
+  );
+
+  const enrichedWords = rawWords.map((item) => ({
+    id: item.id,
+    thai: item.thai,
+    transliteration: item.transliteration,
+    meaning: item.meaning,
+    note: item.note,
+    difficulty: item.difficulty,
+    tags: item.tags,
+    syllables: analyzeSyllables(item.thai, item.transliteration),
+    ...(item.example
+      ? {
+          example: {
+            ...item.example,
+            tokens:
+              (item.example.conversationId
+                ? conversationTokensById.get(item.example.conversationId)
+                : undefined) ??
+              tokenizeExample(item.example.thai, item.thai, wordByThai),
+          },
+        }
+      : {}),
   }));
 
   await fs.writeFile(
@@ -189,7 +236,7 @@ async function main() {
 
   const manifest = await writeAudioManifest();
   console.log(
-    `Wrote audio manifest: conversation=${Object.keys(manifest.conversation).length}, examples=${Object.keys(manifest.examples).length}, ui=${Object.keys(manifest.ui).length}`,
+    `Wrote audio manifest: words=${Object.keys(manifest.words).length}, conversation=${Object.keys(manifest.conversation).length}, examples=${Object.keys(manifest.examples).length}, ui=${Object.keys(manifest.ui).length}`,
   );
 }
 

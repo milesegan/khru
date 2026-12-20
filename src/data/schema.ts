@@ -97,6 +97,12 @@ export function isStudyExample(value: unknown): value is StudyExample {
   ) {
     return false;
   }
+  if (
+    value.tokens !== undefined &&
+    (!Array.isArray(value.tokens) || !value.tokens.every(isWordToken))
+  ) {
+    return false;
+  }
   return true;
 }
 

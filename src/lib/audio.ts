@@ -1,36 +1,62 @@
 import audioManifestData from "../data/audio-manifest.json";
+import audioTimingsData from "../data/audio-timings.json";
 import type {
   AudioManifest,
-  StudyEntry,
+  AudioTimings,
   StudyExample,
   StudyMode,
 } from "../types";
 
 const audioManifest = audioManifestData as AudioManifest;
+const audioTimings = audioTimingsData as AudioTimings;
 
-export function getConversationAudioSrc(itemId: string) {
-  const hash = audioManifest.conversation?.[itemId];
-  const basePath = `/audio/th/conversation/${itemId}.opus`;
+export function getStudyAudioSrc(mode: StudyMode, itemId: string) {
+  const hash = audioManifest[mode]?.[itemId];
+  const basePath = `/audio/th/${mode}/${itemId}.opus`;
   return hash ? `${basePath}?v=${hash}` : basePath;
 }
 
 export function getExampleAudioSrc(wordId: string, example?: StudyExample) {
   if (example?.conversationId) {
-    return getConversationAudioSrc(example.conversationId);
+    return getStudyAudioSrc("conversation", example.conversationId);
   }
   const hash = audioManifest.examples?.[wordId];
   const basePath = `/audio/th/examples/${wordId}.opus`;
   return hash ? `${basePath}?v=${hash}` : basePath;
 }
 
-export function getStudyAudioSrc(
-  mode: StudyMode,
-  item: Pick<StudyEntry, "id" | "example">,
-) {
-  if (mode === "words") {
-    return getExampleAudioSrc(item.id, item.example);
+export function getConversationAudioTimings(
+  itemId: string,
+): readonly number[] | undefined {
+  return audioTimings.conversation?.[itemId];
+}
+
+export function getExampleAudioTimings(
+  wordId: string,
+  example?: StudyExample,
+): readonly number[] | undefined {
+  if (example?.conversationId) {
+    return audioTimings.conversation?.[example.conversationId];
   }
-  return getConversationAudioSrc(item.id);
+  return audioTimings.examples?.[wordId];
+}
+
+export function findActiveTokenIndex(
+  timings: readonly number[],
+  currentTime: number,
+): number {
+  if (timings.length === 0) {
+    return -1;
+  }
+  let active = -1;
+  for (let i = 0; i < timings.length; i += 1) {
+    if (currentTime >= timings[i]) {
+      active = i;
+    } else {
+      break;
+    }
+  }
+  return active === -1 ? 0 : active;
 }
 
 export function getRewardAudioSrc() {
@@ -56,6 +82,8 @@ export class AudioController {
   private speechElement: HTMLAudioElement | null = null;
   private preloadElement: HTMLAudioElement | null = null;
   private currentSrc = "";
+  private isSpeechActive = false;
+  private playbackToken = 0;
   private missingSrcs = new Set<string>();
   private audioContext: AudioContext | null = null;
   private rewardBufferPromise: Promise<AudioBuffer | null> | null = null;
@@ -70,6 +98,7 @@ export class AudioController {
       this.speechElement = new Audio();
       this.speechElement.preload = "auto";
       this.speechElement.addEventListener("ended", () => {
+        this.isSpeechActive = false;
         this.notifyEnded();
       });
     }
@@ -94,6 +123,20 @@ export class AudioController {
     return this.missingSrcs.has(src);
   }
 
+  getPlaybackState(): { src: string; currentTime: number; playing: boolean } {
+    const element = this.speechElement;
+    if (!element || !this.currentSrc) {
+      return { src: "", currentTime: 0, playing: false };
+    }
+    return {
+      src: this.currentSrc,
+      currentTime: Number.isFinite(element.currentTime)
+        ? element.currentTime
+        : 0,
+      playing: this.isSpeechActive && !element.ended,
+    };
+  }
+
   preload(src: string) {
     if (!src || this.missingSrcs.has(src) || typeof Audio === "undefined") {
       return;
@@ -110,6 +153,8 @@ export class AudioController {
   }
 
   stopSpeech() {
+    this.playbackToken += 1;
+    this.isSpeechActive = false;
     if (!this.speechElement) {
       return;
     }
@@ -136,6 +181,7 @@ export class AudioController {
       return { status: "transient-error" };
     }
 
+    const token = (this.playbackToken += 1);
     try {
       if (this.currentSrc !== src) {
         this.currentSrc = src;
@@ -145,8 +191,14 @@ export class AudioController {
       element.playbackRate = playbackRate;
       element.currentTime = 0;
       await element.play();
+      if (this.playbackToken === token) {
+        this.isSpeechActive = true;
+      }
       return { status: "playing" };
     } catch (error) {
+      if (this.playbackToken === token) {
+        this.isSpeechActive = false;
+      }
       if (error instanceof DOMException && error.name === "AbortError") {
         return { status: "aborted" };
       }

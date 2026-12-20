@@ -67,6 +67,7 @@ export type StudyExample = {
   transliteration: string;
   meaning: string;
   conversationId?: string;
+  tokens?: WordToken[];
 };
 
 export type StudyEntry = {
@@ -116,7 +117,13 @@ export type StudyPreferences = {
 };
 
 export type AudioManifest = {
+  words: Record<string, string>;
   conversation: Record<string, string>;
   examples: Record<string, string>;
   ui: Record<string, string>;
+};
+
+export type AudioTimings = {
+  conversation: Record<string, number[]>;
+  examples: Record<string, number[]>;
 };
