@@ -103,11 +103,12 @@ function StudyView({ decks }: StudyViewProps) {
 
   // Preload the next card's pronunciation audio for instant playback.
   const nextCardId = queue[1];
+  const nextCard = nextCardId ? activeDeckById.get(nextCardId) : undefined;
   useEffect(() => {
-    if (nextCardId) {
-      audioController.preload(getStudyAudioSrc(mode, nextCardId));
+    if (nextCard) {
+      audioController.preload(getStudyAudioSrc(mode, nextCard));
     }
-  }, [mode, nextCardId]);
+  }, [mode, nextCard]);
 
   // Show a brief non-blocking emerald celebration feedback when marking Easy.
   useEffect(() => {

@@ -89,6 +89,9 @@ describe("StudyCard", () => {
     expect(
       screen.getByRole("button", { name: "Word gloss for สวัสดี" }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Play pronunciation for สวัสดี" }),
+    ).not.toBeInTheDocument();
   });
 
   it("toggles precomputed syllable and tone breakdowns on reveal", async () => {
@@ -255,5 +258,10 @@ describe("StudyCard", () => {
       }),
     );
     expect(playSpy).toHaveBeenCalled();
+    expect(
+      screen.getByRole("button", {
+        name: "Replay pronunciation for หิว",
+      }),
+    ).toBeInTheDocument();
   });
 });

@@ -252,7 +252,7 @@ export function DeckBrowserDialog({
                     aria-label={`Listen to ${item.thai}`}
                     onClick={() =>
                       void audioController.playSpeech(
-                        getStudyAudioSrc(browseMode, item.id),
+                        getStudyAudioSrc(browseMode, item),
                         playbackRate,
                       )
                     }

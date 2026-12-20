@@ -11,7 +11,7 @@ import {
 describe("generate-thai-audio", () => {
   it("defaults to generating audio for all modes", () => {
     expect(parseArguments([]).mode).toBe("all");
-    expect(getModesForOption("all")).toEqual(["words", "conversation"]);
+    expect(getModesForOption("all")).toEqual(["conversation", "examples"]);
   });
 
   it("supports selecting conversation-only generation", () => {
@@ -75,8 +75,8 @@ describe("generate-thai-audio", () => {
   });
 
   it("writes files into deck-specific output folders", () => {
-    expect(getOutputPath("words", "chan")).toBe(
-      path.join(process.cwd(), "public/audio/th/words/chan.opus"),
+    expect(getOutputPath("examples", "chan")).toBe(
+      path.join(process.cwd(), "public/audio/th/examples/chan.opus"),
     );
     expect(getOutputPath("conversation", "conv-sawasdee-khrap")).toBe(
       path.join(
@@ -87,15 +87,15 @@ describe("generate-thai-audio", () => {
   });
 
   it("reads items directly from the canonical JSON deck files", async () => {
-    const wordItems = await readStudyItems("words");
+    const exampleItems = await readStudyItems("examples");
     const convItems = await readStudyItems("conversation");
 
-    expect(wordItems).toHaveLength(750);
+    expect(exampleItems).toHaveLength(555);
     expect(convItems).toHaveLength(153);
-    expect(wordItems[0]).toMatchObject({
-      mode: "words",
+    expect(exampleItems[0]).toMatchObject({
+      mode: "examples",
       id: "chan",
-      thai: "ฉัน",
+      thai: "ฉันเรียนภาษาไทยอยู่",
     });
   });
 });

@@ -23,9 +23,6 @@ const googleConcurrency = 2;
 const googleMinIntervalMs = 350;
 
 export const DATASET_CONFIG = {
-  words: {
-    filePath: path.join(repoRoot, "src/data/words.json"),
-  },
   conversation: {
     filePath: path.join(repoRoot, "src/data/conversation.json"),
   },
@@ -166,7 +163,7 @@ Usage:
   pnpm audio:generate
   pnpm audio:generate -- --dry-run
   pnpm audio:generate -- --mode=conversation
-  pnpm audio:generate -- --mode=words --only=chan,baan
+  pnpm audio:generate -- --mode=examples --only=chan,baan
   pnpm audio:generate -- --voice-id=VOICE_ID
   pnpm audio:list-voices
 
@@ -174,7 +171,7 @@ Options:
   --provider=<p>        google or elevenlabs (default: TTS_PROVIDER or elevenlabs)
   --dry-run             Show the work without calling the API
   --force               Regenerate files even when they already exist
-  --mode=<mode>         words, conversation, or all
+  --mode=<mode>         conversation, examples, or all
   --only=<ids>          Comma-separated list of study item ids to generate
   --voice=<name>        Voice name (Google) or voice ID (ElevenLabs)
   --voice-id=<id>       Alias for --voice
@@ -185,7 +182,7 @@ Options:
 }
 
 export function getModesForOption(mode) {
-  return mode === "all" ? ["words", "conversation"] : [mode];
+  return mode === "all" ? ["conversation", "examples"] : [mode];
 }
 
 export async function readStudyItems(mode) {
@@ -386,12 +383,7 @@ async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
 }
 
 function isSupportedMode(mode) {
-  return (
-    mode === "words" ||
-    mode === "conversation" ||
-    mode === "examples" ||
-    mode === "all"
-  );
+  return mode === "conversation" || mode === "examples" || mode === "all";
 }
 
 function isSupportedProvider(provider) {

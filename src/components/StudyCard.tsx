@@ -18,11 +18,7 @@ import {
   LuVolume2,
   LuVolumeX,
 } from "react-icons/lu";
-import {
-  audioController,
-  getExampleAudioSrc,
-  getStudyAudioSrc,
-} from "../lib/audio";
+import { audioController, getStudyAudioSrc } from "../lib/audio";
 import { formatIntervalLabel } from "../lib/study";
 import type {
   DrillMode,
@@ -188,7 +184,7 @@ export function StudyCard({
   onUndo,
 }: StudyCardProps) {
   const popoverPrefix = useId();
-  const audioSrc = getStudyAudioSrc(mode, item.id);
+  const audioSrc = getStudyAudioSrc(mode, item);
   const [audioStatus, setAudioStatus] = useState<
     "idle" | "playing" | "retry" | "missing"
   >(() => (audioController.isKnownMissing(audioSrc) ? "missing" : "idle"));
@@ -257,23 +253,6 @@ export function StudyCard({
     }
   }
 
-  async function handlePlayWordGloss(wordId: string) {
-    await audioController.playSpeech(
-      getStudyAudioSrc("words", wordId),
-      playbackRate,
-    );
-  }
-
-  async function handlePlayExample() {
-    if (!item.example) {
-      return;
-    }
-    await audioController.playSpeech(
-      getExampleAudioSrc(item.id, item.example),
-      playbackRate,
-    );
-  }
-
   const triggerAutoPlay = useEffectEvent(() => {
     void handlePlayAudio();
   });
@@ -331,12 +310,6 @@ export function StudyCard({
     if (key === "z" && onUndo) {
       event.preventDefault();
       onUndo();
-      return;
-    }
-
-    if (key === "e" && revealed && mode === "words" && item.example) {
-      event.preventDefault();
-      void handlePlayExample();
       return;
     }
 
@@ -572,25 +545,15 @@ export function StudyCard({
                 popover="auto"
                 className="word-gloss-popover text-left text-base leading-normal"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p
-                      className={`m-0 text-2xl font-normal text-ink ${thaiFontClass}`}
-                    >
-                      {linkedWord.thai}
-                    </p>
-                    <p className="m-0 text-sm text-muted">
-                      {linkedWord.transliteration}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={`Play pronunciation for ${linkedWord.thai}`}
-                    onClick={() => void handlePlayWordGloss(linkedWord.id)}
-                    className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
+                <div>
+                  <p
+                    className={`m-0 text-2xl font-normal text-ink ${thaiFontClass}`}
                   >
-                    <LuVolume2 aria-hidden="true" className="h-4 w-4" />
-                  </button>
+                    {linkedWord.thai}
+                  </p>
+                  <p className="m-0 text-sm text-muted">
+                    {linkedWord.transliteration}
+                  </p>
                 </div>
                 <p className="mt-1.5 mb-0 font-serif text-lg font-medium text-ink">
                   {linkedWord.meaning}
@@ -631,8 +594,9 @@ export function StudyCard({
                 <button
                   type="button"
                   aria-label={`Play example sentence ${item.example.thai}`}
-                  onClick={() => void handlePlayExample()}
-                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  onClick={() => void handlePlayAudio()}
+                  disabled={audioStatus === "missing"}
+                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <LuVolume2 aria-hidden="true" className="h-4 w-4" />
                 </button>
@@ -649,12 +613,6 @@ export function StudyCard({
                     {item.example.meaning}
                   </p>
                 </div>
-                <kbd
-                  aria-hidden="true"
-                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
-                >
-                  E
-                </kbd>
               </div>
             )}
             {item.syllables && item.syllables.length > 0 && (

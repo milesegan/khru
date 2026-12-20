@@ -116,8 +116,7 @@ export type StudyPreferences = {
 };
 
 export type AudioManifest = {
-  words: Record<string, string>;
   conversation: Record<string, string>;
-  examples?: Record<string, string>;
+  examples: Record<string, string>;
   ui: Record<string, string>;
 };

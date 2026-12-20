@@ -1,21 +1,36 @@
 import audioManifestData from "../data/audio-manifest.json";
-import type { AudioManifest, StudyExample, StudyMode } from "../types";
+import type {
+  AudioManifest,
+  StudyEntry,
+  StudyExample,
+  StudyMode,
+} from "../types";
 
 const audioManifest = audioManifestData as AudioManifest;
 
-export function getStudyAudioSrc(mode: StudyMode, itemId: string) {
-  const hash = audioManifest[mode]?.[itemId];
-  const basePath = `/audio/th/${mode}/${itemId}.opus`;
+export function getConversationAudioSrc(itemId: string) {
+  const hash = audioManifest.conversation?.[itemId];
+  const basePath = `/audio/th/conversation/${itemId}.opus`;
   return hash ? `${basePath}?v=${hash}` : basePath;
 }
 
 export function getExampleAudioSrc(wordId: string, example?: StudyExample) {
   if (example?.conversationId) {
-    return getStudyAudioSrc("conversation", example.conversationId);
+    return getConversationAudioSrc(example.conversationId);
   }
   const hash = audioManifest.examples?.[wordId];
   const basePath = `/audio/th/examples/${wordId}.opus`;
   return hash ? `${basePath}?v=${hash}` : basePath;
+}
+
+export function getStudyAudioSrc(
+  mode: StudyMode,
+  item: Pick<StudyEntry, "id" | "example">,
+) {
+  if (mode === "words") {
+    return getExampleAudioSrc(item.id, item.example);
+  }
+  return getConversationAudioSrc(item.id);
 }
 
 export function getRewardAudioSrc() {
