@@ -42,12 +42,16 @@ function describeRule(syllable: SyllableBreakdown): string {
 
 type SyllableDecodeProps = {
   syllables: SyllableBreakdown[];
+  thaiFontClass?: string;
 };
 
 /**
  * Displays precomputed per-syllable Thai tone rules and consonant classes.
  */
-export function SyllableDecode({ syllables }: SyllableDecodeProps) {
+export function SyllableDecode({
+  syllables,
+  thaiFontClass = "thai-font-looped",
+}: SyllableDecodeProps) {
   if (syllables.length === 0) {
     return null;
   }
@@ -55,7 +59,7 @@ export function SyllableDecode({ syllables }: SyllableDecodeProps) {
   return (
     <div
       data-testid="syllable-decode"
-      className="flex flex-wrap justify-center gap-2 pt-1"
+      className="flex flex-wrap justify-center gap-2 pt-0.5"
     >
       {syllables.map((syllable, index) => {
         const toneInfo = TONE_LABELS[syllable.tone];
@@ -64,27 +68,27 @@ export function SyllableDecode({ syllables }: SyllableDecodeProps) {
         return (
           <div
             key={`${syllable.thai}-${syllable.roman}-${index}`}
-            className="flex flex-col items-center gap-0.5 rounded-xl border border-edge/70 bg-surface px-2.5 py-1.5 text-center"
+            className="flex min-w-[7.5rem] flex-col items-center gap-0.5 rounded-xl border border-edge/70 bg-surface px-3.5 py-2 text-center"
           >
             <div className="flex items-baseline gap-1.5">
               {syllable.thai && (
-                <span className="text-base font-medium text-ink">
+                <span
+                  className={`text-xl font-normal leading-snug text-ink md:text-2xl ${thaiFontClass}`}
+                >
                   {syllable.thai}
                 </span>
               )}
               {syllable.roman && (
-                <span className="text-xs font-medium text-muted">
+                <span className="text-sm font-medium text-muted md:text-base">
                   {syllable.roman}
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-1 text-[0.68rem] font-semibold uppercase tracking-[0.08em] text-accent">
+            <div className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
               <span aria-hidden="true">{toneInfo.glyph}</span>
               <span>{toneInfo.label}</span>
             </div>
-            {ruleText && (
-              <span className="text-[0.65rem] text-muted">{ruleText}</span>
-            )}
+            {ruleText && <span className="text-xs text-muted">{ruleText}</span>}
           </div>
         );
       })}

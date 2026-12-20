@@ -9,11 +9,11 @@ import {
 } from "react";
 import {
   LuCheck,
+  LuChevronDown,
   LuEye,
   LuGauge,
   LuHeadphones,
   LuRotateCcw,
-  LuSparkles,
   LuStar,
   LuVolume2,
   LuVolumeX,
@@ -582,12 +582,12 @@ export function StudyCard({
 
   return (
     <article
-      className="study-card-stage grid w-full max-w-3xl grid-rows-[minmax(7.5rem,auto)_minmax(11rem,auto)_auto] items-center gap-4 text-center"
+      className="study-card-stage grid w-full max-w-3xl grid-rows-[minmax(7rem,auto)_minmax(14rem,auto)_auto] items-center gap-3 text-center"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       {/* Row 1: Prompt stage — anchored so revealing never shifts the Thai text */}
-      <div className="flex min-h-[7.5rem] flex-col items-center justify-center">
+      <div className="flex min-h-[7rem] flex-col items-center justify-center">
         {isListeningPrompt ? (
           <div className="flex flex-col items-center gap-3">
             <button
@@ -706,7 +706,7 @@ export function StudyCard({
                     >
                       {linkedWord.thai}
                     </p>
-                    <p className="m-0 text-sm text-muted">
+                    <p className="m-0 text-base text-muted">
                       {linkedWord.transliteration}
                     </p>
                   </div>
@@ -714,7 +714,7 @@ export function StudyCard({
                     type="button"
                     aria-label={`Play pronunciation for ${linkedWord.thai}`}
                     onClick={() => void handlePlayWordGloss(linkedWord.id)}
-                    className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
+                    className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-surface text-ink hover:border-accent hover:text-accent"
                   >
                     <LuVolume2 aria-hidden="true" className="h-4 w-4" />
                   </button>
@@ -723,7 +723,7 @@ export function StudyCard({
                   {linkedWord.meaning}
                 </p>
                 {linkedWord.note && (
-                  <p className="mt-1 mb-0 text-xs leading-relaxed text-muted">
+                  <p className="mt-1 mb-0 text-sm leading-relaxed text-muted">
                     {linkedWord.note}
                   </p>
                 )}
@@ -734,38 +734,38 @@ export function StudyCard({
 
       {/* Row 2: Reserved reveal slot — prevents vertical layout shift */}
       <div
-        className="flex min-h-[11rem] flex-col items-center justify-center gap-2"
+        className="flex min-h-[14rem] flex-col items-center justify-center gap-2"
         aria-live="polite"
       >
         {revealed ? (
-          <div className="flex animate-fade-in flex-col items-center gap-2">
-            <p className="m-0 text-xl tracking-[0.04em] text-muted">
+          <div className="flex w-full animate-fade-in flex-col items-center gap-1.5">
+            <p className="m-0 text-lg tracking-[0.04em] text-muted md:text-xl">
               {item.transliteration}
             </p>
-            <p className="m-0 font-serif text-[1.75rem] font-medium text-ink">
+            <p className="m-0 font-serif text-[1.75rem] leading-tight font-medium text-ink md:text-[2rem]">
               {item.meaning}
             </p>
             {item.note && (
-              <p className="m-0 max-w-[44ch] text-sm leading-6 text-muted md:text-base">
+              <p className="m-0 max-w-[50ch] text-sm leading-snug text-muted md:text-base">
                 {item.note}
               </p>
             )}
             {mode === "words" && item.example && (
               <div
                 data-testid="study-card-example"
-                className="mt-1 flex w-full max-w-lg items-center gap-3 rounded-2xl border border-edge/70 bg-surface px-4 py-2.5 text-left"
+                className="mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border border-edge/70 bg-surface px-4 py-2.5 text-left"
               >
                 <button
                   type="button"
                   aria-label={`Play example sentence ${item.example.thai}`}
                   onClick={() => void handlePlayExample()}
-                  className="inline-grid h-9 w-9 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="inline-grid h-10 w-10 shrink-0 place-items-center rounded-full border border-edge bg-paper text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <LuVolume2 aria-hidden="true" className="h-4 w-4" />
+                  <LuVolume2 aria-hidden="true" className="h-5 w-5" />
                 </button>
                 <div className="min-w-0 flex-1">
                   <p
-                    className={`m-0 text-lg leading-snug text-ink ${thaiFontClass}`}
+                    className={`m-0 text-xl leading-snug text-ink md:text-2xl ${thaiFontClass}`}
                   >
                     {renderExampleTokens(
                       item.example.thai,
@@ -776,35 +776,46 @@ export function StudyCard({
                         : -1,
                     )}
                   </p>
-                  <p className="m-0 text-xs text-muted">
-                    {item.example.transliteration}
-                  </p>
-                  <p className="m-0 text-sm text-ink/85">
-                    {item.example.meaning}
+                  <p className="mt-0.5 mb-0 flex flex-wrap items-baseline gap-x-2 text-sm md:text-base">
+                    <span className="text-muted">
+                      {item.example.transliteration}
+                    </span>
+                    <span aria-hidden="true" className="text-edge">
+                      ·
+                    </span>
+                    <span className="text-ink/90">{item.example.meaning}</span>
                   </p>
                 </div>
                 <kbd
                   aria-hidden="true"
-                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-1.5 py-0.5 font-sans text-[0.58rem] font-medium text-muted md:inline-block"
+                  className="hidden shrink-0 rounded border border-edge/70 bg-paper px-2 py-0.5 font-sans text-xs font-medium text-muted md:inline-block"
                 >
                   E
                 </kbd>
               </div>
             )}
             {item.syllables && item.syllables.length > 0 && (
-              <div className="flex flex-col items-center gap-2 pt-1">
+              <div className="flex flex-col items-center gap-2 pt-0.5">
                 <button
                   type="button"
                   aria-expanded={showDecode}
                   onClick={() => setShowDecode((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-3 py-1 text-xs font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-edge/70 bg-surface px-4 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
                 >
-                  <LuSparkles aria-hidden="true" className="h-3.5 w-3.5" />
+                  <LuChevronDown
+                    aria-hidden="true"
+                    className={`h-4 w-4 transition-transform duration-150 ${showDecode ? "rotate-180" : ""}`}
+                  />
                   <span>
                     {showDecode ? "Hide syllable decode" : "Decode syllables"}
                   </span>
                 </button>
-                {showDecode && <SyllableDecode syllables={item.syllables} />}
+                {showDecode && (
+                  <SyllableDecode
+                    syllables={item.syllables}
+                    thaiFontClass={thaiFontClass}
+                  />
+                )}
               </div>
             )}
           </div>
@@ -866,13 +877,13 @@ export function StudyCard({
             type="button"
             onClick={onTogglePlaybackRate}
             aria-label={`Audio speed ${playbackRate}x, click to toggle`}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
               playbackRate === 0.75
                 ? "border-accent bg-accent-soft/50 text-ink"
                 : "border-edge/60 bg-transparent text-muted hover:border-accent hover:text-ink"
             }`}
           >
-            <LuGauge aria-hidden="true" className="h-3.5 w-3.5" />
+            <LuGauge aria-hidden="true" className="h-4 w-4" />
             <span>{playbackRate === 0.75 ? "0.75× Slow" : "1× Normal"}</span>
           </button>
         )}

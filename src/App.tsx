@@ -188,7 +188,7 @@ function StudyView({ decks }: StudyViewProps) {
   }
 
   return (
-    <main className="mx-auto grid min-h-dvh w-[min(1120px,calc(100%-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-6 py-5 md:gap-8 md:py-6">
+    <main className="app-shell mx-auto grid w-[min(1120px,calc(100%-2rem))] grid-rows-[auto_minmax(0,1fr)_auto] gap-4 py-4 md:gap-5 md:py-5">
       <header className="grid gap-4">
         <HeroHeader
           onOpenBrowser={() => setBrowserOpen(true)}
@@ -206,7 +206,7 @@ function StudyView({ decks }: StudyViewProps) {
         />
       </header>
 
-      <div className="relative grid place-items-center">
+      <div className="relative grid min-h-0 place-items-center overflow-y-auto py-1">
         {showCelebrationToast && (
           <div
             role="status"

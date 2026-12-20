@@ -160,6 +160,17 @@
     container-type: inline-size;
   }
 
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  @media (min-height: 640px) {
+    .app-shell {
+      height: 100dvh;
+      overflow: hidden;
+    }
+  }
+
   /* Fluid typography constrained with WCAG-friendly <=2.5x min/max ratios,
      with viewport fallback before container query units. */
   .thai-word-text {
