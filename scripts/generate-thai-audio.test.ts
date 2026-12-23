@@ -1,16 +1,17 @@
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   buildElevenLabsPayload,
   buildGoogleSynthesizePayload,
   buildMarkedSsml,
+  generateGoogleAudio,
   getElevenLabsTimings,
   getModesForOption,
   getOutputPath,
   parseArguments,
   parseMarkTimepoints,
   readStudyItems,
-} from "./generate-thai-audio.mjs";
+} from "./generate-thai-audio.ts";
 
 describe("generate-thai-audio", () => {
   it("keeps short words literal and leaves timed sentences intact", () => {
@@ -154,6 +155,78 @@ describe("generate-thai-audio", () => {
         3,
       ),
     ).toEqual([0.015, 0.3, 0.614]);
+  });
+
+  it("rejects incomplete Google timing marks", () => {
+    expect(
+      parseMarkTimepoints([{ markName: "t0", timeSeconds: 0 }], 2),
+    ).toBeNull();
+  });
+
+  it("rejects invalid Google timing marks", () => {
+    expect(
+      parseMarkTimepoints(
+        [
+          { markName: "t0", timeSeconds: 1 },
+          { markName: "t1", timeSeconds: 0.5 },
+        ],
+        2,
+      ),
+    ).toBeNull();
+    expect(
+      parseMarkTimepoints([{ markName: "t0", timeSeconds: -1 }], 1),
+    ).toBeNull();
+  });
+
+  it("requires valid audio and all expected timings before returning generated audio", async () => {
+    const item = {
+      mode: "conversation" as const,
+      id: "test",
+      thai: "น้ำ น้ำ",
+      tokens: ["น้ำ", "น้ำ"],
+      charCount: 7,
+    };
+    const params = {
+      auth: { apiKey: "test", accessToken: "", projectId: "" },
+      voiceName: "th-TH-Neural2-C",
+      speakingRate: 0.85,
+      item,
+    };
+    const audio = Buffer.from("OggS");
+    const timepoints = [
+      { markName: "t0", timeSeconds: 0 },
+      { markName: "t1", timeSeconds: 0.5 },
+    ];
+    const mockFetch = vi.spyOn(globalThis, "fetch");
+    try {
+      mockFetch.mockResolvedValueOnce(
+        Response.json({
+          audioContent: audio.toString("base64"),
+          timepoints: timepoints.slice(0, 1),
+        }),
+      );
+      await expect(generateGoogleAudio(params)).rejects.toThrow(/timings/);
+
+      mockFetch.mockResolvedValueOnce(
+        Response.json({ audioContent: "invalid", timepoints }),
+      );
+      await expect(generateGoogleAudio(params)).rejects.toThrow(/audio/);
+
+      mockFetch.mockResolvedValueOnce(
+        Response.json({ audioContent: audio.toString("base64"), timepoints }),
+      );
+      await expect(generateGoogleAudio(params)).resolves.toEqual({
+        audio,
+        timings: [0, 0.5],
+      });
+
+      mockFetch.mockResolvedValueOnce(
+        Response.json({ problem: "quota" }, { status: 429 }),
+      );
+      await expect(generateGoogleAudio(params)).rejects.toThrow(/429.*quota/);
+    } finally {
+      mockFetch.mockRestore();
+    }
   });
 
   it("writes files into deck-specific output folders", () => {

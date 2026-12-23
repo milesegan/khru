@@ -1,3 +1,7 @@
+export {};
+
+declare const self: ServiceWorkerGlobalScope;
+
 const CACHE_VERSION = "khru-v2";
 const APP_SHELL = ["/", "/index.html", "/favicon.svg", "/manifest.webmanifest"];
 
@@ -44,7 +48,9 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(async () => {
           const cached = await caches.match(request);
-          return cached ?? (await caches.match("/index.html"));
+          return (
+            cached ?? (await caches.match("/index.html")) ?? Response.error()
+          );
         }),
     );
     return;

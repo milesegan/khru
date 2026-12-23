@@ -4,24 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0c10" />
-    <script>
-      try {
-        var storedScheme = localStorage.getItem("color-scheme");
-        if (storedScheme === "light" || storedScheme === "dark") {
-          document.querySelector('meta[name="color-scheme"]').content =
-            storedScheme;
-          document.querySelector('meta[name="theme-color"]').content =
-            storedScheme === "light" ? "#f3f4f6" : "#0b0c10";
-        } else if (storedScheme === "system") {
-          document.querySelector('meta[name="color-scheme"]').content =
-            "light dark";
-          document.querySelector('meta[name="theme-color"]').content =
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "#0b0c10"
-              : "#f3f4f6";
-        }
-      } catch (e) {}
-    </script>
+    <!-- theme-init -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

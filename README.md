@@ -23,6 +23,8 @@ A minimal, responsive web app for native English speakers learning to read and h
 
 ## Development
 
+Use Bun for development and the project tooling, and pnpm for package management. Node.js 22.18 or a newer LTS release is needed for deck regeneration.
+
 Install dependencies:
 
 ```bash
@@ -32,12 +34,12 @@ pnpm install
 Start the dev server:
 
 ```bash
-pnpm dev
+bun run dev
 ```
 
 ## Quality Checks
 
-Run these before committing:
+Run these before committing (each command uses Bun):
 
 ```bash
 pnpm format:check
@@ -58,13 +60,15 @@ pnpm lint:fix
 Rebuild precomputed syllable breakdowns, conversation word tokens, and `src/data/audio-manifest.json` after editing `src/data/words.json` or `src/data/conversation.json`:
 
 ```bash
-pnpm data:build
+bun run data:build
 ```
+
+Full deck regeneration uses Node.js for consistency with the Thai word segmentation used to create the existing audio timings.
 
 Rebuild only the hashed audio manifest from existing `.opus` files:
 
 ```bash
-pnpm audio:manifest
+bun run audio:manifest
 ```
 
 Generate static Thai pronunciation assets with Google Cloud TTS (native `th-TH` Chirp 3 HD / Neural2 voices, native `OGG_OPUS`) or ElevenLabs (automatically updates `src/data/audio-manifest.json`):
@@ -73,14 +77,14 @@ Generate static Thai pronunciation assets with Google Cloud TTS (native `th-TH` 
 cp -n .env.example .env
 
 # Google Cloud Text-to-Speech (set GOOGLE_TTS_API_KEY in .env; defaults to th-TH-Neural2-C at 0.85x with word timestamps)
-pnpm audio:generate --provider=google --list-voices
-pnpm audio:generate --provider=google --force
+bun run audio:generate --provider=google --list-voices
+bun run audio:generate --provider=google --force
 
 # ElevenLabs (set ELEVENLABS_API_KEY in .env)
 # The Thai deck uses Eleven v4 with Orn. Check character counts before regenerating.
-pnpm audio:list-voices
-pnpm audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force --dry-run
-pnpm audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force
+bun run audio:list-voices
+bun run audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force --dry-run
+bun run audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force
 ```
 
 Options:

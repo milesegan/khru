@@ -1,16 +1,18 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
-import { writeAudioManifest } from "./build-deck-data.mjs";
+import { validateDeck } from "../src/data/schema.ts";
+import type { AudioTimings } from "../src/types.ts";
+import {
+  CONVERSATION_JSON_PATH,
+  WORDS_JSON_PATH,
+  writeAudioManifest,
+} from "./build-deck-data.ts";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(import.meta.dirname, "..");
 const outputDir = path.join(repoRoot, "public/audio/th");
-const envFile = path.join(repoRoot, ".env");
 const modelId = "eleven_v4";
 const outputFormat = "opus_48000_96";
 const languageCode = "th";
@@ -28,55 +30,79 @@ export const AUDIO_TIMINGS_PATH = path.join(
 
 export const DATASET_CONFIG = {
   words: {
-    filePath: path.join(repoRoot, "src/data/words.json"),
+    filePath: WORDS_JSON_PATH,
   },
   conversation: {
-    filePath: path.join(repoRoot, "src/data/conversation.json"),
+    filePath: CONVERSATION_JSON_PATH,
   },
   examples: {
-    filePath: path.join(repoRoot, "src/data/words.json"),
+    filePath: WORDS_JSON_PATH,
   },
 };
 
-function loadEnvFile(filePath) {
-  return fs
-    .readFile(filePath, "utf8")
-    .then((contents) => {
-      for (const line of contents.split(/\r?\n/u)) {
-        const trimmed = line.trim();
-        if (!trimmed || trimmed.startsWith("#")) {
-          continue;
-        }
+type AudioMode = keyof typeof DATASET_CONFIG;
+type GenerationMode = AudioMode | "all";
+type Provider = "elevenlabs" | "google";
 
-        const separatorIndex = trimmed.indexOf("=");
-        if (separatorIndex === -1) {
-          continue;
-        }
+type GenerationOptions = {
+  dryRun: boolean;
+  force: boolean;
+  listVoices: boolean;
+  mode: GenerationMode;
+  only: string[];
+  provider: Provider;
+  speakingRate: number | null;
+  voiceId: string;
+};
 
-        const key = trimmed.slice(0, separatorIndex).trim();
-        const value = trimmed.slice(separatorIndex + 1).trim();
-        if (key && !(key in process.env)) {
-          process.env[key] = value;
-        }
-      }
-    })
-    .catch((error) => {
-      if (error.code !== "ENOENT") {
-        throw error;
-      }
-    });
-}
+type AudioItem = {
+  mode: AudioMode;
+  id: string;
+  thai: string;
+  tokens?: string[];
+  charCount: number;
+};
 
-export function parseArguments(argv) {
+type ProviderContext = {
+  concurrency: number;
+  minIntervalMs?: number;
+  label: string;
+  generate: (item: AudioItem) => Promise<GeneratedAudio>;
+};
+
+type GeneratedAudio = {
+  audio: Buffer;
+  timings: number[] | null;
+};
+
+type GoogleAuth = {
+  apiKey: string;
+  accessToken: string;
+  projectId: string;
+};
+
+type GoogleSynthesizeParams = {
+  text: string;
+  tokens?: string[] | null;
+  voiceName: string;
+  speakingRate?: number | null;
+};
+
+type ElevenLabsAlignment = {
+  characters?: string[];
+  character_start_times_seconds?: number[];
+};
+
+export function parseArguments(argv: string[]): GenerationOptions {
   const envProvider = (process.env.TTS_PROVIDER ?? "").trim();
-  const options = {
+  const options: GenerationOptions = {
     dryRun: false,
     force: false,
     listVoices: false,
     mode: "all",
     only: [],
     provider: isSupportedProvider(envProvider) ? envProvider : "elevenlabs",
-    speakingRate: /** @type {number | null} */ (null),
+    speakingRate: null,
     voiceId: "",
   };
 
@@ -164,15 +190,15 @@ function printHelp() {
   console.log(`Generate Thai pronunciation audio with Google Cloud TTS or ElevenLabs.
 
 Usage:
-  pnpm audio:generate --provider=google
-  pnpm audio:generate --provider=google --voice=th-TH-Neural2-C --force
-  pnpm audio:generate --provider=google --list-voices
-  pnpm audio:generate
-  pnpm audio:generate --dry-run
-  pnpm audio:generate --mode=conversation
-  pnpm audio:generate --mode=examples --only=chan,baan
-  pnpm audio:generate --voice-id=VOICE_ID
-  pnpm audio:list-voices
+  bun run audio:generate --provider=google
+  bun run audio:generate --provider=google --voice=th-TH-Neural2-C --force
+  bun run audio:generate --provider=google --list-voices
+  bun run audio:generate
+  bun run audio:generate --dry-run
+  bun run audio:generate --mode=conversation
+  bun run audio:generate --mode=examples --only=chan,baan
+  bun run audio:generate --voice-id=VOICE_ID
+  bun run audio:list-voices
 
 Options:
   --provider=<p>        google or elevenlabs (default: TTS_PROVIDER or elevenlabs)
@@ -188,27 +214,29 @@ Options:
 `);
 }
 
-export function getModesForOption(mode) {
+export function getModesForOption(mode: GenerationMode): AudioMode[] {
   return mode === "all" ? ["words", "conversation", "examples"] : [mode];
 }
 
-export async function readStudyItems(mode) {
+export async function readStudyItems(mode: AudioMode): Promise<AudioItem[]> {
   const { filePath } = DATASET_CONFIG[mode];
   const raw = await fs.readFile(filePath, "utf8");
-  const parsed = JSON.parse(raw);
+  const parsed = validateDeck(JSON.parse(raw), mode);
 
   if (mode === "examples") {
-    return parsed
-      .filter((entry) => entry.example && !entry.example.conversationId)
-      .map((entry) => ({
-        mode,
-        id: entry.id,
-        thai: entry.example.thai,
-        tokens: Array.isArray(entry.example.tokens)
-          ? entry.example.tokens.map((token) => token.text)
-          : undefined,
-        charCount: [...entry.example.thai].length,
-      }));
+    return parsed.flatMap((entry) => {
+      const example = entry.example;
+      if (!example || example.conversationId) return [];
+      return [
+        {
+          mode,
+          id: entry.id,
+          thai: example.thai,
+          tokens: example.tokens?.map((token) => token.text),
+          charCount: [...example.thai].length,
+        },
+      ];
+    });
   }
 
   return parsed.map((entry) => ({
@@ -216,18 +244,18 @@ export async function readStudyItems(mode) {
     id: entry.id,
     thai: entry.thai,
     tokens:
-      mode === "conversation" && Array.isArray(entry.tokens)
-        ? entry.tokens.map((token) => token.text)
+      mode === "conversation"
+        ? entry.tokens?.map((token) => token.text)
         : undefined,
     charCount: [...entry.thai].length,
   }));
 }
 
-export function getOutputPath(mode, itemId) {
+export function getOutputPath(mode: AudioMode, itemId: string) {
   return path.join(outputDir, mode, `${itemId}.opus`);
 }
 
-async function listElevenLabsVoices(apiKey) {
+async function listElevenLabsVoices(apiKey: string) {
   const response = await fetch(`${elevenLabsApiBaseUrl}/voices`, {
     headers: {
       "xi-api-key": apiKey,
@@ -238,7 +266,14 @@ async function listElevenLabsVoices(apiKey) {
     throw new Error(await getErrorMessage(response));
   }
 
-  const payload = await response.json();
+  const payload = (await response.json()) as {
+    voices?: {
+      voice_id: string;
+      name: string;
+      category?: string;
+      labels?: Record<string, string>;
+    }[];
+  };
   const voices = Array.isArray(payload.voices) ? payload.voices : [];
   for (const voice of voices) {
     const labels =
@@ -255,8 +290,12 @@ async function listElevenLabsVoices(apiKey) {
   }
 }
 
-function buildGoogleAuthHeaders({ apiKey, accessToken, projectId }) {
-  const headers = {};
+function buildGoogleAuthHeaders({
+  apiKey,
+  accessToken,
+  projectId,
+}: GoogleAuth) {
+  const headers: Record<string, string> = {};
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
   } else if (apiKey) {
@@ -268,7 +307,7 @@ function buildGoogleAuthHeaders({ apiKey, accessToken, projectId }) {
   return headers;
 }
 
-function escapeXml(text) {
+function escapeXml(text: string) {
   return text
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -280,11 +319,8 @@ function escapeXml(text) {
 /**
  * Build an SSML `<speak>` string with `<mark name="t{i}"/>` inserted before
  * each word token while preserving any original whitespace between clauses.
- *
- * @param {string} text
- * @param {string[]} tokens
  */
-export function buildMarkedSsml(text, tokens) {
+export function buildMarkedSsml(text: string, tokens: string[]) {
   let cursor = 0;
   let ssml = "<speak>";
 
@@ -310,17 +346,13 @@ export function buildMarkedSsml(text, tokens) {
   return ssml;
 }
 
-/**
- * @param {{ text: string; tokens?: string[] | null; voiceName: string; speakingRate?: number | null }} params
- */
 export function buildGoogleSynthesizePayload({
   text,
   tokens = null,
   voiceName,
   speakingRate = null,
-}) {
-  /** @type {{ audioEncoding: string; speakingRate?: number }} */
-  const audioConfig = {
+}: GoogleSynthesizeParams) {
+  const audioConfig: { audioEncoding: string; speakingRate?: number } = {
     audioEncoding: "OGG_OPUS",
   };
   if (speakingRate !== null) {
@@ -340,7 +372,7 @@ export function buildGoogleSynthesizePayload({
   };
 }
 
-async function listGoogleVoices(auth) {
+async function listGoogleVoices(auth: GoogleAuth) {
   const response = await fetch(
     `${googleTtsApiBaseUrl}/voices?languageCode=${encodeURIComponent(googleLanguageCode)}`,
     {
@@ -352,7 +384,13 @@ async function listGoogleVoices(auth) {
     throw new Error(await getErrorMessage(response));
   }
 
-  const payload = await response.json();
+  const payload = (await response.json()) as {
+    voices?: {
+      name: string;
+      ssmlGender?: string;
+      naturalSampleRateHertz?: number;
+    }[];
+  };
   const voices = Array.isArray(payload.voices) ? payload.voices : [];
   const sorted = [...voices].sort((a, b) =>
     String(a.name ?? "").localeCompare(String(b.name ?? "")),
@@ -364,32 +402,43 @@ async function listGoogleVoices(auth) {
   }
 }
 
-async function getErrorMessage(response) {
+async function getErrorMessage(response: Response) {
+  const text = await response.text().catch(() => "");
+  let detail = text;
   const contentType = response.headers.get("content-type") ?? "";
   if (contentType.includes("application/json")) {
-    const payload = await response.json().catch(() => null);
-    const detail =
-      payload?.error?.message ??
-      payload?.detail?.message ??
-      payload?.detail?.status ??
-      payload?.detail ??
-      payload?.message;
-    if (detail) {
-      return `${response.status} ${response.statusText}: ${detail}`;
+    try {
+      const payload = JSON.parse(text) as {
+        error?: { message?: string };
+        detail?: { message?: string; status?: string } | string | null;
+        message?: string;
+      } | null;
+      const detailObject =
+        typeof payload?.detail === "object" ? payload.detail : undefined;
+      const message =
+        payload?.error?.message ??
+        detailObject?.message ??
+        detailObject?.status ??
+        payload?.detail ??
+        payload?.message;
+      if (typeof message === "string" && message) {
+        detail = message;
+      }
+    } catch {
+      // Keep the raw body when the provider returns malformed JSON.
     }
   }
 
-  const text = await response.text();
-  if (text) {
-    return `${response.status} ${response.statusText}: ${text}`;
-  }
-
-  return `${response.status} ${response.statusText}`;
+  const status = `${response.status} ${response.statusText}`;
+  return detail ? `${status}: ${detail}` : status;
 }
 
 // ElevenLabs aligns characters in the original text, including Thai marks and
 // spaces. Walk forward so repeated words map to distinct occurrences.
-export function getElevenLabsTimings(item, alignment) {
+export function getElevenLabsTimings(
+  item: Pick<AudioItem, "id" | "thai"> & { tokens: string[] },
+  alignment: ElevenLabsAlignment | null | undefined,
+): number[] {
   const chars = alignment?.characters;
   const starts = alignment?.character_start_times_seconds;
   if (
@@ -400,7 +449,7 @@ export function getElevenLabsTimings(item, alignment) {
   ) {
     throw new Error(`Mismatched ElevenLabs alignment for ${item.id}`);
   }
-  const offsets = new Map();
+  const offsets = new Map<number, number>();
   let offset = 0;
   for (const [index, character] of chars.entries()) {
     offsets.set(offset, starts[index]);
@@ -411,7 +460,12 @@ export function getElevenLabsTimings(item, alignment) {
   return item.tokens.map((token) => {
     const index = item.thai.indexOf(token, cursor);
     const start = offsets.get(index);
-    if (!Number.isFinite(start) || start < 0 || start <= previous) {
+    if (
+      start === undefined ||
+      !Number.isFinite(start) ||
+      start < 0 ||
+      start <= previous
+    ) {
       throw new Error(`Invalid ElevenLabs timing for ${item.id}: ${token}`);
     }
     previous = start;
@@ -420,7 +474,7 @@ export function getElevenLabsTimings(item, alignment) {
   });
 }
 
-export function buildElevenLabsPayload(item) {
+export function buildElevenLabsPayload(item: Pick<AudioItem, "mode" | "thai">) {
   const standalone = item.mode === "words";
   return {
     // Orn otherwise reads หก as an interjection when it appears alone.
@@ -432,7 +486,15 @@ export function buildElevenLabsPayload(item) {
   };
 }
 
-async function generateElevenLabsAudio({ apiKey, voiceId, item }) {
+async function generateElevenLabsAudio({
+  apiKey,
+  voiceId,
+  item,
+}: {
+  apiKey: string;
+  voiceId: string;
+  item: AudioItem;
+}): Promise<GeneratedAudio> {
   const response = await fetch(
     `${elevenLabsApiBaseUrl}/text-to-speech/${voiceId}/with-timestamps?output_format=${outputFormat}`,
     {
@@ -450,36 +512,52 @@ async function generateElevenLabsAudio({ apiKey, voiceId, item }) {
     throw new Error(await getErrorMessage(response));
   }
 
-  const payload = await response.json();
+  const payload = (await response.json()) as {
+    audio_base64: string;
+    alignment?: ElevenLabsAlignment | null;
+  };
   const timings = item.tokens?.length
-    ? getElevenLabsTimings(item, payload.alignment)
+    ? getElevenLabsTimings({ ...item, tokens: item.tokens }, payload.alignment)
     : null;
-  const audioBuffer = Buffer.from(payload.audio_base64, "base64");
-  if (audioBuffer.toString("ascii", 0, 4) !== "OggS") {
-    throw new Error(`Invalid ElevenLabs audio for ${item.id}`);
-  }
-  await fs.writeFile(getOutputPath(item.mode, item.id), audioBuffer);
-  return timings;
+  return {
+    audio: decodeOpusAudio(
+      payload.audio_base64,
+      `ElevenLabs audio for ${item.id}`,
+    ),
+    timings,
+  };
 }
 
-/**
- * @param {unknown} timepoints
- * @param {number} expectedCount
- * @returns {number[] | null}
- */
-export function parseMarkTimepoints(timepoints, expectedCount) {
+function decodeOpusAudio(encoded: unknown, label: string): Buffer {
+  if (typeof encoded !== "string" || !encoded) {
+    throw new Error(`Missing ${label}`);
+  }
+  const audio = Buffer.from(encoded, "base64");
+  if (audio.toString("ascii", 0, 4) !== "OggS") {
+    throw new Error(`Invalid ${label}`);
+  }
+  return audio;
+}
+
+export function parseMarkTimepoints(
+  timepoints: unknown,
+  expectedCount: number,
+): number[] | null {
   if (!Array.isArray(timepoints) || timepoints.length === 0) {
     return null;
   }
 
-  /** @type {(number | undefined)[]} */
-  const ordered = new Array(expectedCount);
-  for (const tp of timepoints) {
+  const ordered = new Array<number | undefined>(expectedCount).fill(undefined);
+  for (const tp of timepoints as unknown[]) {
     if (
       !tp ||
       typeof tp !== "object" ||
+      !("markName" in tp) ||
+      !("timeSeconds" in tp) ||
       typeof tp.markName !== "string" ||
-      typeof tp.timeSeconds !== "number"
+      typeof tp.timeSeconds !== "number" ||
+      !Number.isFinite(tp.timeSeconds) ||
+      tp.timeSeconds < 0
     ) {
       continue;
     }
@@ -491,14 +569,27 @@ export function parseMarkTimepoints(timepoints, expectedCount) {
     }
   }
 
-  if (ordered.some((value) => typeof value !== "number")) {
+  if (!ordered.every((value) => typeof value === "number")) {
     return null;
   }
-
-  return /** @type {number[]} */ (ordered);
+  return ordered.every(
+    (value, index) => index === 0 || value > ordered[index - 1],
+  )
+    ? ordered
+    : null;
 }
 
-async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
+export async function generateGoogleAudio({
+  auth,
+  voiceName,
+  speakingRate,
+  item,
+}: {
+  auth: GoogleAuth;
+  voiceName: string;
+  speakingRate: number;
+  item: AudioItem;
+}): Promise<GeneratedAudio> {
   const tokens =
     item.mode === "conversation" || item.mode === "examples"
       ? item.tokens
@@ -523,25 +614,26 @@ async function generateGoogleAudio({ auth, voiceName, speakingRate, item }) {
     throw new Error(await getErrorMessage(response));
   }
 
-  const payload = await response.json();
-  if (typeof payload?.audioContent !== "string" || !payload.audioContent) {
-    throw new Error("Google TTS response did not include audioContent.");
+  const payload = (await response.json()) as {
+    audioContent?: string;
+    timepoints?: unknown;
+  } | null;
+  const timings = tokens?.length
+    ? parseMarkTimepoints(payload?.timepoints, tokens.length)
+    : null;
+  if (tokens?.length && !timings) {
+    throw new Error(`Invalid Google TTS timings for ${item.id}`);
   }
-
-  const audioBuffer = Buffer.from(payload.audioContent, "base64");
-  await fs.writeFile(getOutputPath(item.mode, item.id), audioBuffer);
-
-  if (Array.isArray(tokens) && tokens.length > 0) {
-    const parsedTimings = parseMarkTimepoints(
-      payload.timepoints,
-      tokens.length,
-    );
-    return parsedTimings;
-  }
-  return null;
+  return {
+    audio: decodeOpusAudio(
+      payload?.audioContent,
+      `Google TTS audio for ${item.id}`,
+    ),
+    timings,
+  };
 }
 
-function isSupportedMode(mode) {
+function isSupportedMode(mode: string): mode is GenerationMode {
   return (
     mode === "words" ||
     mode === "conversation" ||
@@ -550,15 +642,14 @@ function isSupportedMode(mode) {
   );
 }
 
-function isSupportedProvider(provider) {
+function isSupportedProvider(provider: string): provider is Provider {
   return provider === "elevenlabs" || provider === "google";
 }
 
 async function main() {
-  await loadEnvFile(envFile);
   const options = parseArguments(process.argv.slice(2));
 
-  let providerContext;
+  let providerContext: ProviderContext;
   if (options.provider === "google") {
     const apiKey = process.env.GOOGLE_TTS_API_KEY ?? "";
     const accessToken = process.env.GOOGLE_CLOUD_ACCESS_TOKEN ?? "";
@@ -612,7 +703,7 @@ async function main() {
     const voiceId = options.voiceId || process.env.ELEVENLABS_VOICE_ID || "";
     if (!voiceId) {
       throw new Error(
-        "ELEVENLABS_VOICE_ID is required. Set it in .env or pass --voice-id=<id>. Use pnpm audio:list-voices to inspect your account voices.",
+        "ELEVENLABS_VOICE_ID is required. Set it in .env or pass --voice-id=<id>. Use bun run audio:list-voices to inspect your account voices.",
       );
     }
 
@@ -656,8 +747,7 @@ async function main() {
     timingsRecorded: 0,
   };
 
-  /** @type {{ conversation: Record<string, number[]>; examples: Record<string, number[]> }} */
-  const collectedTimings = {
+  const collectedTimings: AudioTimings = {
     conversation: {},
     examples: {},
   };
@@ -680,11 +770,11 @@ async function main() {
     const waitMs = Math.max(0, nextSlotAt - now);
     nextSlotAt = Math.max(now, nextSlotAt) + minIntervalMs;
     if (waitMs > 0) {
-      await new Promise((resolve) => setTimeout(resolve, waitMs));
+      await new Promise<void>((resolve) => setTimeout(resolve, waitMs));
     }
   }
 
-  async function processItem(item) {
+  async function processItem(item: AudioItem) {
     const outputPath = getOutputPath(item.mode, item.id);
     const alreadyExists = await fs
       .access(outputPath)
@@ -704,7 +794,8 @@ async function main() {
         console.log(
           `generate ${item.id} -> ${path.relative(repoRoot, outputPath)}`,
         );
-        const timings = await providerContext.generate(item);
+        const { audio, timings } = await providerContext.generate(item);
+        await fs.writeFile(outputPath, audio);
         if (
           Array.isArray(timings) &&
           (item.mode === "conversation" || item.mode === "examples")
@@ -725,7 +816,7 @@ async function main() {
           if (isRateLimit) {
             nextSlotAt = Math.max(nextSlotAt, Date.now() + backoffMs);
           }
-          await new Promise((resolve) => setTimeout(resolve, backoffMs));
+          await new Promise<void>((resolve) => setTimeout(resolve, backoffMs));
           continue;
         }
         summary.failed += 1;
@@ -750,11 +841,10 @@ async function main() {
   );
 
   if (summary.timingsRecorded > 0) {
-    /** @type {{ conversation: Record<string, number[]>; examples: Record<string, number[]> }} */
-    let existing = { conversation: {}, examples: {} };
+    let existing: AudioTimings = { conversation: {}, examples: {} };
     try {
       const rawExisting = await fs.readFile(AUDIO_TIMINGS_PATH, "utf8");
-      const parsed = JSON.parse(rawExisting);
+      const parsed = JSON.parse(rawExisting) as Partial<AudioTimings>;
       existing = {
         conversation: parsed.conversation ?? {},
         examples: parsed.examples ?? {},
@@ -770,7 +860,7 @@ async function main() {
       }
     }
 
-    const sortKeys = (/** @type {Record<string, number[]>} */ record) =>
+    const sortKeys = (record: Record<string, number[]>) =>
       Object.fromEntries(
         Object.entries(record).sort(([a], [b]) => a.localeCompare(b)),
       );
@@ -810,7 +900,7 @@ async function main() {
   }
 }
 
-if (process.argv[1] === __filename) {
+if (import.meta.main) {
   main().catch((error) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

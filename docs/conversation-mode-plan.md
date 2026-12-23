@@ -33,7 +33,7 @@ Introduce a top-level study mode switch with two decks: existing `words` and new
   - words: `public/audio/th/words/<id>.opus`
   - conversation: `public/audio/th/conversation/<id>.opus`
 - Replace the current word-only audio helper with a deck-aware helper that resolves the correct subdirectory from the active mode.
-- Extend [scripts/generate-thai-audio.mjs](/Users/miles/c/khru/scripts/generate-thai-audio.mjs) so it can generate audio for both datasets instead of parsing only `src/data/words.ts`.
+- Extend [scripts/generate-thai-audio.ts](/Users/miles/c/khru/scripts/generate-thai-audio.ts) so it can generate audio for both datasets instead of parsing only `src/data/words.ts`.
 - Add a `--mode=words|conversation|all` option to the generator; default to `all`.
 - Update README instructions to reflect the new per-mode audio directories and generation workflow.
 

@@ -4,12 +4,11 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
-import { analyzeSyllables } from "./thai-tone.mjs";
+import { validateDeck } from "../src/data/schema.ts";
+import type { AudioManifest, StudyEntry, WordToken } from "../src/types.ts";
+import { analyzeSyllables } from "./thai-tone.ts";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const repoRoot = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(import.meta.dirname, "..");
 
 export const WORDS_JSON_PATH = path.join(repoRoot, "src/data/words.json");
 export const CONVERSATION_JSON_PATH = path.join(
@@ -28,7 +27,10 @@ const AUDIO_ROOT = path.join(repoRoot, "public/audio");
  * boundaries, then greedily merges adjacent segments that form a known
  * compound word in the vocabulary deck.
  */
-export function tokenizeConversation(thai, wordByThai) {
+export function tokenizeConversation(
+  thai: string,
+  wordByThai: ReadonlyMap<string, string>,
+): WordToken[] {
   // Preserve names that the Thai segmenter splits across word boundaries.
   const segmenter = new Intl.Segmenter("th", { granularity: "word" });
   const baseWords = thai.split(/(บีทีเอส|แอนนา)/u).flatMap((part, index) =>
@@ -45,7 +47,7 @@ export function tokenizeConversation(thai, wordByThai) {
     return [wordId ? { text: thai, wordId } : { text: thai }];
   }
 
-  const tokens = [];
+  const tokens: WordToken[] = [];
   let index = 0;
 
   while (index < baseWords.length) {
@@ -83,17 +85,17 @@ export function tokenizeConversation(thai, wordByThai) {
  * speech-synced word timings align with the target word.
  */
 export function tokenizeExample(
-  sentence,
-  targetThai,
-  wordByThai,
+  sentence: string,
+  targetThai: string,
+  wordByThai: ReadonlyMap<string, string>,
   targetWordId = wordByThai.get(targetThai),
-) {
+): WordToken[] {
   if (!targetThai || !sentence.includes(targetThai)) {
     return tokenizeConversation(sentence, wordByThai);
   }
 
   const parts = sentence.split(targetThai);
-  const tokens = [];
+  const tokens: WordToken[] = [];
 
   for (let i = 0; i < parts.length; i += 1) {
     const part = parts[i];
@@ -112,19 +114,26 @@ export function tokenizeExample(
   return tokens;
 }
 
-async function hashDirectoryOpusFiles(dirPath) {
-  let entries;
+async function hashDirectoryOpusFiles(
+  dirPath: string,
+): Promise<Record<string, string>> {
+  let entries: string[];
   try {
     entries = await fs.readdir(dirPath);
   } catch (error) {
-    if (error && typeof error === "object" && error.code === "ENOENT") {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
       return {};
     }
     throw error;
   }
 
   const opusFiles = entries.filter((name) => name.endsWith(".opus")).sort();
-  const hashes = {};
+  const hashes: Record<string, string> = {};
 
   for (const fileName of opusFiles) {
     const id = fileName.slice(0, -".opus".length);
@@ -139,7 +148,7 @@ async function hashDirectoryOpusFiles(dirPath) {
   return hashes;
 }
 
-export async function writeAudioManifest() {
+export async function writeAudioManifest(): Promise<AudioManifest> {
   const [words, conversation, examples, ui] = await Promise.all([
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/words")),
     hashDirectoryOpusFiles(path.join(AUDIO_ROOT, "th/conversation")),
@@ -156,8 +165,8 @@ export async function writeAudioManifest() {
   return manifest;
 }
 
-export function buildWordLookup(words) {
-  const wordByThai = new Map();
+export function buildWordLookup(words: readonly StudyEntry[]) {
+  const wordByThai = new Map<string, string>();
   // Prefer lower-difficulty / earlier entries when a Thai spelling has homographs.
   const sorted = [...words].sort((a, b) => a.difficulty - b.difficulty);
   for (const item of sorted) {
@@ -169,10 +178,12 @@ export function buildWordLookup(words) {
 }
 
 export async function enrichDeckJsonFiles() {
-  const rawWords = JSON.parse(await fs.readFile(WORDS_JSON_PATH, "utf8"));
-  const rawConversation = JSON.parse(
-    await fs.readFile(CONVERSATION_JSON_PATH, "utf8"),
-  );
+  const [wordsText, conversationText] = await Promise.all([
+    fs.readFile(WORDS_JSON_PATH, "utf8"),
+    fs.readFile(CONVERSATION_JSON_PATH, "utf8"),
+  ]);
+  const rawWords = JSON.parse(wordsText) as StudyEntry[];
+  const rawConversation = JSON.parse(conversationText) as StudyEntry[];
 
   const wordByThai = buildWordLookup(rawWords);
 
@@ -220,6 +231,9 @@ export async function enrichDeckJsonFiles() {
       : {}),
   }));
 
+  validateDeck(enrichedWords, "words");
+  validateDeck(enrichedConversation, "conversation");
+
   await fs.writeFile(
     WORDS_JSON_PATH,
     `${JSON.stringify(enrichedWords, null, 2)}\n`,
@@ -254,7 +268,7 @@ async function main() {
   );
 }
 
-if (process.argv[1] === __filename) {
+if (import.meta.main) {
   main().catch((error) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

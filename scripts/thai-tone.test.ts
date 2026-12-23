@@ -7,7 +7,7 @@ import {
   markSyllable,
   markTransliteration,
   segmentSyllables,
-} from "./thai-tone.mjs";
+} from "./thai-tone.ts";
 
 /**
  * Tones taken from standard references rather than from this repo's decks, so
@@ -186,19 +186,11 @@ describe("thai-tone", () => {
   });
 
   it("produces non-destructive syllable breakdowns preserving karan and irregular flags", () => {
-    const monday = analyzeSyllables("วันจันทร์", "wan jan") as {
-      thai: string;
-      tone: string;
-      irregular?: boolean;
-    }[];
+    const monday = analyzeSyllables("วันจันทร์", "wan jan");
     expect(monday.map((s) => s.thai)).toEqual(["วัน", "จันทร์"]);
     expect(monday.map((s) => s.tone)).toEqual(["mid", "mid"]);
 
-    const phone = analyzeSyllables("โทรศัพท์", "tho-rá-sàp") as {
-      thai: string;
-      tone: string;
-      irregular?: boolean;
-    }[];
+    const phone = analyzeSyllables("โทรศัพท์", "tho-rá-sàp");
     expect(phone).toHaveLength(3);
     expect(phone.every((s) => s.irregular)).toBe(true);
     expect(phone.map((s) => s.tone)).toEqual(["mid", "high", "low"]);

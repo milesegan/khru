@@ -1,4 +1,4 @@
-// jsdom under this Node build ships without localStorage, and the persisted
+// Some jsdom environments lack localStorage, and the persisted
 // zustand store reads it while hydrating at import time. Loaded as the first
 // vitest setup file so the shim is in place before any module needs it.
 class MemoryStorage implements Storage {

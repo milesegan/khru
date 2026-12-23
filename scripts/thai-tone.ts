@@ -1,3 +1,41 @@
+import type {
+  ConsonantClass,
+  SyllableBreakdown,
+  ToneMarkName,
+  ToneName,
+} from "../src/types.ts";
+
+type SyllablePattern = {
+  long?: boolean;
+  live?: boolean | null;
+  implied?: boolean;
+  bare?: boolean;
+};
+
+type SyllableSpan = {
+  start: number;
+  end: number;
+  text: string;
+  meta: SyllablePattern;
+  marks?: string[];
+  displayText?: string;
+  inheritedClass?: ConsonantClass;
+};
+
+type SyllableParse = {
+  spans: SyllableSpan[];
+  cost: number;
+};
+
+type DerivedTone = {
+  tone: ToneName | null;
+  effClass?: ConsonantClass;
+  live?: boolean;
+  longVowel?: boolean;
+  mark?: ToneMarkName | null;
+  final?: string | null;
+};
+
 // Derives the tone of a Thai syllable from its spelling.
 //
 // Thai writes tone into the script: the class of the initial consonant, any
@@ -14,7 +52,12 @@
 const MID = new Set([..."กจฎฏดตบปอ"]);
 const HIGH = new Set([..."ขฃฉฐถผฝศษสห"]);
 
-const TONE_NAMES = { "่": "ek", "้": "tho", "๊": "tri", "๋": "chattawa" };
+const TONE_NAMES: Partial<Record<string, ToneMarkName>> = {
+  "่": "ek",
+  "้": "tho",
+  "๊": "tri",
+  "๋": "chattawa",
+};
 
 const SONORANT_FINALS = new Set([..."งญณนมยรลฬว"]);
 const STOP_FINALS = new Set([..."กขคฆจชซฌฎฏฐฑฒดตถทธศษสบปพฟภ"]);
@@ -46,7 +89,7 @@ const CLUSTERS = new Set([
   "สร",
   "ศร",
 ]);
-const isCluster = (a, b) => CLUSTERS.has(a + b);
+const isCluster = (a: string, b: string) => CLUSTERS.has(a + b);
 
 // \u0e4c is karan, which silences the consonant it sits on.
 const THAI_KARAN_RE =
@@ -56,8 +99,8 @@ const THAI_KARAN_RE =
 const THAI_DOUBLE_FINAL_RE =
   /(?:[\u0e30-\u0e34\u0e36\u0e38-\u0e39\u0e47][\u0e01-\u0e2e]|\u0e35(?!ย)[\u0e01-\u0e2e]|\u0e37(?!อ)[\u0e01-\u0e2e])[\u0e01-\u0e2e]$/u;
 
-const isConsonant = (c) => c >= "ก" && c <= "ฮ";
-export function consonantClass(c) {
+const isConsonant = (c: string) => c >= "ก" && c <= "ฮ";
+export function consonantClass(c: string): ConsonantClass {
   if (MID.has(c)) return "mid";
   if (HIGH.has(c)) return "high";
   return "low";
@@ -76,7 +119,7 @@ const F = `(?:(?!${CLUSTER_LOOKAHEAD})[${VALID_FINALS}](?![${BINDING}]))`;
 
 // Ordered longest-first. Each entry: [regex source, {long, live?}]
 // `live: null` means "decide from the final consonant".
-const PATTERNS = [
+const PATTERNS: [string, SyllablePattern][] = [
   [`เ${INIT}ียะ`, { long: false, live: false }],
   [`เ${INIT}ือะ`, { long: false, live: false }],
   [`เ${INIT}ีย${F}?`, { long: true }],
@@ -114,11 +157,13 @@ const PATTERNS = [
   [`${INIT}${F}`, { long: false, implied: true }], // implied vowel, e.g. คน ผม
   [`${INIT}`, { long: false, live: false, bare: true }],
 ];
-const COMPILED = PATTERNS.map(([src, meta]) => [
-  new RegExp("^" + src),
-  meta,
-  src.endsWith("?"), // optional final -> also try the parse without it
-]);
+const COMPILED: [RegExp, SyllablePattern, boolean][] = PATTERNS.map(
+  ([src, meta]) => [
+    new RegExp("^" + src),
+    meta,
+    src.endsWith("?"), // optional final -> also try the parse without it
+  ],
+);
 
 // Resolve ambiguous boundaries before applying the regular tone rules.
 const readingBreaks = new Map([
@@ -131,21 +176,21 @@ const readingBreaks = new Map([
  * Segment Thai text into syllables. Tone marks are stripped before matching
  * and re-attached afterwards, so patterns stay readable.
  */
-export function segmentSyllables(thai) {
-  const results = [];
+export function segmentSyllables(thai: string): SyllableSpan[] {
+  const results: SyllableSpan[] = [];
   const reading = readingBreaks.get(thai) ?? thai;
   for (const chunk of reading.split(/[\s\u200b]+/).filter(Boolean)) {
     // Track each character's original index in `chunk` so display slices retain
     // tone marks, karan (์), silent finals, and ๆ without altering tone rules.
     const kept = [];
-    const karanRanges = [];
+    const karanRanges: [number, number][] = [];
     for (const match of chunk.matchAll(THAI_KARAN_RE)) {
       if (match.index !== undefined) {
         karanRanges.push([match.index, match.index + match[0].length]);
       }
     }
 
-    const isDroppedKaran = (idx) =>
+    const isDroppedKaran = (idx: number) =>
       karanRanges.some(([start, end]) => idx >= start && idx < end);
 
     for (let idx = 0; idx < chunk.length; idx += 1) {
@@ -159,7 +204,7 @@ export function segmentSyllables(thai) {
       kept.pop();
     }
 
-    const marks = [];
+    const marks: [number, string][] = [];
     let bare = "";
     const origIndexes = [];
     for (const { ch, origIdx } of kept) {
@@ -172,12 +217,12 @@ export function segmentSyllables(thai) {
     }
 
     // Search all parses, preferring those that rely least on implied vowels.
-    const memo = new Map();
-    function parse(i) {
+    const memo = new Map<number, SyllableParse | null>();
+    function parse(i: number): SyllableParse | null {
       if (i >= bare.length) return { spans: [], cost: 0 };
-      if (memo.has(i)) return memo.get(i);
-      let best = null;
-      const consider = (text, meta, extra = 0) => {
+      if (memo.has(i)) return memo.get(i) ?? null;
+      let best: SyllableParse | null = null;
+      const consider = (text: string, meta: SyllablePattern, extra = 0) => {
         if (!text) return;
         const rest = parse(i + text.length);
         if (!rest) return;
@@ -250,14 +295,14 @@ export function segmentSyllables(thai) {
 }
 
 /** Derive the tone of one segmented syllable span. */
-export function deriveTone(span) {
+export function deriveTone(span: SyllableSpan): DerivedTone {
   const { text, meta, marks = [], inheritedClass } = span;
   const chars = [...text];
   const consonants = chars.filter(isConsonant);
   if (!consonants.length) return { tone: null };
 
   // effective class of the initial
-  let effClass;
+  let effClass: ConsonantClass;
   let initialLen = 1;
   const [c0, c1] = consonants;
   if (c0 === "ห" && c1 && H_LEADABLE.has(c1) && text.includes(`ห${c1}`)) {
@@ -284,7 +329,7 @@ export function deriveTone(span) {
 
   const longVowel = meta.long;
 
-  let tone;
+  let tone: ToneName;
   if (mark === "ek") tone = effClass === "low" ? "falling" : "low";
   else if (mark === "tho") tone = effClass === "low" ? "high" : "falling";
   else if (mark === "tri") tone = "high";
@@ -314,7 +359,7 @@ const DIACRITICS = {
  * https://en.wiktionary.org/wiki/ศาสนา,
  * https://en.wiktionary.org/wiki/อุปสรรค.
  */
-export const IRREGULARS = {
+export const IRREGULARS: Partial<Record<string, ToneName[]>> = {
   "\u0e01\u0e47": ["falling"], // ก็ — written short/dead, spoken long and falling
   กรุณา: ["low", "high", "mid"],
   ผลไม้: ["rising", "high", "high"],
@@ -455,8 +500,8 @@ export const IRREGULARS = {
 };
 
 /** Place a tone diacritic on the first vowel letter of a romanised syllable. */
-export function markSyllable(roman, tone) {
-  const diacritic = DIACRITICS[tone];
+export function markSyllable(roman: string, tone: ToneName | null) {
+  const diacritic = tone === null ? "" : DIACRITICS[tone];
   if (!diacritic) return roman;
   const index = roman.search(/[aeiou]/i);
   if (index === -1) return roman;
@@ -475,7 +520,10 @@ export function markSyllable(roman, tone) {
  * the Thai syllable count does not match the romanised token count, which
  * means the entry needs a human decision rather than a generated answer.
  */
-export function markTransliteration(thai, roman) {
+export function markTransliteration(
+  thai: string,
+  roman: string,
+): string | null {
   const spans = segmentSyllables(thai);
   const tones = IRREGULARS[thai] ?? spans.map((span) => deriveTone(span).tone);
 
@@ -503,7 +551,10 @@ export function markTransliteration(thai, roman) {
  * Preserves original Thai characters (including tone marks and silent karan)
  * and marks irregular readings explicitly so learners never see misleading rules.
  */
-export function analyzeSyllables(thai, transliteration) {
+export function analyzeSyllables(
+  thai: string,
+  transliteration: string,
+): SyllableBreakdown[] {
   const spans = segmentSyllables(thai);
   const irregularTones = IRREGULARS[thai];
   const romanTokens = transliteration
@@ -536,7 +587,7 @@ export function analyzeSyllables(thai, transliteration) {
       const adjacentMismatch =
         mismatches[index] &&
         (mismatches[index - 1] === true || mismatches[index + 1] === true);
-      const entry = {
+      const entry: SyllableBreakdown = {
         thai: adjacentMismatch ? "" : (span.displayText ?? span.text),
         roman,
         tone,
@@ -560,7 +611,7 @@ export function analyzeSyllables(thai, transliteration) {
 
   return spans.map((span, index) => {
     const info = deriveTone(span);
-    const entry = {
+    const entry: SyllableBreakdown = {
       thai: span.displayText ?? span.text,
       roman: romanTokens[index] ?? "",
       tone: info.tone ?? "mid",
