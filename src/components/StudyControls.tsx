@@ -48,8 +48,8 @@ export function StudyControls({
   );
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex flex-wrap items-end gap-4 sm:gap-6">
+    <div className="study-controls flex flex-wrap items-end justify-between gap-4">
+      <div className="deck-controls flex flex-wrap items-end gap-4 sm:gap-6">
         <div className="grid gap-1">
           <span className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-muted">
             Deck
@@ -148,7 +148,7 @@ export function StudyControls({
               }`}
             >
               <LuBookOpen aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Read</span>
+              <span className="drill-label">Read</span>
             </button>
             <button
               type="button"
@@ -161,7 +161,7 @@ export function StudyControls({
               }`}
             >
               <LuHeadphones aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Listen</span>
+              <span className="drill-label">Listen</span>
             </button>
           </div>
         </div>

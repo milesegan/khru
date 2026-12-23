@@ -46,6 +46,7 @@ function describeRule(syllable: SyllableBreakdown): string {
 type SyllableDecodeProps = {
   syllables: SyllableBreakdown[];
   thaiFontClass?: string;
+  page?: number;
 };
 
 /**
@@ -53,6 +54,7 @@ type SyllableDecodeProps = {
  */
 export function SyllableDecode({
   syllables,
+  page = 0,
   thaiFontClass = "thai-font-looped",
 }: SyllableDecodeProps) {
   if (syllables.length === 0) {
@@ -62,7 +64,7 @@ export function SyllableDecode({
   return (
     <div
       data-testid="syllable-decode"
-      className="flex flex-wrap justify-center gap-2 pt-0.5"
+      className="syllable-list flex flex-wrap justify-center gap-2 pt-0.5"
     >
       {syllables.map((syllable, index) => {
         const toneInfo = TONE_LABELS[syllable.tone];
@@ -70,6 +72,7 @@ export function SyllableDecode({
 
         return (
           <div
+            data-current={Math.floor(index / 2) === page}
             key={`${syllable.thai}-${syllable.roman}-${index}`}
             className="studio-surface flex min-w-[7.5rem] flex-col items-center gap-0.5 rounded-xl border border-edge bg-surface px-3.5 py-2 text-center"
           >

@@ -146,6 +146,51 @@ describe("StudyCard", () => {
     expect(decode).toHaveTextContent("high class · live");
   });
 
+  it("cycles through compact syllable pages and returns to the example", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyCard
+        item={{
+          ...sawatdiWord,
+          example: {
+            thai: "สวัสดีครับ",
+            transliteration: "sà-wàt-dii khráp",
+            meaning: "Hello.",
+          },
+          syllables: [
+            { thai: "ส", roman: "sà", tone: "low" },
+            { thai: "วัส", roman: "wàt", tone: "low" },
+            { thai: "ดี", roman: "dii", tone: "mid" },
+          ],
+        }}
+        mode="words"
+        revealed
+        onReveal={vi.fn()}
+        onPlayRewardAudio={vi.fn()}
+        onRate={vi.fn()}
+      />,
+    );
+
+    const example = screen.getByRole("button", { name: "Example" });
+    await user.click(example);
+    expect(example).toHaveAccessibleName("Note");
+    await user.click(screen.getByRole("button", { name: "Decode syllables" }));
+    const next = screen.getByRole("button", { name: "Next syllables" });
+    expect(next).toHaveTextContent("1/2");
+    await user.click(next);
+    expect(next).toHaveTextContent("2/2");
+    expect(screen.getByText("dii").closest("[data-current]")).toHaveAttribute(
+      "data-current",
+      "true",
+    );
+    await user.click(next);
+    expect(next).toHaveTextContent("1/2");
+    await user.click(
+      screen.getByRole("button", { name: "Hide syllable decode" }),
+    );
+    expect(example).toHaveAccessibleName("Note");
+  });
+
   it("hides the Thai script before reveal in Listen drill mode", () => {
     render(
       <StudyCard

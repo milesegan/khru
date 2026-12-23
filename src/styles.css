@@ -162,14 +162,15 @@
   }
 
   .app-shell {
-    min-height: 100dvh;
+    height: 100dvh;
   }
 
-  @media (min-height: 640px) {
-    .app-shell {
-      height: 100dvh;
-      overflow: hidden;
-    }
+  .study-prompt {
+    min-height: 7rem;
+  }
+
+  .study-answer {
+    min-height: 14rem;
   }
 
   /* Fluid typography constrained with WCAG-friendly <=2.5x min/max ratios,
@@ -314,5 +315,459 @@
   .app-dialog[open] {
     display: flex;
     flex-direction: column;
+  }
+}
+
+/* Keep the prompt and rating dock anchored while the answer fills the space between. */
+@layer utilities {
+  @media (width < 48rem), (height < 68rem) {
+    .app-shell {
+      padding-block: clamp(0.375rem, 1.5dvh, 1rem);
+      gap: clamp(0.25rem, 1dvh, 0.75rem);
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app-shell header {
+      gap: 0.5rem;
+    }
+
+    .study-area {
+      padding: 0;
+    }
+
+    .study-card-stage {
+      height: 100%;
+      max-height: 36rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .study-prompt,
+    .study-answer {
+      min-height: min-content;
+      width: 100%;
+      flex: 1;
+    }
+
+    .study-answer {
+      flex-grow: 2;
+    }
+
+    .study-actions {
+      gap: 0.5rem;
+      padding: 0;
+    }
+
+    .study-actions > div {
+      gap: clamp(0.375rem, 3vw, 1.25rem);
+    }
+
+    .study-actions > div > div {
+      gap: 0.25rem;
+    }
+
+    .study-actions > div button {
+      width: clamp(3rem, 7.5dvh, 4rem);
+      height: clamp(3rem, 7.5dvh, 4rem);
+    }
+
+    .study-actions > div span {
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+
+    .decode-next {
+      display: block;
+    }
+
+    .syllable-list {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .syllable-list > div {
+      min-width: 0;
+      padding: 0.25rem;
+    }
+
+    .study-stats {
+      gap: 0.5rem;
+    }
+
+    [data-detail="decode"] :is(.study-example, .study-note),
+    .syllable-list > [data-current="false"] {
+      display: none;
+    }
+  }
+
+  /* Share a row between the deck and drill selectors on narrow screens. */
+  @media (width < 48rem) {
+    .app-shell {
+      width: calc(100% - 1.5rem);
+    }
+
+    .study-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+    }
+
+    .deck-controls {
+      display: contents;
+    }
+
+    .study-controls label {
+      grid-area: 2 / 1 / auto / -1;
+      min-width: 0;
+    }
+
+    .study-controls .grid > span {
+      display: none;
+    }
+
+    .study-controls button {
+      padding-inline: 0.5rem;
+      min-height: 2.25rem;
+      justify-content: center;
+      flex: 1 0 auto;
+    }
+
+    .study-controls select {
+      min-width: 0;
+    }
+  }
+
+  @media (width < 23rem) {
+    .drill-label {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .study-controls button {
+      min-width: 2.5rem;
+    }
+  }
+
+  @media (height < 48rem) and (width < 48rem) {
+    .app-shell header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .study-brand {
+      justify-self: end;
+      grid-area: 1 / 2;
+    }
+
+    .study-brand > p,
+    .study-controls .grid > span {
+      display: none;
+    }
+
+    .study-controls,
+    .deck-controls {
+      display: contents;
+    }
+
+    .study-controls label {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+
+    .study-controls [role="group"] button {
+      flex: 1 0 auto;
+      justify-content: center;
+      min-height: 2.125rem;
+    }
+  }
+
+  @media (height < 51rem) {
+    .study-actions kbd,
+    .study-example kbd {
+      display: none;
+    }
+    .app-shell footer section {
+      padding: 0;
+    }
+
+    .study-stats {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.375rem;
+    }
+
+    .study-stats > [aria-hidden] {
+      grid-column: 1 / -1;
+    }
+
+    .progress-actions {
+      gap: 0.25rem;
+    }
+
+    .progress-actions button {
+      padding: 0.625rem;
+    }
+
+    .progress-actions span {
+      display: none;
+    }
+
+    .study-counts {
+      grid-template-columns: 1fr 1fr minmax(max-content, 1fr) 1fr;
+      gap: 0.25rem;
+    }
+
+    .study-stats article {
+      padding: 0;
+      border: 0;
+    }
+
+    .study-stats article span {
+      letter-spacing: 0;
+    }
+
+    .study-stats strong {
+      font-size: 1.125rem;
+    }
+
+    .study-answer > div,
+    .study-decode {
+      gap: 0.25rem;
+    }
+
+    .study-meaning {
+      font-size: 1.375rem;
+    }
+
+    .study-example {
+      padding: 0.375rem 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .thai-word-text {
+      --word-height-limit: 10dvh;
+      font-size: clamp(3rem, var(--word-height-limit), 16cqi);
+    }
+    .thai-conversation-text {
+      font-size: min(9cqi, 7dvh);
+    }
+  }
+
+  /* Short cards swap the note and example instead of stacking both. */
+  @media (height < 45rem) and (width < 48rem), (height < 38rem) {
+    .example-toggle {
+      display: block;
+    }
+    [data-detail="note"]:has(.example-toggle) .study-example,
+    [data-detail="example"] .study-note {
+      display: none;
+    }
+    .study-example {
+      display: flow-root;
+      padding-block: 0.25rem;
+    }
+    .study-example button {
+      float: left;
+      margin-right: 0.5rem;
+    }
+    .study-example p:first-child {
+      font-size: 1.125rem;
+    }
+    .study-example p:last-child > [aria-hidden] {
+      margin-inline: 0.25rem;
+      color: var(--color-muted);
+    }
+    .study-example p:last-child {
+      display: block;
+      line-height: 1.25;
+    }
+    .study-decode button {
+      padding-inline: 0.5rem;
+    }
+    .study-actions > div {
+      gap: 0.375rem;
+    }
+    .study-actions > div span {
+      letter-spacing: 0;
+    }
+    .study-decode:has(.decode-next) .example-toggle {
+      display: none;
+    }
+    .study-answer > div > p:first-child {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* In landscape, use a side column for session controls and progress. */
+  @media (height < 34rem) and (orientation: landscape) {
+    .app-shell {
+      grid-template-columns: clamp(10.75rem, 28vw, 16rem) minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      column-gap: 1rem;
+    }
+
+    .app-shell header {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .study-brand button {
+      padding-inline: 0.5rem;
+    }
+    .study-brand,
+    .study-brand > div {
+      justify-content: center;
+    }
+
+    .study-brand > p,
+    .study-controls .grid > span {
+      display: none;
+    }
+
+    .study-controls,
+    .deck-controls {
+      display: contents;
+    }
+
+    .study-controls label {
+      min-width: 0;
+    }
+
+    .study-controls button {
+      padding-inline: 0.375rem;
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+    .study-stats {
+      grid-template-columns: 1fr;
+    }
+    .study-area {
+      grid-area: 1 / 2 / -1;
+    }
+    .study-card-stage,
+    .study-actions {
+      gap: 0.25rem;
+    }
+    .study-actions {
+      flex-direction: row;
+    }
+    .study-actions > button {
+      padding-inline: 0.375rem;
+    }
+    @media (width >= 34rem) {
+      .study-actions > button svg {
+        display: none;
+      }
+    }
+
+    @media (width < 34rem) {
+      .app-shell {
+        width: calc(100% - 0.75rem);
+        column-gap: 0.375rem;
+      }
+      .study-actions > button span {
+        display: none;
+      }
+    }
+    .study-prompt .thai-word-text {
+      --word-height-limit: 2.5rem;
+      font-size: var(--word-height-limit);
+    }
+    .study-answer > div {
+      gap: 0.125rem;
+    }
+    .study-example {
+      margin-top: 0;
+    }
+    .study-answer .study-meaning {
+      font-size: 1.125rem;
+    }
+    .study-actions > div button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  /* Mobile browser bars can leave less height than the device dimensions. */
+  @media (height < 34rem) {
+    .app-shell,
+    .app-shell header,
+    .study-card-stage,
+    .study-actions {
+      row-gap: 0.125rem;
+    }
+    .app-shell {
+      padding-block: 0.25rem;
+    }
+  }
+
+  @media (height < 33rem) and (orientation: portrait) {
+    .study-actions {
+      flex-direction: row;
+      gap: 0.25rem;
+    }
+    .study-actions > button {
+      padding: 0.5rem;
+    }
+    .study-actions > button span {
+      display: none;
+    }
+    .study-meaning {
+      font-size: 1.125rem;
+    }
+    .study-answer > div {
+      gap: 0.125rem;
+    }
+  }
+
+  @media (height < 19rem) and (orientation: landscape) {
+    /* Keep the labels and intervals inside the hit targets on short screens. */
+    .study-actions .study-action {
+      display: grid;
+      place-items: center;
+    }
+    .study-action > button,
+    .study-action > span {
+      grid-area: 1 / 1;
+    }
+    .study-actions .study-action > button {
+      width: 100%;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+    }
+    .study-action > button.bg-ink + span {
+      color: var(--color-paper);
+    }
+    .study-action > button svg {
+      display: none;
+    }
+    .study-actions .study-action > span {
+      flex-direction: column;
+      gap: 0;
+      min-width: 3.5rem;
+      pointer-events: none;
+      color: var(--color-ink);
+    }
+    .study-prompt .thai-word-text {
+      --word-height-limit: 2rem;
+    }
+    .study-answer > div,
+    .study-decode,
+    .syllable-list > div {
+      gap: 0;
+    }
+    .syllable-list > div {
+      padding-block: 0;
+    }
+    .study-stats {
+      row-gap: 0.125rem;
+    }
+    .study-prompt button {
+      height: 4rem;
+      width: 4rem;
+    }
   }
 }

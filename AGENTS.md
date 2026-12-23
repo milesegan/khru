@@ -5,6 +5,20 @@
 - Use `pnpm` for package management in this repo.
 - Before committing, make sure the repo is clean under formatting, linting, tests, and build checks.
 
+## Responsive Study Layout
+
+- Keep the study flow usable without page or card scrolling on phones and larger screens.
+  Fit the prompt, revealed answer, audio, ratings, session controls, and progress in the
+  visible viewport. Adapt to both width and height. Never hide overflow to mask clipping.
+- After layout changes, verify in a browser at 320×568, 390×844, phone landscape,
+  1280×720, and a large desktop size. Check Words and Conversation in Read and Listen,
+  before and after reveal, including long text, examples, syllable decode, and undo.
+  Keep Thai marks legible and controls easy to tap. Long browser and settings dialogs
+  can scroll independently.
+- Simulate browser bars at 320×480 and 568×270. Reveal พฤศจิกายน and verify its
+  example fits. Decode นิทรรศการ and advance a page. Verify only the current syllables
+  are visible and neither the document nor the study area gains a scrollbar.
+
 ## Required Checks
 
 - Run `pnpm run format:check`.

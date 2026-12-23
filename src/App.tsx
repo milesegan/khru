@@ -206,7 +206,7 @@ function StudyView({ decks }: StudyViewProps) {
         />
       </header>
 
-      <div className="relative grid min-h-0 place-items-center overflow-y-auto py-1">
+      <div className="study-area relative grid min-h-0 min-w-0 place-items-center overflow-y-auto py-1">
         {showCelebrationToast && (
           <div
             role="status"

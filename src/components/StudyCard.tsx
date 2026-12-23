@@ -170,7 +170,7 @@ function ActionIconButton({
   onClick,
 }: ActionIconButtonProps) {
   return (
-    <div className="flex flex-col items-center gap-1.5">
+    <div className="study-action flex flex-col items-center gap-1.5">
       <button
         type="button"
         className={className}
@@ -234,6 +234,10 @@ export function StudyCard({
     tokenIndex: number;
   } | null>(null);
   const [showDecode, setShowDecode] = useState(showDecodeByDefault);
+  const [showExample, setShowExample] = useState(!item.note);
+  const [decodePage, setDecodePage] = useState(0);
+  const decodePages = Math.ceil((item.syllables?.length ?? 0) / 2);
+  const exampleRef = useRef<HTMLDivElement>(null);
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const prevRevealedRef = useRef(revealed);
   const playRequestIdRef = useRef(0);
@@ -262,7 +266,7 @@ export function StudyCard({
   const longWordStyle =
     mode === "words" && wordTextLength > 7
       ? {
-          fontSize: `clamp(${longWordMinRem}rem, ${Math.min(16, 118 / wordTextLength)}cqi, ${longWordMaxRem}rem)`,
+          fontSize: `min(var(--word-height-limit, 8.25rem), clamp(${longWordMinRem}rem, ${Math.min(16, 118 / wordTextLength)}cqi, ${longWordMaxRem}rem))`,
         }
       : undefined;
 
@@ -453,6 +457,10 @@ export function StudyCard({
 
     if (key === "e" && revealed && mode === "words" && item.example) {
       event.preventDefault();
+      if (!exampleRef.current?.getClientRects().length) {
+        setShowDecode(false);
+        setShowExample(true);
+      }
       void handlePlayExample();
       return;
     }
@@ -588,12 +596,12 @@ export function StudyCard({
 
   return (
     <article
-      className="study-card-stage grid w-full max-w-3xl grid-rows-[minmax(7rem,auto)_minmax(14rem,auto)_auto] items-center gap-3 text-center"
+      className="study-card-stage grid w-full max-w-3xl grid-cols-1 items-center gap-3 text-center"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Row 1: Prompt stage — anchored so revealing never shifts the Thai text */}
-      <div className="flex min-h-[7rem] flex-col items-center justify-center">
+      {/* Prompt */}
+      <div className="study-prompt flex flex-col items-center justify-center">
         {isListeningPrompt ? (
           <div className="flex flex-col items-center gap-3">
             <button
@@ -738,28 +746,34 @@ export function StudyCard({
           })}
       </div>
 
-      {/* Row 2: Reserved reveal slot — prevents vertical layout shift */}
+      {/* Answer and study details */}
       <div
-        className="flex min-h-[14rem] flex-col items-center justify-center gap-2"
+        className="study-answer flex flex-col items-center justify-center gap-2"
         aria-live="polite"
       >
         {revealed ? (
-          <div className="flex w-full animate-fade-in flex-col items-center gap-1.5">
+          <div
+            data-detail={
+              showDecode ? "decode" : showExample ? "example" : "note"
+            }
+            className="flex w-full animate-fade-in flex-col items-center gap-1.5"
+          >
             <p className="m-0 font-mono text-base tracking-[0.02em] text-muted md:text-lg">
               {item.transliteration}
             </p>
-            <p className="m-0 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink md:text-[2rem]">
+            <p className="study-meaning m-0 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em] text-ink md:text-[2rem]">
               {item.meaning}
             </p>
             {item.note && (
-              <p className="m-0 max-w-[50ch] text-sm leading-snug text-muted md:text-base">
+              <p className="study-note m-0 max-w-[50ch] text-sm leading-snug text-muted md:text-base">
                 {item.note}
               </p>
             )}
             {mode === "words" && item.example && (
               <div
+                ref={exampleRef}
                 data-testid="study-card-example"
-                className={`studio-surface mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border bg-surface px-4 py-2.5 text-left transition-colors duration-150 ${
+                className={`study-example studio-surface mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border bg-surface px-4 py-2.5 text-left transition-colors duration-150 ${
                   isExamplePlaying ? "border-accent/70" : "border-edge"
                 }`}
               >
@@ -807,23 +821,50 @@ export function StudyCard({
               </div>
             )}
             {item.syllables && item.syllables.length > 0 && (
-              <div className="flex flex-col items-center gap-2 pt-0.5">
-                <button
-                  type="button"
-                  aria-expanded={showDecode}
-                  onClick={() => setShowDecode((prev) => !prev)}
-                  className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
-                >
-                  <LuChevronDown
-                    aria-hidden="true"
-                    className={`h-4 w-4 transition-transform duration-150 ${showDecode ? "rotate-180" : ""}`}
-                  />
-                  <span>
-                    {showDecode ? "Hide syllable decode" : "Decode syllables"}
-                  </span>
-                </button>
+              <div className="study-decode flex flex-col items-center gap-2 pt-0.5">
+                <div className="flex items-center gap-2">
+                  {mode === "words" && item.example && item.note && (
+                    <button
+                      type="button"
+                      className="example-toggle studio-surface hidden rounded-xl border border-edge bg-surface px-3 py-1 text-sm font-medium text-muted"
+                      onClick={() => {
+                        setShowExample(showDecode || !showExample);
+                        setShowDecode(false);
+                      }}
+                    >
+                      {showExample && !showDecode ? "Note" : "Example"}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    aria-expanded={showDecode}
+                    onClick={() => setShowDecode((prev) => !prev)}
+                    className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+                  >
+                    <LuChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-transform duration-150 ${showDecode ? "rotate-180" : ""}`}
+                    />
+                    <span>
+                      {showDecode ? "Hide syllable decode" : "Decode syllables"}
+                    </span>
+                  </button>
+                  {showDecode && decodePages > 1 && (
+                    <button
+                      type="button"
+                      className="decode-next studio-surface hidden rounded-xl border border-edge bg-surface px-2 py-1 text-sm text-muted"
+                      aria-label="Next syllables"
+                      onClick={() =>
+                        setDecodePage((decodePage + 1) % decodePages)
+                      }
+                    >
+                      {decodePage + 1}/{decodePages} →
+                    </button>
+                  )}
+                </div>
                 {showDecode && (
                   <SyllableDecode
+                    page={decodePage}
                     syllables={item.syllables}
                     thaiFontClass={thaiFontClass}
                   />
@@ -837,15 +878,18 @@ export function StudyCard({
             onClick={onReveal}
             className="rounded-xl border border-dashed border-edge bg-transparent px-5 py-3 text-sm text-muted transition-colors hover:border-accent/70 hover:text-ink"
           >
-            Tap here or press{" "}
-            <kbd className="font-mono font-semibold text-ink">Space</kbd> to
-            reveal
+            Tap here{" "}
+            <span className="hidden md:inline">
+              or press{" "}
+              <kbd className="font-mono font-semibold text-ink">Space</kbd>{" "}
+            </span>
+            to reveal
           </button>
         )}
       </div>
 
-      {/* Row 3: Stable bottom action dock */}
-      <div className="flex flex-col items-center gap-3 pt-1">
+      {/* Rating and playback controls */}
+      <div className="study-actions flex flex-col items-center gap-3 pt-1">
         <div className="grid grid-flow-col items-start justify-center gap-3 md:gap-5">
           {audioButton}
           {revealed ? (

@@ -13,7 +13,7 @@ export function HeroHeader({ onOpenBrowser, onOpenSettings }: HeroHeaderProps) {
     "studio-surface inline-flex h-9 items-center gap-1.5 rounded-xl border border-edge bg-surface px-3 text-xs font-medium text-muted transition-colors duration-150 hover:border-accent hover:bg-surface-hover hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
-    <div className="flex items-center justify-between gap-4">
+    <div className="study-brand flex items-center justify-between gap-4">
       <p className="m-0 flex items-center gap-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-muted">
         <span
           aria-hidden="true"

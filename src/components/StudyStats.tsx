@@ -34,7 +34,7 @@ export function StudyStats({
 
   return (
     <section className="w-full max-w-[34rem] px-3 py-1.5 text-left md:px-5">
-      <div className="grid justify-items-center gap-3">
+      <div className="study-stats grid justify-items-center gap-3">
         <div
           aria-hidden="true"
           className="h-1 w-full max-w-[24rem] overflow-hidden rounded-full bg-edge/50"
@@ -45,7 +45,7 @@ export function StudyStats({
           />
         </div>
 
-        <div className="grid w-full max-w-[28rem] grid-cols-4 gap-2 text-center md:gap-4">
+        <div className="study-counts grid w-full max-w-[28rem] grid-cols-4 gap-2 text-center md:gap-4">
           <article className="grid gap-0.5 border-r border-edge/50 pr-2">
             <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
               Due
@@ -92,7 +92,7 @@ export function StudyStats({
           </article>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="progress-actions flex flex-wrap items-center justify-center gap-2">
           {onUndo && canUndo && (
             <button
               type="button"
