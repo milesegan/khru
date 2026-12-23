@@ -120,13 +120,21 @@ const COMPILED = PATTERNS.map(([src, meta]) => [
   src.endsWith("?"), // optional final -> also try the parse without it
 ]);
 
+// Resolve ambiguous boundaries before applying the regular tone rules.
+const readingBreaks = new Map([
+  ["ที่จอดรถ", "ที่ จอด รถ"],
+  ["ยินดีที่ได้รู้จัก", "ยินดี ที่ ได้ รู้จัก"],
+  ["ฉันแพ้ถั่วลิสง", "ฉัน แพ้ ถั่ว ลิ สง"],
+]);
+
 /**
  * Segment Thai text into syllables. Tone marks are stripped before matching
  * and re-attached afterwards, so patterns stay readable.
  */
 export function segmentSyllables(thai) {
   const results = [];
-  for (const chunk of thai.split(/[\s\u200b]+/).filter(Boolean)) {
+  const reading = readingBreaks.get(thai) ?? thai;
+  for (const chunk of reading.split(/[\s\u200b]+/).filter(Boolean)) {
     // Track each character's original index in `chunk` so display slices retain
     // tone marks, karan (์), silent finals, and ๆ without altering tone rules.
     const kept = [];

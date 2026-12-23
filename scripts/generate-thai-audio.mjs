@@ -164,14 +164,14 @@ function printHelp() {
   console.log(`Generate Thai pronunciation audio with Google Cloud TTS or ElevenLabs.
 
 Usage:
-  pnpm audio:generate -- --provider=google
-  pnpm audio:generate -- --provider=google --voice=th-TH-Neural2-C --force
-  pnpm audio:generate -- --provider=google --list-voices
+  pnpm audio:generate --provider=google
+  pnpm audio:generate --provider=google --voice=th-TH-Neural2-C --force
+  pnpm audio:generate --provider=google --list-voices
   pnpm audio:generate
-  pnpm audio:generate -- --dry-run
-  pnpm audio:generate -- --mode=conversation
-  pnpm audio:generate -- --mode=examples --only=chan,baan
-  pnpm audio:generate -- --voice-id=VOICE_ID
+  pnpm audio:generate --dry-run
+  pnpm audio:generate --mode=conversation
+  pnpm audio:generate --mode=examples --only=chan,baan
+  pnpm audio:generate --voice-id=VOICE_ID
   pnpm audio:list-voices
 
 Options:
@@ -387,21 +387,62 @@ async function getErrorMessage(response) {
   return `${response.status} ${response.statusText}`;
 }
 
+// ElevenLabs aligns characters in the original text, including Thai marks and
+// spaces. Walk forward so repeated words map to distinct occurrences.
+export function getElevenLabsTimings(item, alignment) {
+  const chars = alignment?.characters;
+  const starts = alignment?.character_start_times_seconds;
+  if (
+    !Array.isArray(chars) ||
+    !Array.isArray(starts) ||
+    chars.length !== starts.length ||
+    chars.join("") !== item.thai
+  ) {
+    throw new Error(`Mismatched ElevenLabs alignment for ${item.id}`);
+  }
+  const offsets = new Map();
+  let offset = 0;
+  for (const [index, character] of chars.entries()) {
+    offsets.set(offset, starts[index]);
+    offset += character.length;
+  }
+  let cursor = 0;
+  let previous = -1;
+  return item.tokens.map((token) => {
+    const index = item.thai.indexOf(token, cursor);
+    const start = offsets.get(index);
+    if (!Number.isFinite(start) || start < 0 || start <= previous) {
+      throw new Error(`Invalid ElevenLabs timing for ${item.id}: ${token}`);
+    }
+    previous = start;
+    cursor = index + token.length;
+    return start;
+  });
+}
+
+export function buildElevenLabsPayload(item) {
+  const standalone = item.mode === "words";
+  return {
+    // Orn otherwise reads หก as an interjection when it appears alone.
+    text: standalone && item.thai === "หก" ? "“หก”" : item.thai,
+    model_id: modelId,
+    language_code: languageCode,
+    // Prevent expansions like โทร → โทรศัพท์ and อา → อาทิตย์.
+    ...(standalone ? { apply_text_normalization: "off" } : {}),
+  };
+}
+
 async function generateElevenLabsAudio({ apiKey, voiceId, item }) {
   const response = await fetch(
-    `${elevenLabsApiBaseUrl}/text-to-speech/${voiceId}?output_format=${outputFormat}`,
+    `${elevenLabsApiBaseUrl}/text-to-speech/${voiceId}/with-timestamps?output_format=${outputFormat}`,
     {
       method: "POST",
       headers: {
-        Accept: "audio/ogg",
+        Accept: "application/json",
         "Content-Type": "application/json",
         "xi-api-key": apiKey,
       },
-      body: JSON.stringify({
-        text: item.thai,
-        model_id: modelId,
-        language_code: languageCode,
-      }),
+      body: JSON.stringify(buildElevenLabsPayload(item)),
     },
   );
 
@@ -409,8 +450,16 @@ async function generateElevenLabsAudio({ apiKey, voiceId, item }) {
     throw new Error(await getErrorMessage(response));
   }
 
-  const audioBuffer = Buffer.from(await response.arrayBuffer());
+  const payload = await response.json();
+  const timings = item.tokens?.length
+    ? getElevenLabsTimings(item, payload.alignment)
+    : null;
+  const audioBuffer = Buffer.from(payload.audio_base64, "base64");
+  if (audioBuffer.toString("ascii", 0, 4) !== "OggS") {
+    throw new Error(`Invalid ElevenLabs audio for ${item.id}`);
+  }
   await fs.writeFile(getOutputPath(item.mode, item.id), audioBuffer);
+  return timings;
 }
 
 /**

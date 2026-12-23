@@ -37,6 +37,36 @@ describe("study datasets", () => {
     }
   });
 
+  it("links examples to the intended meaning and the exact spoken sentence", () => {
+    const byId = new Map(conversation.map((item) => [item.id, item]));
+    for (const word of words) {
+      const example = word.example!;
+      expect(example.tokens, word.id).toContainEqual({
+        text: word.thai,
+        wordId: word.id,
+      });
+      if (example.conversationId) {
+        const sentence = byId.get(example.conversationId);
+        expect(sentence?.thai).toBe(example.thai);
+        expect(sentence?.tokens).toEqual(example.tokens);
+      }
+    }
+  });
+
+  it("keeps highlight starts finite and strictly increasing", () => {
+    for (const deck of [audioTimings.conversation, audioTimings.examples]) {
+      for (const [id, times] of Object.entries(deck)) {
+        expect(
+          times.every(
+            (t, i) =>
+              Number.isFinite(t) && (i === 0 ? t >= 0 : t > times[i - 1]),
+          ),
+          id,
+        ).toBe(true);
+      }
+    }
+  });
+
   it("has content hashes and word timings for every card, example, and reward chime", () => {
     const manifest = audioManifest as {
       words: Record<string, string>;

@@ -70,16 +70,17 @@ pnpm audio:manifest
 Generate static Thai pronunciation assets with Google Cloud TTS (native `th-TH` Chirp 3 HD / Neural2 voices, native `OGG_OPUS`) or ElevenLabs (automatically updates `src/data/audio-manifest.json`):
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env
 
 # Google Cloud Text-to-Speech (set GOOGLE_TTS_API_KEY in .env; defaults to th-TH-Neural2-C at 0.85x with word timestamps)
-pnpm audio:generate -- --provider=google --list-voices
-pnpm audio:generate -- --provider=google --force
+pnpm audio:generate --provider=google --list-voices
+pnpm audio:generate --provider=google --force
 
-# ElevenLabs (set ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID in .env)
+# ElevenLabs (set ELEVENLABS_API_KEY in .env)
+# The Thai deck uses Eleven v4 with Orn. Check character counts before regenerating.
 pnpm audio:list-voices
-pnpm audio:generate -- --voice-id=YOUR_THAI_VOICE_ID
-pnpm audio:generate -- --mode=conversation --voice-id=YOUR_THAI_VOICE_ID
+pnpm audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force --dry-run
+pnpm audio:generate --provider=elevenlabs --voice-id=wwyecXqn9Jcny1iriCQT --force
 ```
 
 Options:
@@ -96,4 +97,4 @@ Generated files are saved to:
 - `public/audio/th/words/<word-id>.opus`
 - `public/audio/th/conversation/<conversation-id>.opus`
 - `public/audio/th/examples/<word-id>.opus` (for words whose example is not linked to a conversation sentence)
-- `src/data/audio-timings.json` (per-word SSML `<mark>` timestamps for live sentence highlighting)
+- `src/data/audio-timings.json` (token start times from the same render, using ElevenLabs character alignment or Google SSML marks)

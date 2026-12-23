@@ -103,7 +103,7 @@
     ],
     "example": {
       "thai": "เราไปกินข้าวกันเถอะ",
-      "transliteration": "rao pai kin khâao kan thòe",
+      "transliteration": "rao pai kin khâo kan thòe",
       "meaning": "Let's go eat together.",
       "tokens": [
         {
@@ -148,7 +148,7 @@
     ],
     "example": {
       "thai": "คุณใจดีมาก",
-      "transliteration": "khun jai di mâk",
+      "transliteration": "khun jai dii mâak",
       "meaning": "You are very kind.",
       "conversationId": "conv-khun-jai-di-mak",
       "tokens": [
@@ -187,7 +187,7 @@
     ],
     "example": {
       "thai": "เขาเป็นพี่สาวของฉัน",
-      "transliteration": "khǎo pen phî sǎo khǒng chǎn",
+      "transliteration": "khǎo pen phîi sǎao khǒng chǎn",
       "meaning": "She is my older sister.",
       "conversationId": "conv-khao-pen-phi-sao-khong-chan",
       "tokens": [
@@ -585,7 +585,7 @@
     ],
     "example": {
       "thai": "นี่คือเพื่อนของฉัน",
-      "transliteration": "nî khue phûean khǒng chǎn",
+      "transliteration": "nîi khue phûean khǒng chǎn",
       "meaning": "This is my friend.",
       "conversationId": "conv-ni-khue-phuean-khong-chan",
       "tokens": [
@@ -682,7 +682,7 @@
     ],
     "example": {
       "thai": "แม่ทำกับข้าวอร่อยมาก",
-      "transliteration": "mâe tham kàp-khâao à-ròi mâak",
+      "transliteration": "mâe tham kàp-khâo à-ròi mâak",
       "meaning": "Mom cooks really delicious food.",
       "tokens": [
         {
@@ -710,7 +710,7 @@
   {
     "id": "pho",
     "thai": "พ่อ",
-    "transliteration": "phâo",
+    "transliteration": "phô",
     "meaning": "father",
     "note": "The tone mark changes the spoken contour even in a short word.",
     "difficulty": 1,
@@ -718,7 +718,7 @@
     "syllables": [
       {
         "thai": "พ่อ",
-        "roman": "phâo",
+        "roman": "phô",
         "tone": "falling",
         "consonantClass": "low",
         "ending": "live",
@@ -860,7 +860,7 @@
     "id": "aa-family",
     "thai": "อา",
     "transliteration": "aa",
-    "meaning": "aunt; uncle (younger than a parent)",
+    "meaning": "aunt or uncle (father's younger sibling)",
     "note": "A simple long aa syllable with no final consonant.",
     "difficulty": 1,
     "tags": ["family", "age-6"],
@@ -959,7 +959,7 @@
     "id": "paa-aunt",
     "thai": "ป้า",
     "transliteration": "pâa",
-    "meaning": "aunt (older than a parent)",
+    "meaning": "aunt (older sister of either parent)",
     "note": "A long aa syllable with a tone mark.",
     "difficulty": 2,
     "tags": ["family", "age-6"],
@@ -1470,7 +1470,7 @@
     ],
     "example": {
       "thai": "ขอบคุณมาก",
-      "transliteration": "khòp khun mâk",
+      "transliteration": "khòp khun mâak",
       "meaning": "Thank you very much.",
       "conversationId": "conv-khop-khun-mak",
       "tokens": [
@@ -1513,7 +1513,7 @@
     ],
     "example": {
       "thai": "ขอโทษนะ",
-      "transliteration": "khǒ thôt ná",
+      "transliteration": "khǒ thôot ná",
       "meaning": "Excuse me.",
       "conversationId": "conv-kho-thot-na",
       "tokens": [
@@ -1598,7 +1598,7 @@
     ],
     "example": {
       "thai": "สบายดีไหม",
-      "transliteration": "sà-bai di mǎi",
+      "transliteration": "sà-baai dii mǎi",
       "meaning": "How are you?",
       "conversationId": "conv-sabai-di-mai",
       "tokens": [
@@ -1679,7 +1679,7 @@
     "example": {
       "thai": "ขอลองได้ไหม",
       "transliteration": "khǒ long dâi mǎi",
-      "meaning": "Can I try this on / try this?",
+      "meaning": "Can I try this on?",
       "conversationId": "conv-kho-long-dai-mai",
       "tokens": [
         {
@@ -1721,7 +1721,7 @@
     ],
     "example": {
       "thai": "ขอโทษนะ",
-      "transliteration": "khǒ thôt ná",
+      "transliteration": "khǒ thôot ná",
       "meaning": "Excuse me.",
       "conversationId": "conv-kho-thot-na",
       "tokens": [
@@ -1756,7 +1756,7 @@
     ],
     "example": {
       "thai": "สวัสดีครับ",
-      "transliteration": "sà-wàt-di khráp",
+      "transliteration": "sà-wàt-dii khráp",
       "meaning": "Hello. (male speaker)",
       "conversationId": "conv-sawasdee-khrap",
       "tokens": [
@@ -1775,7 +1775,7 @@
     "id": "kha",
     "thai": "ค่ะ",
     "transliteration": "khâ",
-    "meaning": "polite particle (female)",
+    "meaning": "polite particle for statements (female)",
     "note": "A short word with the vowel placed after the consonant.",
     "difficulty": 1,
     "tags": ["particle", "politeness"],
@@ -1792,7 +1792,7 @@
     ],
     "example": {
       "thai": "สวัสดีค่ะ",
-      "transliteration": "sà-wàt-di khâ",
+      "transliteration": "sà-wàt-dii khâ",
       "meaning": "Hello. (female speaker)",
       "conversationId": "conv-sawasdee-kha",
       "tokens": [
@@ -1894,9 +1894,9 @@
       }
     ],
     "example": {
-      "thai": "ยินดีมาก",
-      "transliteration": "yin di mâk",
-      "meaning": "My pleasure.",
+      "thai": "ยินดีมากเลยค่ะ",
+      "transliteration": "yin dii mâak loei khâ",
+      "meaning": "My pleasure. (female speaker)",
       "conversationId": "conv-yin-di-mak",
       "tokens": [
         {
@@ -1906,6 +1906,14 @@
         {
           "text": "มาก",
           "wordId": "mak"
+        },
+        {
+          "text": "เลย",
+          "wordId": "loei"
+        },
+        {
+          "text": "ค่ะ",
+          "wordId": "kha"
         }
       ]
     }
@@ -1977,7 +1985,7 @@
     ],
     "example": {
       "thai": "นี่คือเพื่อนของฉัน",
-      "transliteration": "nî khue phûean khǒng chǎn",
+      "transliteration": "nîi khue phûean khǒng chǎn",
       "meaning": "This is my friend.",
       "conversationId": "conv-ni-khue-phuean-khong-chan",
       "tokens": [
@@ -2075,7 +2083,7 @@
     ],
     "example": {
       "thai": "ห้องน้ำอยู่ที่ไหน",
-      "transliteration": "hông nám yù thî nǎi",
+      "transliteration": "hông nám yùu thîi nǎi",
       "meaning": "Where is the bathroom?",
       "conversationId": "conv-hong-nam-yu-thi-nai",
       "tokens": [
@@ -2230,7 +2238,7 @@
     ],
     "example": {
       "thai": "ไปสถานีรถไฟยังไง",
-      "transliteration": "pai sà-thǎ-ni rót fai yang ngai",
+      "transliteration": "pai sà-thǎa-nii rót fai yang ngai",
       "meaning": "How do I get to the train station?",
       "conversationId": "conv-pai-sathani-rot-fai-yang-ngai",
       "tokens": [
@@ -2282,7 +2290,7 @@
     ],
     "example": {
       "thai": "อันนี้เท่าไร",
-      "transliteration": "an ní thâo rai",
+      "transliteration": "an níi thâo rai",
       "meaning": "How much is this?",
       "conversationId": "conv-an-ni-thao-rai",
       "tokens": [
@@ -2373,7 +2381,7 @@
     ],
     "example": {
       "thai": "นี่คือเพื่อนของฉัน",
-      "transliteration": "nî khue phûean khǒng chǎn",
+      "transliteration": "nîi khue phûean khǒng chǎn",
       "meaning": "This is my friend.",
       "conversationId": "conv-ni-khue-phuean-khong-chan",
       "tokens": [
@@ -2421,7 +2429,7 @@
     ],
     "example": {
       "thai": "ร้านนั้นกาแฟอร่อยมาก",
-      "transliteration": "ráan nán kaa-fae à-ròi mâak",
+      "transliteration": "ráan nán gaa-fae à-ròi mâak",
       "meaning": "The coffee at that shop is really good.",
       "tokens": [
         {
@@ -2468,7 +2476,7 @@
     ],
     "example": {
       "thai": "เจอกันที่ร้านกาแฟนะ",
-      "transliteration": "joe kan thîi ráan kaa-fae ná",
+      "transliteration": "joe kan thîi ráan gaa-fae ná",
       "meaning": "Let's meet at the coffee shop.",
       "tokens": [
         {
@@ -2655,7 +2663,7 @@
     ],
     "example": {
       "thai": "ร้านนี้ขายชาและกาแฟ",
-      "transliteration": "ráan níi khǎai chaa láe kaa-fae",
+      "transliteration": "ráan níi khǎai chaa láe gaa-fae",
       "meaning": "This shop sells tea and coffee.",
       "tokens": [
         {
@@ -2909,7 +2917,7 @@
     ],
     "example": {
       "thai": "ช่วยพูดอีกครั้งได้ไหม",
-      "transliteration": "chûai phût ìk khráng dâi mǎi",
+      "transliteration": "chûai phûut ìik khráng dâi mǎi",
       "meaning": "Can you say it again?",
       "conversationId": "conv-chuai-phut-ik-khrang-dai-mai",
       "tokens": [
@@ -2961,7 +2969,7 @@
     ],
     "example": {
       "thai": "ช่วงนี้เป็นอย่างไรบ้าง",
-      "transliteration": "chûang ní pen yàng rai bâng",
+      "transliteration": "chûang níi pen yàang rai bâang",
       "meaning": "How have you been lately?",
       "conversationId": "conv-chuang-ni-pen-yang-rai-bang",
       "tokens": [
@@ -3102,7 +3110,7 @@
     ],
     "example": {
       "thai": "วันนี้วันอะไร",
-      "transliteration": "wan ní wan à-rai",
+      "transliteration": "wan níi wan à-rai",
       "meaning": "What day is it today?",
       "conversationId": "conv-wan-ni-wan-arai",
       "tokens": [
@@ -3150,7 +3158,7 @@
     ],
     "example": {
       "thai": "วันนี้วันอะไร",
-      "transliteration": "wan ní wan à-rai",
+      "transliteration": "wan níi wan à-rai",
       "meaning": "What day is it today?",
       "conversationId": "conv-wan-ni-wan-arai",
       "tokens": [
@@ -3199,7 +3207,7 @@
     ],
     "example": {
       "thai": "เจอกันพรุ่งนี้",
-      "transliteration": "joe kan phrûng ní",
+      "transliteration": "joe kan phrûng níi",
       "meaning": "See you tomorrow.",
       "conversationId": "conv-joe-kan-phrung-ni",
       "tokens": [
@@ -3247,7 +3255,7 @@
     ],
     "example": {
       "thai": "เมื่อวานอากาศร้อน",
-      "transliteration": "mûea wan aa-kàat rón",
+      "transliteration": "mûea waan aa-kàat rón",
       "meaning": "Yesterday was hot.",
       "conversationId": "conv-muea-wan-akhat-ron",
       "tokens": [
@@ -3295,7 +3303,7 @@
     ],
     "example": {
       "thai": "ตอนนี้กี่โมง",
-      "transliteration": "ton ní kì mong",
+      "transliteration": "ton níi kìi mong",
       "meaning": "What time is it now?",
       "conversationId": "conv-ton-ni-ki-mong",
       "tokens": [
@@ -3335,7 +3343,7 @@
     ],
     "example": {
       "thai": "สวัสดีตอนเช้า",
-      "transliteration": "sà-wàt-di ton cháo",
+      "transliteration": "sà-wàt-dii ton cháo",
       "meaning": "Good morning.",
       "conversationId": "conv-sawatdi-ton-chao",
       "tokens": [
@@ -3373,22 +3381,26 @@
       }
     ],
     "example": {
-      "thai": "ฉันสายแล้ว",
-      "transliteration": "chǎn sǎi láeo",
-      "meaning": "I am late.",
+      "thai": "วันนี้ฉันมาสาย",
+      "transliteration": "wan níi chǎn maa sǎai",
+      "meaning": "I arrived late today.",
       "conversationId": "conv-chan-sai-laeo",
       "tokens": [
+        {
+          "text": "วันนี้",
+          "wordId": "wan-nii"
+        },
         {
           "text": "ฉัน",
           "wordId": "chan"
         },
         {
-          "text": "สาย",
-          "wordId": "sai"
+          "text": "มา",
+          "wordId": "maa"
         },
         {
-          "text": "แล้ว",
-          "wordId": "laeo"
+          "text": "สาย",
+          "wordId": "sai"
         }
       ]
     }
@@ -3414,7 +3426,7 @@
     ],
     "example": {
       "thai": "ฉันว่างตอนบ่าย",
-      "transliteration": "chǎn wâng ton bài",
+      "transliteration": "chǎn wâang ton bàai",
       "meaning": "I am free in the afternoon.",
       "conversationId": "conv-chan-wang-ton-bai",
       "tokens": [
@@ -3457,7 +3469,7 @@
     ],
     "example": {
       "thai": "ขอกาแฟเย็นแก้วหนึ่ง",
-      "transliteration": "khǒ ka-fae yen kâeo nùeng",
+      "transliteration": "khǒ gaa-fae yen kâeo nùeng",
       "meaning": "One iced coffee, please.",
       "conversationId": "conv-kho-kaafae-yen",
       "tokens": [
@@ -3566,7 +3578,7 @@
     ],
     "example": {
       "thai": "ฉันไม่มีเวลา",
-      "transliteration": "chǎn mâi mi we-la",
+      "transliteration": "chǎn mâi mii wee-laa",
       "meaning": "I do not have time.",
       "conversationId": "conv-chan-mai-mi-wela",
       "tokens": [
@@ -3671,7 +3683,7 @@
     ],
     "example": {
       "thai": "รอสิบนาที",
-      "transliteration": "ro sìp na-thi",
+      "transliteration": "ro sìp naa-thii",
       "meaning": "Wait ten minutes.",
       "conversationId": "conv-ro-sip-nathi",
       "tokens": [
@@ -3762,8 +3774,8 @@
       }
     ],
     "example": {
-      "thai": "เดือนหน้าจะไปเที่ยวเหนือ",
-      "transliteration": "duean nâa jà pai thîao nǔea",
+      "thai": "เดือนหน้าจะไปเที่ยวภาคเหนือ",
+      "transliteration": "duean nâa jà pai thîao phâak nǔea",
       "meaning": "Next month I'm taking a trip up north.",
       "tokens": [
         {
@@ -3785,6 +3797,9 @@
         {
           "text": "เที่ยว",
           "wordId": "thiao"
+        },
+        {
+          "text": "ภาค"
         },
         {
           "text": "เหนือ"
@@ -4022,7 +4037,7 @@
   {
     "id": "wan-phareuhat",
     "thai": "วันพฤหัสบดี",
-    "transliteration": "wan phá-réu-hàt-sà-bo-dii",
+    "transliteration": "wan phá-rúe-hàt-sà-bo-dii",
     "meaning": "Thursday",
     "note": "This long weekday is best learned as several small chunks.",
     "difficulty": 5,
@@ -4042,7 +4057,7 @@
       },
       {
         "thai": "",
-        "roman": "réu",
+        "roman": "rúe",
         "tone": "high",
         "irregular": true
       },
@@ -4073,7 +4088,7 @@
     ],
     "example": {
       "thai": "วันนี้วันพฤหัสบดี",
-      "transliteration": "wan ní wan phá-réu-hàt-sà-bo-dii",
+      "transliteration": "wan níi wan phá-rúe-hàt-sà-bo-dii",
       "meaning": "Today is Thursday.",
       "conversationId": "conv-wan-ni-wan-phareuhat",
       "tokens": [
@@ -4116,7 +4131,7 @@
     ],
     "example": {
       "thai": "วันนี้วันศุกร์",
-      "transliteration": "wan ní wan sùk",
+      "transliteration": "wan níi wan sùk",
       "meaning": "Today is Friday.",
       "conversationId": "conv-wan-ni-wan-suk",
       "tokens": [
@@ -4321,7 +4336,7 @@
     ],
     "example": {
       "thai": "ช่วยพูดช้าลงหน่อยได้ไหม",
-      "transliteration": "chûai phût chá long nòi dâi mǎi",
+      "transliteration": "chûai phûut cháa long nòi dâi mǎi",
       "meaning": "Could you speak a bit slower?",
       "conversationId": "conv-chuai-phut-cha-long-noi",
       "tokens": [
@@ -4377,7 +4392,7 @@
     ],
     "example": {
       "thai": "ใส่ถุงกลับบ้าน",
-      "transliteration": "sài thǔng klàp bân",
+      "transliteration": "sài thǔng klàp bâan",
       "meaning": "To go. / Takeaway.",
       "conversationId": "conv-sai-thung-klap-baan",
       "tokens": [
@@ -4420,9 +4435,9 @@
       }
     ],
     "example": {
-      "thai": "ห้องนี้กว้าง สะอาดมากเลย",
-      "transliteration": "hông níi kwâang sà-àat mâak loei",
-      "meaning": "This room is spacious and really clean.",
+      "thai": "ห้องนี้กว้างและสะอาดมาก",
+      "transliteration": "hông níi kwâang láe sà-àat mâak",
+      "meaning": "This room is spacious and very clean.",
       "tokens": [
         {
           "text": "ห้อง",
@@ -4436,16 +4451,16 @@
           "text": "กว้าง"
         },
         {
+          "text": "และ",
+          "wordId": "lae"
+        },
+        {
           "text": "สะอาด",
           "wordId": "sa-aat"
         },
         {
           "text": "มาก",
           "wordId": "mak"
-        },
-        {
-          "text": "เลย",
-          "wordId": "loei"
         }
       ]
     }
@@ -4589,11 +4604,15 @@
       }
     ],
     "example": {
-      "thai": "ร้านปิดวันนี้",
-      "transliteration": "rán pìt wan ní",
+      "thai": "วันนี้ร้านปิด",
+      "transliteration": "wan níi ráan pìt",
       "meaning": "The shop is closed today.",
       "conversationId": "conv-ran-pit-wan-ni",
       "tokens": [
+        {
+          "text": "วันนี้",
+          "wordId": "wan-nii"
+        },
         {
           "text": "ร้าน",
           "wordId": "raan"
@@ -4601,10 +4620,6 @@
         {
           "text": "ปิด",
           "wordId": "pit"
-        },
-        {
-          "text": "วันนี้",
-          "wordId": "wan-nii"
         }
       ]
     }
@@ -4638,7 +4653,7 @@
     ],
     "example": {
       "thai": "อยู่ตรงข้ามตลาด",
-      "transliteration": "yù trong khâm tà-làt",
+      "transliteration": "yùu trong khâam tà-làat",
       "meaning": "It is opposite the market.",
       "conversationId": "conv-yu-trong-kham-talat",
       "tokens": [
@@ -4685,7 +4700,7 @@
     ],
     "example": {
       "thai": "รถไฟออกกี่โมง",
-      "transliteration": "rót fai òk kì mong",
+      "transliteration": "rót fai òk kìi mong",
       "meaning": "What time does the train leave?",
       "conversationId": "conv-rot-fai-ok-ki-mong",
       "tokens": [
@@ -4736,7 +4751,7 @@
     ],
     "example": {
       "thai": "รถเมล์คันนี้ไปสีลมไหม",
-      "transliteration": "rót me khan ní pai Sǐ-lom mǎi",
+      "transliteration": "rót mee khan níi pai Sǐ-lom mǎi",
       "meaning": "Does this bus go to Silom?",
       "conversationId": "conv-rot-me-khan-ni-pai-silom-mai",
       "tokens": [
@@ -4858,7 +4873,7 @@
     ],
     "example": {
       "thai": "เขาขี่มอเตอร์ไซค์ไปตลาด",
-      "transliteration": "khǎo khìi mo-toe-sai pai tà-làat",
+      "transliteration": "khǎo khìi moe-toe-sai pai tà-làat",
       "meaning": "He rode his motorcycle to the market.",
       "tokens": [
         {
@@ -4975,7 +4990,7 @@
     ],
     "example": {
       "thai": "ไปสถานีรถไฟยังไง",
-      "transliteration": "pai sà-thǎ-ni rót fai yang ngai",
+      "transliteration": "pai sà-thǎa-nii rót fai yang ngai",
       "meaning": "How do I get to the train station?",
       "conversationId": "conv-pai-sathani-rot-fai-yang-ngai",
       "tokens": [
@@ -5035,7 +5050,7 @@
     ],
     "example": {
       "thai": "ฉันอยากไปสนามบิน",
-      "transliteration": "chǎn yàk pai sà-nǎm bin",
+      "transliteration": "chǎn yàak pai sà-nǎam bin",
       "meaning": "I want to go to the airport.",
       "conversationId": "conv-chan-yak-pai-sanam-bin",
       "tokens": [
@@ -5102,7 +5117,7 @@
     ],
     "example": {
       "thai": "ฉันทำงานที่โรงพยาบาล",
-      "transliteration": "chǎn tham ngan thî rong phá-ya ban",
+      "transliteration": "chǎn tham ngaan thîi rong-phá-yaa-baan",
       "meaning": "I work at a hospital.",
       "conversationId": "conv-chan-tham-ngan-thi-rong-phaya-ban",
       "tokens": [
@@ -5328,7 +5343,7 @@
     ],
     "example": {
       "thai": "ฉันอยู่กรุงเทพ",
-      "transliteration": "chǎn yù Krung-thêp",
+      "transliteration": "chǎn yùu Krung-thêp",
       "meaning": "I live in Bangkok.",
       "conversationId": "conv-chan-yu-krungthep",
       "tokens": [
@@ -5519,7 +5534,7 @@
     ],
     "example": {
       "thai": "ฉันชอบอาหารไทย",
-      "transliteration": "chǎn chôp a-hǎan thai",
+      "transliteration": "chǎn chôp aa-hǎan thai",
       "meaning": "I like Thai food.",
       "conversationId": "conv-chan-chop-ahaan-thai",
       "tokens": [
@@ -5597,7 +5612,7 @@
     ],
     "example": {
       "thai": "มาถึงแล้ว",
-      "transliteration": "ma thǔeng láeo",
+      "transliteration": "maa thǔeng láeo",
       "meaning": "I've arrived.",
       "conversationId": "conv-ma-thueng-laeo",
       "tokens": [
@@ -5620,8 +5635,8 @@
     "id": "yuu",
     "thai": "อยู่",
     "transliteration": "yùu",
-    "meaning": "stay; live; be located",
-    "note": "The long uu sound is central to this common verb.",
+    "meaning": "be located, live, stay, or mark an action in progress",
+    "note": "After a verb, อยู่ can show that an action is still in progress.",
     "difficulty": 2,
     "tags": ["verb", "age-6"],
     "syllables": [
@@ -5676,7 +5691,7 @@
     ],
     "example": {
       "thai": "กินที่นี่",
-      "transliteration": "kin thî nî",
+      "transliteration": "kin thîi nîi",
       "meaning": "For here. / Eating here.",
       "conversationId": "conv-kin-thi-ni",
       "tokens": [
@@ -5907,7 +5922,7 @@
     ],
     "example": {
       "thai": "ฉันเรียนภาษาไทย",
-      "transliteration": "chǎn rian pha-sǎ thai",
+      "transliteration": "chǎn rian phaa-sǎa thai",
       "meaning": "I study Thai.",
       "conversationId": "conv-chan-rian-phasa-thai",
       "tokens": [
@@ -5949,9 +5964,9 @@
       }
     ],
     "example": {
-      "thai": "ครูคนนี้สอนเข้าใจง่ายมาก",
-      "transliteration": "khruu khon níi sǒn khâo-jai ngâai mâak",
-      "meaning": "This teacher teaches so clearly.",
+      "thai": "ครูคนนี้สอนดีมาก เข้าใจง่าย",
+      "transliteration": "khruu khon níi sǒn dii mâak khâo-jai ngâai",
+      "meaning": "This teacher explains things really clearly.",
       "tokens": [
         {
           "text": "ครู",
@@ -5970,16 +5985,20 @@
           "wordId": "son"
         },
         {
+          "text": "ดี",
+          "wordId": "dii"
+        },
+        {
+          "text": "มาก",
+          "wordId": "mak"
+        },
+        {
           "text": "เข้าใจ",
           "wordId": "khao-jai"
         },
         {
           "text": "ง่าย",
           "wordId": "ngaai"
-        },
-        {
-          "text": "มาก",
-          "wordId": "mak"
         }
       ]
     }
@@ -6051,7 +6070,7 @@
     ],
     "example": {
       "thai": "คุณทำงานอะไร",
-      "transliteration": "khun tham ngan à-rai",
+      "transliteration": "khun tham ngaan à-rai",
       "meaning": "What do you do for work?",
       "conversationId": "conv-khun-tham-ngan-arai",
       "tokens": [
@@ -6142,7 +6161,7 @@
     ],
     "example": {
       "thai": "ขอดูก่อนนะ",
-      "transliteration": "khǒ du kòn ná",
+      "transliteration": "khǒ duu gòn ná",
       "meaning": "Just looking for now.",
       "conversationId": "conv-kho-du-kon-na",
       "tokens": [
@@ -6234,7 +6253,7 @@
     ],
     "example": {
       "thai": "ฉันยังพูดไทยไม่เก่ง",
-      "transliteration": "chǎn yang phût thai mâi kèng",
+      "transliteration": "chǎn yang phûut thai mâi kèng",
       "meaning": "I do not speak Thai well yet.",
       "conversationId": "conv-chan-yang-phut-thai-mai-keng",
       "tokens": [
@@ -6505,7 +6524,7 @@
     ],
     "example": {
       "thai": "ใช้เวลานานไหม",
-      "transliteration": "chái we-la nan mǎi",
+      "transliteration": "chái wee-laa naan mǎi",
       "meaning": "Does it take long?",
       "conversationId": "conv-chai-wela-naan-mai",
       "tokens": [
@@ -6548,7 +6567,7 @@
     ],
     "example": {
       "thai": "เอาอันนี้เลย",
-      "transliteration": "ao an ní loei",
+      "transliteration": "ao an níi loei",
       "meaning": "I'll take this one.",
       "conversationId": "conv-ao-an-ni-loei",
       "tokens": [
@@ -6587,7 +6606,7 @@
     ],
     "example": {
       "thai": "มีสีอื่นไหม",
-      "transliteration": "mi sǐ ùen mǎi",
+      "transliteration": "mii sǐi ùen mǎi",
       "meaning": "Do you have other colors?",
       "conversationId": "conv-mi-si-uen-mai",
       "tokens": [
@@ -6721,7 +6740,7 @@
     ],
     "example": {
       "thai": "เปิดกี่โมง",
-      "transliteration": "pòet kì mong",
+      "transliteration": "pòet kìi mong",
       "meaning": "What time do you open?",
       "conversationId": "conv-poet-ki-mong",
       "tokens": [
@@ -6760,7 +6779,7 @@
     ],
     "example": {
       "thai": "ปิดกี่โมง",
-      "transliteration": "pìt kì mong",
+      "transliteration": "pìt kìi mong",
       "meaning": "What time do you close?",
       "conversationId": "conv-pit-ki-mong",
       "tokens": [
@@ -6883,7 +6902,7 @@
     ],
     "example": {
       "thai": "เดินห้านาที",
-      "transliteration": "doen hâ na-thi",
+      "transliteration": "doen hâa naa-thii",
       "meaning": "Walk five minutes.",
       "conversationId": "conv-doen-ha-nathi",
       "tokens": [
@@ -6982,7 +7001,7 @@
     ],
     "example": {
       "thai": "เชิญเข้ามา",
-      "transliteration": "choen khâo ma",
+      "transliteration": "choen khâo maa",
       "meaning": "Please come in.",
       "conversationId": "conv-choen-khao-ma",
       "tokens": [
@@ -7021,7 +7040,7 @@
     ],
     "example": {
       "thai": "รถไฟออกกี่โมง",
-      "transliteration": "rót fai òk kì mong",
+      "transliteration": "rót fai òk kìi mong",
       "meaning": "What time does the train leave?",
       "conversationId": "conv-rot-fai-ok-ki-mong",
       "tokens": [
@@ -7064,7 +7083,7 @@
     ],
     "example": {
       "thai": "ใส่ถุงกลับบ้าน",
-      "transliteration": "sài thǔng klàp bân",
+      "transliteration": "sài thǔng klàp bâan",
       "meaning": "To go. / Takeaway.",
       "conversationId": "conv-sai-thung-klap-baan",
       "tokens": [
@@ -7203,7 +7222,7 @@
     ],
     "example": {
       "thai": "ฉันชอบอาหารไทย",
-      "transliteration": "chǎn chôp a-hǎan thai",
+      "transliteration": "chǎn chôp aa-hǎan thai",
       "meaning": "I like Thai food.",
       "conversationId": "conv-chan-chop-ahaan-thai",
       "tokens": [
@@ -7297,7 +7316,7 @@
     ],
     "example": {
       "thai": "อันนี้แปลว่าอะไร",
-      "transliteration": "an ní plae wâ à-rai",
+      "transliteration": "an níi plae wâa à-rai",
       "meaning": "What does this mean?",
       "conversationId": "conv-an-ni-plae-wa-arai",
       "tokens": [
@@ -7645,8 +7664,8 @@
     ],
     "example": {
       "thai": "ฉันอยากไปหาหมอ",
-      "transliteration": "chǎn yàk pai hǎ mǒ",
-      "meaning": "I need to see a doctor.",
+      "transliteration": "chǎn yàak pai hǎa mǒ",
+      "meaning": "I'd like to see a doctor.",
       "conversationId": "conv-yak-pai-ha-mo",
       "tokens": [
         {
@@ -7732,7 +7751,7 @@
     ],
     "example": {
       "thai": "ขอบคุณที่ช่วย",
-      "transliteration": "khòp khun thî chûai",
+      "transliteration": "khòp khun thîi chûai",
       "meaning": "Thank you for helping.",
       "conversationId": "conv-khop-khun-thi-chuai",
       "tokens": [
@@ -7771,7 +7790,7 @@
     ],
     "example": {
       "thai": "รอสักครู่",
-      "transliteration": "ro sàk khrû",
+      "transliteration": "ro sàk khrûu",
       "meaning": "Please wait a moment.",
       "conversationId": "conv-ro-sak-khru",
       "tokens": [
@@ -7806,7 +7825,7 @@
     ],
     "example": {
       "thai": "ฝันดีนะ",
-      "transliteration": "fǎn di ná",
+      "transliteration": "fǎn dii ná",
       "meaning": "Good night. / Sweet dreams.",
       "conversationId": "conv-fan-di-na",
       "tokens": [
@@ -8090,7 +8109,7 @@
     ],
     "example": {
       "thai": "มีไซส์ใหญ่กว่านี้ไหม",
-      "transliteration": "mi sái yài kwà ní mǎi",
+      "transliteration": "mii sái yài gwàa níi mǎi",
       "meaning": "Do you have a bigger size?",
       "conversationId": "conv-mi-sais-yai-kwa-ni-mai",
       "tokens": [
@@ -8345,7 +8364,7 @@
     ],
     "example": {
       "thai": "หนังสือเล่มนี้เก่ามากแล้ว",
-      "transliteration": "nǎng-sǔe lêm níi kào mâak láeo",
+      "transliteration": "nǎng-sǔe lêm níi gào mâak láeo",
       "meaning": "This book is really old already.",
       "tokens": [
         {
@@ -8395,7 +8414,7 @@
     ],
     "example": {
       "thai": "วันนี้ร้อนมาก",
-      "transliteration": "wan ní rón mâk",
+      "transliteration": "wan níi rón mâak",
       "meaning": "It's really hot today.",
       "conversationId": "conv-wan-ni-ron-mak",
       "tokens": [
@@ -8590,9 +8609,9 @@
       }
     ],
     "example": {
-      "thai": "ยินดีมาก",
-      "transliteration": "yin di mâk",
-      "meaning": "My pleasure.",
+      "thai": "ยินดีมากเลยค่ะ",
+      "transliteration": "yin dii mâak loei khâ",
+      "meaning": "My pleasure. (female speaker)",
       "conversationId": "conv-yin-di-mak",
       "tokens": [
         {
@@ -8602,6 +8621,14 @@
         {
           "text": "มาก",
           "wordId": "mak"
+        },
+        {
+          "text": "เลย",
+          "wordId": "loei"
+        },
+        {
+          "text": "ค่ะ",
+          "wordId": "kha"
         }
       ]
     }
@@ -8627,7 +8654,7 @@
     ],
     "example": {
       "thai": "หวานน้อย",
-      "transliteration": "wǎn nói",
+      "transliteration": "wǎan nói",
       "meaning": "Less sweet.",
       "conversationId": "conv-waan-noi",
       "tokens": [
@@ -8859,7 +8886,7 @@
     ],
     "example": {
       "thai": "วันนี้ว่างไหม",
-      "transliteration": "wan ní wâng mǎi",
+      "transliteration": "wan níi wâang mǎi",
       "meaning": "Are you free today?",
       "conversationId": "conv-wan-ni-wang-mai",
       "tokens": [
@@ -9067,7 +9094,7 @@
   {
     "id": "nguang",
     "thai": "ง่วง",
-    "transliteration": "ngûaang",
+    "transliteration": "ngûang",
     "meaning": "sleepy",
     "note": "The final ง gives the ng ending.",
     "difficulty": 3,
@@ -9075,7 +9102,7 @@
     "syllables": [
       {
         "thai": "ง่วง",
-        "roman": "ngûaang",
+        "roman": "ngûang",
         "tone": "falling",
         "consonantClass": "low",
         "ending": "live",
@@ -9121,7 +9148,7 @@
     ],
     "example": {
       "thai": "เด็กคนนี้กล้ามาก ไม่กลัวเลย",
-      "transliteration": "dèk khon níi klâa mâak mâi klua loei",
+      "transliteration": "dèk khon níi glâa mâak mâi klua loei",
       "meaning": "This kid is so brave, not scared at all.",
       "tokens": [
         {
@@ -9330,7 +9357,7 @@
     ],
     "example": {
       "thai": "มีสีอื่นไหม",
-      "transliteration": "mi sǐ ùen mǎi",
+      "transliteration": "mii sǐi ùen mǎi",
       "meaning": "Do you have other colors?",
       "conversationId": "conv-mi-si-uen-mai",
       "tokens": [
@@ -9417,7 +9444,7 @@
     "thai": "น้ำ",
     "transliteration": "náam",
     "meaning": "water",
-    "note": "A long aa vowel plus final ม makes this common word.",
+    "note": "น้ำ has a high tone. The vowel is often longer on its own than in compounds.",
     "difficulty": 1,
     "tags": ["food", "drink", "age-6"],
     "syllables": [
@@ -9481,7 +9508,7 @@
     ],
     "example": {
       "thai": "กินข้าวเย็นหรือยัง",
-      "transliteration": "kin khâao yen rǔe yang",
+      "transliteration": "kin khâo yen rǔe yang",
       "meaning": "Have you had dinner yet?",
       "tokens": [
         {
@@ -9535,7 +9562,7 @@
     ],
     "example": {
       "thai": "อาหารอร่อย",
-      "transliteration": "a-hǎan à-ròi",
+      "transliteration": "aa-hǎan à-ròi",
       "meaning": "The food is delicious.",
       "conversationId": "conv-ahaan-aroi",
       "tokens": [
@@ -9626,7 +9653,7 @@
     ],
     "example": {
       "thai": "ตอนเช้าชอบดื่มกาแฟเย็น",
-      "transliteration": "ton cháo chôp dùem kaa-fae yen",
+      "transliteration": "ton cháo chôp dùem gaa-fae yen",
       "meaning": "In the morning I like drinking iced coffee.",
       "tokens": [
         {
@@ -9974,8 +10001,8 @@
     "id": "neua",
     "thai": "เนื้อ",
     "transliteration": "núea",
-    "meaning": "meat",
-    "note": "The vowel pattern gives the uea sound.",
+    "meaning": "meat, especially beef",
+    "note": "เนื้อสัตว์ means meat in general. In a food order, เนื้อ on its own often means beef.",
     "difficulty": 2,
     "tags": ["food"],
     "syllables": [
@@ -9990,8 +10017,8 @@
       }
     ],
     "example": {
-      "thai": "ฉันไม่กินเนื้อ",
-      "transliteration": "chǎn mâi kin núea",
+      "thai": "ฉันไม่กินเนื้อสัตว์",
+      "transliteration": "chǎn mâi kin núea sàt",
       "meaning": "I do not eat meat.",
       "conversationId": "conv-chan-mai-kin-nuea",
       "tokens": [
@@ -10010,6 +10037,9 @@
         {
           "text": "เนื้อ",
           "wordId": "neua"
+        },
+        {
+          "text": "สัตว์"
         }
       ]
     }
@@ -10034,7 +10064,7 @@
     ],
     "example": {
       "thai": "ขอข้าวผัดหมูจานหนึ่งครับ",
-      "transliteration": "khǒ khâao phàt mǔu jaan nùeng khráp",
+      "transliteration": "khǒ khâo phàt mǔu jaan nùeng khráp",
       "meaning": "One plate of pork fried rice, please.",
       "tokens": [
         {
@@ -10134,7 +10164,7 @@
     ],
     "example": {
       "thai": "ขอข้าวผัดไก่จานหนึ่ง",
-      "transliteration": "khǒ khâo phàt kài jan nùeng",
+      "transliteration": "khǒ khâo phàt gài jaan nùeng",
       "meaning": "One plate of chicken fried rice, please.",
       "conversationId": "conv-kho-khao-phat-kai",
       "tokens": [
@@ -10340,7 +10370,7 @@
     ],
     "example": {
       "thai": "ซื้อกล้วยมาหวีหนึ่ง",
-      "transliteration": "súe klûai maa wǐi nùeng",
+      "transliteration": "súe glûai maa wǐi nùeng",
       "meaning": "I bought a bunch of bananas.",
       "tokens": [
         {
@@ -10394,7 +10424,7 @@
     ],
     "example": {
       "thai": "ข้าวเหนียวมะม่วงอร่อยที่สุด",
-      "transliteration": "khâao nǐao má-mûang à-ròi thîi sùt",
+      "transliteration": "khâo nǐao má-mûang à-ròi thîi sùt",
       "meaning": "Mango sticky rice is the best.",
       "tokens": [
         {
@@ -10586,15 +10616,15 @@
   {
     "id": "namtaan",
     "thai": "น้ำตาล",
-    "transliteration": "náam-taan",
+    "transliteration": "nám-taan",
     "meaning": "sugar",
-    "note": "Read it as water plus long taa-n ending.",
+    "note": "Read น้ำตาล in two syllables. The final ล in ตาล sounds like n.",
     "difficulty": 2,
     "tags": ["food"],
     "syllables": [
       {
         "thai": "น้ำ",
-        "roman": "náam",
+        "roman": "nám",
         "tone": "high",
         "consonantClass": "low",
         "ending": "live",
@@ -10612,7 +10642,7 @@
     ],
     "example": {
       "thai": "ไม่ใส่น้ำตาล",
-      "transliteration": "mâi sài nám-tan",
+      "transliteration": "mâi sài nám-taan",
       "meaning": "No sugar.",
       "conversationId": "conv-mai-sai-namtaan",
       "tokens": [
@@ -10651,7 +10681,7 @@
     ],
     "example": {
       "thai": "ซุปจืดไป เติมเกลืออีกนิดนะ",
-      "transliteration": "súp jùet pai toem kluea ìik nít ná",
+      "transliteration": "súp jùet pai toem gluea ìik nít ná",
       "meaning": "The soup is too bland, add a bit more salt.",
       "tokens": [
         {
@@ -11123,7 +11153,7 @@
     ],
     "example": {
       "thai": "ช่วยยกเก้าอี้มาอีกตัวหน่อย",
-      "transliteration": "chûai yók kâo-îi maa ìik tua nòi",
+      "transliteration": "chûai yók gâo-îi maa ìik tua nòi",
       "meaning": "Could you bring over one more chair?",
       "tokens": [
         {
@@ -11159,7 +11189,7 @@
   {
     "id": "tiang",
     "thai": "เตียง",
-    "transliteration": "tiiang",
+    "transliteration": "tiang",
     "meaning": "bed",
     "note": "The final ง provides the nasal ending.",
     "difficulty": 2,
@@ -11167,7 +11197,7 @@
     "syllables": [
       {
         "thai": "เตียง",
-        "roman": "tiiang",
+        "roman": "tiang",
         "tone": "mid",
         "consonantClass": "mid",
         "ending": "live",
@@ -11617,7 +11647,7 @@
   {
     "id": "seua",
     "thai": "เสื้อ",
-    "transliteration": "sêua",
+    "transliteration": "sûea",
     "meaning": "shirt",
     "note": "The vowel pattern creates the uea sound.",
     "difficulty": 1,
@@ -11625,7 +11655,7 @@
     "syllables": [
       {
         "thai": "เสื้อ",
-        "roman": "sêua",
+        "roman": "sûea",
         "tone": "falling",
         "consonantClass": "high",
         "ending": "live",
@@ -11668,7 +11698,7 @@
   {
     "id": "kangkeng",
     "thai": "กางเกง",
-    "transliteration": "gaang-geng",
+    "transliteration": "gaang-geeng",
     "meaning": "pants",
     "note": "Read it as two chunks with final ง.",
     "difficulty": 2,
@@ -11684,7 +11714,7 @@
       },
       {
         "thai": "เกง",
-        "roman": "geng",
+        "roman": "geeng",
         "tone": "mid",
         "consonantClass": "mid",
         "ending": "live",
@@ -11693,7 +11723,7 @@
     ],
     "example": {
       "thai": "กางเกงตัวนี้ยาวไปหน่อย",
-      "transliteration": "kaang-keeng tua níi yaao pai nòi",
+      "transliteration": "gaang-geeng tua níi yaao pai nòi",
       "meaning": "These pants are a bit too long.",
       "tokens": [
         {
@@ -11911,7 +11941,7 @@
     ],
     "example": {
       "thai": "ขอยืมปากกาด้ามหนึ่งหน่อย",
-      "transliteration": "khǒ yuem pàak-kaa dâam nùeng nòi",
+      "transliteration": "khǒ yuem pàak-gaa dâam nùeng nòi",
       "meaning": "Can I borrow a pen for a second?",
       "tokens": [
         {
@@ -11938,7 +11968,7 @@
   {
     "id": "dinsor",
     "thai": "ดินสอ",
-    "transliteration": "din-sǎw",
+    "transliteration": "din-sǒ",
     "meaning": "pencil",
     "note": "Read it in two chunks, ending with an open aw sound.",
     "difficulty": 2,
@@ -11954,7 +11984,7 @@
       },
       {
         "thai": "สอ",
-        "roman": "sǎw",
+        "roman": "sǒ",
         "tone": "rising",
         "consonantClass": "high",
         "ending": "live",
@@ -12089,7 +12119,7 @@
     ],
     "example": {
       "thai": "คอมพิวเตอร์เครื่องนี้ช้ามาก",
-      "transliteration": "khom-phiu-tôe khrûeang níi cháa mâak",
+      "transliteration": "khom-phiu-toe khrûeang níi cháa mâak",
       "meaning": "This computer is really slow.",
       "tokens": [
         {
@@ -12425,7 +12455,7 @@
         },
         {
           "text": "ตา",
-          "wordId": "taa-grandpa"
+          "wordId": "taa-eye"
         },
         {
           "text": "แสบ"
@@ -12668,7 +12698,7 @@
     ],
     "example": {
       "thai": "ล้างมือก่อนกินข้าวนะ",
-      "transliteration": "láang mue kòn kin khâao ná",
+      "transliteration": "láang mue kòn kin khâo ná",
       "meaning": "Wash your hands before eating.",
       "tokens": [
         {
@@ -12970,7 +13000,7 @@
     ],
     "example": {
       "thai": "ขอกาแฟเย็นแก้วหนึ่ง",
-      "transliteration": "khǒ ka-fae yen kâeo nùeng",
+      "transliteration": "khǒ gaa-fae yen kâeo nùeng",
       "meaning": "One iced coffee, please.",
       "conversationId": "conv-kho-kaafae-yen",
       "tokens": [
@@ -13017,7 +13047,7 @@
     ],
     "example": {
       "thai": "ขอกาแฟเย็นสองแก้วครับ",
-      "transliteration": "khǒ kaa-fae yen sǒng kâeo khráp",
+      "transliteration": "khǒ gaa-fae yen sǒng kâeo khráp",
       "meaning": "Two iced coffees, please.",
       "tokens": [
         {
@@ -13114,7 +13144,7 @@
     ],
     "example": {
       "thai": "โต๊ะนี้มีเก้าอี้สี่ตัว",
-      "transliteration": "tó níi mii kâo-îi sìi tua",
+      "transliteration": "tó níi mii gâo-îi sìi tua",
       "meaning": "This table has four chairs.",
       "tokens": [
         {
@@ -13165,7 +13195,7 @@
     ],
     "example": {
       "thai": "เดินห้านาที",
-      "transliteration": "doen hâ na-thi",
+      "transliteration": "doen hâa naa-thii",
       "meaning": "Walk five minutes.",
       "conversationId": "conv-doen-ha-nathi",
       "tokens": [
@@ -13356,7 +13386,7 @@
     ],
     "example": {
       "thai": "การประชุมเริ่มเก้าโมง",
-      "transliteration": "kan prà-chum rôem kâo mong",
+      "transliteration": "kaan prà-chum rôem gâo mong",
       "meaning": "The meeting starts at nine.",
       "conversationId": "conv-kan-prachum-roem-kao-mong",
       "tokens": [
@@ -13401,7 +13431,7 @@
     ],
     "example": {
       "thai": "รอสิบนาที",
-      "transliteration": "ro sìp na-thi",
+      "transliteration": "ro sìp naa-thii",
       "meaning": "Wait ten minutes.",
       "conversationId": "conv-ro-sip-nathi",
       "tokens": [
@@ -13779,7 +13809,7 @@
     "id": "chai-ngaan",
     "thai": "ใช้งาน",
     "transliteration": "chái-ngaan",
-    "meaning": "in use",
+    "meaning": "use or operate",
     "note": "Read it as ใช้ plus งาน.",
     "difficulty": 3,
     "tags": ["sign"],
@@ -13833,7 +13863,7 @@
     "id": "jong",
     "thai": "จอง",
     "transliteration": "jong",
-    "meaning": "reserved; booked",
+    "meaning": "reserve or book",
     "note": "The final ง gives the ng ending.",
     "difficulty": 2,
     "tags": ["verb", "sign"],
@@ -14084,7 +14114,7 @@
   {
     "id": "lift",
     "thai": "ลิฟต์",
-    "transliteration": "líft",
+    "transliteration": "líp",
     "meaning": "elevator",
     "note": "A short borrowed word often seen on signs.",
     "difficulty": 2,
@@ -14092,7 +14122,7 @@
     "syllables": [
       {
         "thai": "ลิฟต์",
-        "roman": "líft",
+        "roman": "líp",
         "tone": "high",
         "consonantClass": "low",
         "ending": "dead",
@@ -14198,7 +14228,7 @@
     "id": "lot-raakhaa",
     "thai": "ลดราคา",
     "transliteration": "lót raa-khaa",
-    "meaning": "discount",
+    "meaning": "reduce the price, go on sale",
     "note": "A common sale sign phrase read in three chunks.",
     "difficulty": 2,
     "tags": ["sign", "money", "shopping"],
@@ -14459,7 +14489,7 @@
     ],
     "example": {
       "thai": "ขอดูเมนูได้ไหม",
-      "transliteration": "khǒ du me-nu dâi mǎi",
+      "transliteration": "khǒ duu mee-nuu dâi mǎi",
       "meaning": "Can I see the menu?",
       "conversationId": "conv-kho-du-menu-dai-mai",
       "tokens": [
@@ -14542,7 +14572,7 @@
   {
     "id": "thi-jot-rot",
     "thai": "ที่จอดรถ",
-    "transliteration": "thîi jot ròt",
+    "transliteration": "thîi jòt rót",
     "meaning": "parking",
     "note": "Read it as ที่ plus จอดรถ.",
     "difficulty": 3,
@@ -14558,18 +14588,18 @@
         "toneMark": "ek"
       },
       {
-        "thai": "จอ",
-        "roman": "jot",
-        "tone": "mid",
+        "thai": "จอด",
+        "roman": "jòt",
+        "tone": "low",
         "consonantClass": "mid",
-        "ending": "live",
+        "ending": "dead",
         "vowelLength": "long"
       },
       {
-        "thai": "ดรถ",
-        "roman": "ròt",
-        "tone": "low",
-        "consonantClass": "mid",
+        "thai": "รถ",
+        "roman": "rót",
+        "tone": "high",
+        "consonantClass": "low",
         "ending": "dead",
         "vowelLength": "short"
       }
@@ -14683,7 +14713,7 @@
     ],
     "example": {
       "thai": "มีไซส์ใหญ่กว่านี้ไหม",
-      "transliteration": "mi sái yài kwà ní mǎi",
+      "transliteration": "mii sái yài gwàa níi mǎi",
       "meaning": "Do you have a bigger size?",
       "conversationId": "conv-mi-sais-yai-kwa-ni-mai",
       "tokens": [
@@ -14735,7 +14765,7 @@
     ],
     "example": {
       "thai": "ขอดูก่อนนะ",
-      "transliteration": "khǒ du kòn ná",
+      "transliteration": "khǒ duu gòn ná",
       "meaning": "Just looking for now.",
       "conversationId": "conv-kho-du-kon-na",
       "tokens": [
@@ -14879,7 +14909,7 @@
     ],
     "example": {
       "thai": "ขอกาแฟเย็นแก้วหนึ่ง",
-      "transliteration": "khǒ ka-fae yen kâeo nùeng",
+      "transliteration": "khǒ gaa-fae yen kâeo nùeng",
       "meaning": "One iced coffee, please.",
       "conversationId": "conv-kho-kaafae-yen",
       "tokens": [
@@ -14927,7 +14957,7 @@
     ],
     "example": {
       "thai": "มันใกล้ไหม",
-      "transliteration": "man klâi mǎi",
+      "transliteration": "man glâi mǎi",
       "meaning": "Is it near?",
       "conversationId": "conv-man-klai-mai",
       "tokens": [
@@ -15005,7 +15035,7 @@
     ],
     "example": {
       "thai": "นี่คือเพื่อนของฉัน",
-      "transliteration": "nî khue phûean khǒng chǎn",
+      "transliteration": "nîi khue phûean khǒng chǎn",
       "meaning": "This is my friend.",
       "conversationId": "conv-ni-khue-phuean-khong-chan",
       "tokens": [
@@ -15244,7 +15274,7 @@
     ],
     "example": {
       "thai": "คุณมาจากไหน",
-      "transliteration": "khun ma jàk nǎi",
+      "transliteration": "khun maa jàak nǎi",
       "meaning": "Where are you from?",
       "conversationId": "conv-khun-ma-chak-nai",
       "tokens": [
@@ -15287,7 +15317,7 @@
     ],
     "example": {
       "thai": "บังเอิญเจอะเพื่อนเก่าที่ตลาด",
-      "transliteration": "bang-oen jòe phûean kào thîi tà-làat",
+      "transliteration": "bang-oen jòe phûean gào thîi tà-làat",
       "meaning": "I happened to run into an old friend at the market.",
       "tokens": [
         {
@@ -15537,7 +15567,7 @@
     ],
     "example": {
       "thai": "ใส่ผ้าไว้ในตะกร้าใบนี้",
-      "transliteration": "sài phâa wái nai tà-krâa bai níi",
+      "transliteration": "sài phâa wái nai tà-grâa bai níi",
       "meaning": "Put the clothes in this basket.",
       "tokens": [
         {
@@ -15573,7 +15603,7 @@
     "id": "tit",
     "thai": "ติด",
     "transliteration": "tìt",
-    "meaning": "stick; be attached",
+    "meaning": "stick, be attached or be stuck",
     "note": "The final ด is heard as a t stop.",
     "difficulty": 1,
     "tags": ["verb", "age-7"],
@@ -15589,7 +15619,7 @@
     ],
     "example": {
       "thai": "รถติดมาก",
-      "transliteration": "rót tìt mâk",
+      "transliteration": "rót tìt mâak",
       "meaning": "The traffic is really bad.",
       "conversationId": "conv-rot-tit-mak",
       "tokens": [
@@ -15683,7 +15713,7 @@
     ],
     "example": {
       "thai": "มาถึงแล้ว",
-      "transliteration": "ma thǔeng láeo",
+      "transliteration": "maa thǔeng láeo",
       "meaning": "I've arrived.",
       "conversationId": "conv-ma-thueng-laeo",
       "tokens": [
@@ -15936,7 +15966,7 @@
     ],
     "example": {
       "thai": "นาฬิกาเรือนนี้สวยมาก",
-      "transliteration": "naa-lí-kaa ruean níi sǔai mâak",
+      "transliteration": "naa-lí-gaa ruean níi sǔai mâak",
       "meaning": "This watch is very pretty.",
       "tokens": [
         {
@@ -15982,7 +16012,7 @@
     ],
     "example": {
       "thai": "มีไซส์ใหญ่กว่านี้ไหม",
-      "transliteration": "mi sái yài kwà ní mǎi",
+      "transliteration": "mii sái yài gwàa níi mǎi",
       "meaning": "Do you have a bigger size?",
       "conversationId": "conv-mi-sais-yai-kwa-ni-mai",
       "tokens": [
@@ -16403,7 +16433,7 @@
     ],
     "example": {
       "thai": "หลังเลิกงานไปกินข้าวกันนะ",
-      "transliteration": "lǎng lôek ngaan pai kin khâao kan ná",
+      "transliteration": "lǎng lôek ngaan pai kin khâo kan ná",
       "meaning": "Let's go eat after work.",
       "tokens": [
         {
@@ -16491,7 +16521,7 @@
     ],
     "example": {
       "thai": "มีสีอื่นไหม",
-      "transliteration": "mi sǐ ùen mǎi",
+      "transliteration": "mii sǐi ùen mǎi",
       "meaning": "Do you have other colors?",
       "conversationId": "conv-mi-si-uen-mai",
       "tokens": [
@@ -16684,7 +16714,7 @@
     ],
     "example": {
       "thai": "ปิดกี่โมง",
-      "transliteration": "pìt kì mong",
+      "transliteration": "pìt kìi mong",
       "meaning": "What time do you close?",
       "conversationId": "conv-pit-ki-mong",
       "tokens": [
@@ -16874,7 +16904,7 @@
     ],
     "example": {
       "thai": "ช่วยพูดอีกครั้งได้ไหม",
-      "transliteration": "chûai phût ìk khráng dâi mǎi",
+      "transliteration": "chûai phûut ìik khráng dâi mǎi",
       "meaning": "Can you say it again?",
       "conversationId": "conv-chuai-phut-ik-khrang-dai-mai",
       "tokens": [
@@ -17133,7 +17163,7 @@
     ],
     "example": {
       "thai": "ช่วงนี้เป็นอย่างไรบ้าง",
-      "transliteration": "chûang ní pen yàng rai bâng",
+      "transliteration": "chûang níi pen yàang rai bâang",
       "meaning": "How have you been lately?",
       "conversationId": "conv-chuang-ni-pen-yang-rai-bang",
       "tokens": [
@@ -17691,7 +17721,7 @@
     ],
     "example": {
       "thai": "กาแฟแก้วนี้เท่าไร",
-      "transliteration": "kaa-fae kâeo níi thâo rai",
+      "transliteration": "gaa-fae kâeo níi thâo rai",
       "meaning": "How much is this cup of coffee?",
       "tokens": [
         {
@@ -18051,7 +18081,7 @@
     ],
     "example": {
       "thai": "ฉันเรียนภาษาไทย",
-      "transliteration": "chǎn rian pha-sǎ thai",
+      "transliteration": "chǎn rian phaa-sǎa thai",
       "meaning": "I study Thai.",
       "conversationId": "conv-chan-rian-phasa-thai",
       "tokens": [
@@ -18205,36 +18235,31 @@
       }
     ],
     "example": {
-      "thai": "ร้านนี้ขายดีจนรวยเลย",
-      "transliteration": "ráan níi khǎai dii jon ruai loei",
-      "meaning": "This shop sells so well they got rich.",
+      "thai": "เขารวยจากการขายที่ดิน",
+      "transliteration": "khǎo ruai jàak kaan khǎai thîi din",
+      "meaning": "He got rich selling land.",
       "tokens": [
         {
-          "text": "ร้าน",
-          "wordId": "raan"
-        },
-        {
-          "text": "นี้",
-          "wordId": "nii-this"
-        },
-        {
-          "text": "ขาย",
-          "wordId": "khaai"
-        },
-        {
-          "text": "ดี",
-          "wordId": "dii"
-        },
-        {
-          "text": "จน"
+          "text": "เขา",
+          "wordId": "khao-pronoun"
         },
         {
           "text": "รวย",
           "wordId": "ruai"
         },
         {
-          "text": "เลย",
-          "wordId": "loei"
+          "text": "จาก",
+          "wordId": "jaak-from"
+        },
+        {
+          "text": "การ"
+        },
+        {
+          "text": "ขาย",
+          "wordId": "khaai"
+        },
+        {
+          "text": "ที่ดิน"
         }
       ]
     }
@@ -18872,7 +18897,7 @@
     ],
     "example": {
       "thai": "หวานน้อย",
-      "transliteration": "wǎn nói",
+      "transliteration": "wǎan nói",
       "meaning": "Less sweet.",
       "conversationId": "conv-waan-noi",
       "tokens": [
@@ -20878,10 +20903,14 @@
       }
     ],
     "example": {
-      "thai": "ในหนังสือมีรูปภาพสวยมาก",
-      "transliteration": "nai nǎng sǔe mii rûup phâap sǔai mâak",
-      "meaning": "The book has really pretty pictures.",
+      "thai": "รูปภาพในหนังสือเล่มนี้สวยมาก",
+      "transliteration": "rûup phâap nai nǎng sǔe lêm níi sǔai mâak",
+      "meaning": "The pictures in this book are beautiful.",
       "tokens": [
+        {
+          "text": "รูปภาพ",
+          "wordId": "ruup-phaap"
+        },
         {
           "text": "ใน",
           "wordId": "nai"
@@ -20891,12 +20920,11 @@
           "wordId": "thanung-sue"
         },
         {
-          "text": "มี",
-          "wordId": "mii"
+          "text": "เล่ม"
         },
         {
-          "text": "รูปภาพ",
-          "wordId": "ruup-phaap"
+          "text": "นี้",
+          "wordId": "nii-this"
         },
         {
           "text": "สวย",
@@ -21365,7 +21393,7 @@
     ],
     "example": {
       "thai": "ช่วงนี้เป็นอย่างไรบ้าง",
-      "transliteration": "chûang ní pen yàng rai bâng",
+      "transliteration": "chûang níi pen yàang rai bâang",
       "meaning": "How have you been lately?",
       "conversationId": "conv-chuang-ni-pen-yang-rai-bang",
       "tokens": [
@@ -21618,7 +21646,7 @@
   {
     "id": "klaa-haan",
     "thai": "กล้าหาญ",
-    "transliteration": "klâa hǎan",
+    "transliteration": "glâa hǎan",
     "meaning": "brave; courageous",
     "note": "",
     "difficulty": 4,
@@ -21626,7 +21654,7 @@
     "syllables": [
       {
         "thai": "กล้า",
-        "roman": "klâa",
+        "roman": "glâa",
         "tone": "falling",
         "consonantClass": "mid",
         "ending": "live",
@@ -21644,7 +21672,7 @@
     ],
     "example": {
       "thai": "เด็กคนนั้นกล้าหาญมาก",
-      "transliteration": "dèk khon nán klâa hǎan mâak",
+      "transliteration": "dèk khon nán glâa hǎan mâak",
       "meaning": "That child is very brave.",
       "tokens": [
         {
@@ -22154,33 +22182,33 @@
       }
     ],
     "example": {
-      "thai": "ตอนนี้ชีวิตมีความสุขดี",
-      "transliteration": "ton níi chii wít mii khwaam sùk dii",
-      "meaning": "Life is happy right now.",
+      "thai": "ช่วงนี้ชีวิตดีขึ้นมาก",
+      "transliteration": "chûang níi chii wít dii khûen mâak",
+      "meaning": "Life has gotten much better lately.",
       "tokens": [
         {
-          "text": "ตอนนี้",
-          "wordId": "ton-nii"
+          "text": "ช่วง",
+          "wordId": "chuang"
+        },
+        {
+          "text": "นี้",
+          "wordId": "nii-this"
         },
         {
           "text": "ชีวิต",
           "wordId": "chiiwit"
         },
         {
-          "text": "มี",
-          "wordId": "mii"
-        },
-        {
-          "text": "ความ",
-          "wordId": "khwaam"
-        },
-        {
-          "text": "สุข",
-          "wordId": "suk"
-        },
-        {
           "text": "ดี",
           "wordId": "dii"
+        },
+        {
+          "text": "ขึ้น",
+          "wordId": "khuen-verb"
+        },
+        {
+          "text": "มาก",
+          "wordId": "mak"
         }
       ]
     }
@@ -22372,7 +22400,7 @@
     ],
     "example": {
       "thai": "บ้านหลังเก่าเริ่มทรุดโทรมแล้ว",
-      "transliteration": "bâan lǎng kào rôem sút soom láeo",
+      "transliteration": "bâan lǎng gào rôem sút soom láeo",
       "meaning": "The old house is starting to get dilapidated.",
       "tokens": [
         {
@@ -22781,7 +22809,7 @@
     ],
     "example": {
       "thai": "เมื่อกี้บังเอิญเจอเพื่อนเก่า",
-      "transliteration": "mûea kîi bang oen joe phûean kào",
+      "transliteration": "mûea kîi bang oen joe phûean gào",
       "meaning": "I just ran into an old friend by chance.",
       "tokens": [
         {
@@ -23378,7 +23406,7 @@
     ],
     "example": {
       "thai": "ขอข้าวมันไก่พิเศษจานหนึ่งค่ะ",
-      "transliteration": "khǒo khâao man kài phí sèet jaan nùeng khâ",
+      "transliteration": "khǒo khâo man kài phí sèet jaan nùeng khâ",
       "meaning": "One extra-large plate of chicken rice, please.",
       "tokens": [
         {
@@ -24621,7 +24649,7 @@
     ],
     "example": {
       "thai": "เมื่อวานอากาศร้อน",
-      "transliteration": "mûea wan aa-kàat rón",
+      "transliteration": "mûea waan aa-kàat rón",
       "meaning": "Yesterday was hot.",
       "conversationId": "conv-muea-wan-akhat-ron",
       "tokens": [
@@ -25509,7 +25537,7 @@
     ],
     "example": {
       "thai": "เกรงใจจนไม่กล้าปฏิเสธเลย",
-      "transliteration": "kreng jai jon mâi klâa pà tì sèet loei",
+      "transliteration": "kreng jai jon mâi glâa pà tì sèet loei",
       "meaning": "I felt too awkward to refuse.",
       "tokens": [
         {
@@ -25858,7 +25886,7 @@
     ],
     "example": {
       "thai": "เราต้องกล้าเผชิญกับปัญหา",
-      "transliteration": "rao tông klâa phà choen kàp pan hǎa",
+      "transliteration": "rao tông glâa phà choen kàp pan hǎa",
       "meaning": "We must be brave enough to face the problem.",
       "tokens": [
         {
@@ -26972,7 +27000,7 @@
     ],
     "example": {
       "thai": "รอสักครู่",
-      "transliteration": "ro sàk khrû",
+      "transliteration": "ro sàk khrûu",
       "meaning": "Please wait a moment.",
       "conversationId": "conv-ro-sak-khru",
       "tokens": [
@@ -27831,7 +27859,7 @@
     ],
     "example": {
       "thai": "เย็นนี้จะไปกินข้าวข้างนอก",
-      "transliteration": "yen níi jà pai kin khâao khâang nôok",
+      "transliteration": "yen níi jà pai kin khâo khâang nôok",
       "meaning": "I'm going to eat out this evening.",
       "tokens": [
         {
@@ -27964,7 +27992,7 @@
     ],
     "example": {
       "thai": "เอาอันนี้เลย",
-      "transliteration": "ao an ní loei",
+      "transliteration": "ao an níi loei",
       "meaning": "I'll take this one.",
       "conversationId": "conv-ao-an-ni-loei",
       "tokens": [
@@ -28150,7 +28178,7 @@
     ],
     "example": {
       "thai": "กินที่นี่",
-      "transliteration": "kin thî nî",
+      "transliteration": "kin thîi nîi",
       "meaning": "For here. / Eating here.",
       "conversationId": "conv-kin-thi-ni",
       "tokens": [
@@ -28294,7 +28322,7 @@
     "example": {
       "thai": "เราคิดเหมือนกันเลย",
       "transliteration": "rao khít mǔean kan loei",
-      "meaning": "I think the exact same thing!",
+      "meaning": "We think alike!",
       "tokens": [
         {
           "text": "เรา",
@@ -28880,8 +28908,8 @@
     ],
     "example": {
       "thai": "ฉันอยากไปหาหมอ",
-      "transliteration": "chǎn yàk pai hǎ mǒ",
-      "meaning": "I need to see a doctor.",
+      "transliteration": "chǎn yàak pai hǎa mǒ",
+      "meaning": "I'd like to see a doctor.",
       "conversationId": "conv-yak-pai-ha-mo",
       "tokens": [
         {
@@ -29018,7 +29046,7 @@
     "id": "lung",
     "thai": "ลุง",
     "transliteration": "lung",
-    "meaning": "older uncle; respectful term for an older man",
+    "meaning": "uncle (older brother of either parent), older man",
     "note": "Used both for family and politely when addressing older men.",
     "difficulty": 1,
     "tags": ["family", "people"],
@@ -29139,7 +29167,7 @@
     ],
     "example": {
       "thai": "เขาเป็นพี่สาวของฉัน",
-      "transliteration": "khǎo pen phî sǎo khǒng chǎn",
+      "transliteration": "khǎo pen phîi sǎao khǒng chǎn",
       "meaning": "She is my older sister.",
       "conversationId": "conv-khao-pen-phi-sao-khong-chan",
       "tokens": [
@@ -29195,7 +29223,7 @@
     ],
     "example": {
       "thai": "เขาเป็นน้องชายของฉัน",
-      "transliteration": "khǎo pen nóng chai khǒng chǎn",
+      "transliteration": "khǎo pen nóng chaai khǒng chǎn",
       "meaning": "He is my younger brother.",
       "conversationId": "conv-khao-pen-nong-chai-khong-chan",
       "tokens": [
@@ -29453,8 +29481,8 @@
       }
     ],
     "example": {
-      "thai": "คุณชื่อเล่นอะไร",
-      "transliteration": "khun chûe lên à-rai",
+      "thai": "คุณชื่อเล่นว่าอะไร",
+      "transliteration": "khun chûe lên wâa à-rai",
       "meaning": "What is your nickname?",
       "conversationId": "conv-khun-chue-len-arai",
       "tokens": [
@@ -29465,6 +29493,10 @@
         {
           "text": "ชื่อเล่น",
           "wordId": "chue-len"
+        },
+        {
+          "text": "ว่า",
+          "wordId": "waa"
         },
         {
           "text": "อะไร",
@@ -29493,7 +29525,7 @@
     ],
     "example": {
       "thai": "ขอดูก่อนนะ",
-      "transliteration": "khǒ du kòn ná",
+      "transliteration": "khǒ duu gòn ná",
       "meaning": "Just looking for now.",
       "conversationId": "conv-kho-du-kon-na",
       "tokens": [
@@ -29536,7 +29568,7 @@
     ],
     "example": {
       "thai": "ขอถามหน่อยได้ไหม",
-      "transliteration": "khǒ thǎm nòi dâi mǎi",
+      "transliteration": "khǒ thǎam nòi dâi mǎi",
       "meaning": "May I ask a question?",
       "conversationId": "conv-kho-tham-noi-dai-mai",
       "tokens": [
@@ -29681,7 +29713,7 @@
     ],
     "example": {
       "thai": "ยินดีที่ได้รู้จัก",
-      "transliteration": "yin di thî dâi ruu chàk",
+      "transliteration": "yin dii thîi dâi rúu jàk",
       "meaning": "Nice to meet you.",
       "conversationId": "conv-yin-di-thi-dai-ruu-chak",
       "tokens": [
@@ -29814,8 +29846,8 @@
     ],
     "example": {
       "thai": "ฉันอยากไปหาหมอ",
-      "transliteration": "chǎn yàk pai hǎ mǒ",
-      "meaning": "I need to see a doctor.",
+      "transliteration": "chǎn yàak pai hǎa mǒ",
+      "meaning": "I'd like to see a doctor.",
       "conversationId": "conv-yak-pai-ha-mo",
       "tokens": [
         {
@@ -29862,7 +29894,7 @@
     "example": {
       "thai": "ขอลองได้ไหม",
       "transliteration": "khǒ long dâi mǎi",
-      "meaning": "Can I try this on / try this?",
+      "meaning": "Can I try this on?",
       "conversationId": "conv-kho-long-dai-mai",
       "tokens": [
         {
@@ -29905,7 +29937,7 @@
     ],
     "example": {
       "thai": "การประชุมเริ่มเก้าโมง",
-      "transliteration": "kan prà-chum rôem kâo mong",
+      "transliteration": "kaan prà-chum rôem gâo mong",
       "meaning": "The meeting starts at nine.",
       "conversationId": "conv-kan-prachum-roem-kao-mong",
       "tokens": [
@@ -30169,7 +30201,7 @@
     ],
     "example": {
       "thai": "ช่วยถ่ายรูปให้หน่อยได้ไหม",
-      "transliteration": "chûai thài rûp hâi nòi dâi mǎi",
+      "transliteration": "chûai thàai rûup hâi nòi dâi mǎi",
       "meaning": "Could you take a photo for me?",
       "conversationId": "conv-chuai-thaai-ruup-hai-noi",
       "tokens": [
@@ -30324,7 +30356,7 @@
     ],
     "example": {
       "thai": "พาไปโรงแรมได้ไหม",
-      "transliteration": "pha pai rong raem dâi mǎi",
+      "transliteration": "phaa pai rong raem dâi mǎi",
       "meaning": "Can you take me to the hotel?",
       "conversationId": "conv-pha-pai-rong-raem-dai-mai",
       "tokens": [
@@ -30521,7 +30553,7 @@
     ],
     "example": {
       "thai": "ไม่ใส่น้ำตาล",
-      "transliteration": "mâi sài nám-tan",
+      "transliteration": "mâi sài nám-taan",
       "meaning": "No sugar.",
       "conversationId": "conv-mai-sai-namtaan",
       "tokens": [
@@ -30780,7 +30812,7 @@
     ],
     "example": {
       "thai": "ฉันมาเที่ยว",
-      "transliteration": "chǎn ma thîao",
+      "transliteration": "chǎn maa thîao",
       "meaning": "I'm here traveling / on vacation.",
       "conversationId": "conv-chan-ma-thiao",
       "tokens": [
@@ -30820,7 +30852,7 @@
     ],
     "example": {
       "thai": "สแกนจ่ายได้ไหม",
-      "transliteration": "sà-kaen jài dâi mǎi",
+      "transliteration": "sà-kaen jàai dâi mǎi",
       "meaning": "Can I scan to pay?",
       "conversationId": "conv-sakaen-jaai-dai-mai",
       "tokens": [
@@ -31069,7 +31101,7 @@
     ],
     "example": {
       "thai": "กระเป๋าฉันหาย",
-      "transliteration": "krà-pǎo chǎn hǎi",
+      "transliteration": "krà-pǎo chǎn hǎai",
       "meaning": "My bag is missing / lost.",
       "conversationId": "conv-krapao-chan-haai",
       "tokens": [
@@ -31299,7 +31331,7 @@
     ],
     "example": {
       "thai": "อันนี้แปลว่าอะไร",
-      "transliteration": "an ní plae wâ à-rai",
+      "transliteration": "an níi plae wâa à-rai",
       "meaning": "What does this mean?",
       "conversationId": "conv-an-ni-plae-wa-arai",
       "tokens": [
@@ -31342,7 +31374,7 @@
     ],
     "example": {
       "thai": "ภาษาไทยเรียกว่าอะไร",
-      "transliteration": "pha-sǎ thai rîak wâ à-rai",
+      "transliteration": "phaa-sǎa thai rîak wâa à-rai",
       "meaning": "What is this called in Thai?",
       "conversationId": "conv-phasa-thai-riak-wa-arai",
       "tokens": [
@@ -31748,7 +31780,7 @@
     ],
     "example": {
       "thai": "ขอข้าวผัดไก่จานหนึ่ง",
-      "transliteration": "khǒ khâo phàt kài jan nùeng",
+      "transliteration": "khǒ khâo phàt gài jaan nùeng",
       "meaning": "One plate of chicken fried rice, please.",
       "conversationId": "conv-kho-khao-phat-kai",
       "tokens": [
@@ -32197,9 +32229,9 @@
       }
     ],
     "example": {
-      "thai": "ซื้อขนมมาฝากด้วยนะ",
-      "transliteration": "súe khà-nǒm maa fàak dûai ná",
-      "meaning": "I brought some snacks for you too.",
+      "thai": "ซื้อขนมมาฝากนะ",
+      "transliteration": "súe khà-nǒm maa fàak ná",
+      "meaning": "I brought you some snacks.",
       "tokens": [
         {
           "text": "ซื้อ",
@@ -32215,10 +32247,6 @@
         },
         {
           "text": "ฝาก"
-        },
-        {
-          "text": "ด้วย",
-          "wordId": "duai"
         },
         {
           "text": "นะ",
@@ -32264,7 +32292,7 @@
     ],
     "example": {
       "thai": "ตอนเช้ากินขนมปังกับกาแฟ",
-      "transliteration": "ton cháo kin khà-nǒm pang kàp kaa-fae",
+      "transliteration": "ton cháo kin khà-nǒm pang kàp gaa-fae",
       "meaning": "In the morning I eat bread with coffee.",
       "tokens": [
         {
@@ -32421,7 +32449,7 @@
     ],
     "example": {
       "thai": "ขอข้าวผัดไก่จานหนึ่ง",
-      "transliteration": "khǒ khâo phàt kài jan nùeng",
+      "transliteration": "khǒ khâo phàt gài jaan nùeng",
       "meaning": "One plate of chicken fried rice, please.",
       "conversationId": "conv-kho-khao-phat-kai",
       "tokens": [
@@ -32820,7 +32848,7 @@
     ],
     "example": {
       "thai": "กำลังต้มน้ำชงกาแฟอยู่",
-      "transliteration": "kam-lang tôm nám chong kaa-fae yùu",
+      "transliteration": "kam-lang tôm nám chong gaa-fae yùu",
       "meaning": "I'm boiling water to make coffee.",
       "tokens": [
         {
@@ -32853,8 +32881,8 @@
     "id": "thua",
     "thai": "ถั่ว",
     "transliteration": "thùa",
-    "meaning": "nut; peanut; bean",
-    "note": "Important word for allergies (แพ้ถั่ว = allergic to nuts/peanuts).",
+    "meaning": "bean, pea or nut",
+    "note": "ถั่ว is a broad term. A peanut is ถั่วลิสง.",
     "difficulty": 2,
     "tags": ["food"],
     "syllables": [
@@ -32869,8 +32897,8 @@
       }
     ],
     "example": {
-      "thai": "ฉันแพ้ถั่ว",
-      "transliteration": "chǎn pháe thùa",
+      "thai": "ฉันแพ้ถั่วลิสง",
+      "transliteration": "chǎn pháe thùa lí sǒng",
       "meaning": "I'm allergic to peanuts.",
       "conversationId": "conv-chan-phae-thua",
       "tokens": [
@@ -32885,6 +32913,9 @@
         {
           "text": "ถั่ว",
           "wordId": "thua"
+        },
+        {
+          "text": "ลิสง"
         }
       ]
     }
@@ -33218,7 +33249,7 @@
     ],
     "example": {
       "thai": "กาแฟแก้วนี้หกสิบบาท",
-      "transliteration": "kaa-fae kâeo níi hòk sìp bàat",
+      "transliteration": "gaa-fae kâeo níi hòk sìp bàat",
       "meaning": "This cup of coffee is sixty baht.",
       "tokens": [
         {
@@ -33611,7 +33642,7 @@
     ],
     "example": {
       "thai": "มีไซส์ใหญ่กว่านี้ไหม",
-      "transliteration": "mi sái yài kwà ní mǎi",
+      "transliteration": "mii sái yài gwàa níi mǎi",
       "meaning": "Do you have a bigger size?",
       "conversationId": "conv-mi-sais-yai-kwa-ni-mai",
       "tokens": [
@@ -33663,7 +33694,7 @@
     ],
     "example": {
       "thai": "อยู่ทางซ้าย",
-      "transliteration": "yù thang sái",
+      "transliteration": "yùu thaang sái",
       "meaning": "It is on the left.",
       "conversationId": "conv-yu-thang-sai",
       "tokens": [
@@ -33702,7 +33733,7 @@
     ],
     "example": {
       "thai": "เลี้ยวขวา",
-      "transliteration": "líao khwǎ",
+      "transliteration": "líao khwǎa",
       "meaning": "Turn right.",
       "conversationId": "conv-liao-khwa",
       "tokens": [
@@ -33773,7 +33804,7 @@
     ],
     "example": {
       "thai": "เลี้ยวขวา",
-      "transliteration": "líao khwǎ",
+      "transliteration": "líao khwǎa",
       "meaning": "Turn right.",
       "conversationId": "conv-liao-khwa",
       "tokens": [
@@ -33817,7 +33848,7 @@
     ],
     "example": {
       "thai": "อยู่ตรงข้ามตลาด",
-      "transliteration": "yù trong khâm tà-làt",
+      "transliteration": "yùu trong khâam tà-làat",
       "meaning": "It is opposite the market.",
       "conversationId": "conv-yu-trong-kham-talat",
       "tokens": [
@@ -33866,7 +33897,7 @@
     ],
     "example": {
       "thai": "จอดข้างหน้าได้ไหม",
-      "transliteration": "jòt khâng nâ dâi mǎi",
+      "transliteration": "jòt khâang nâa dâi mǎi",
       "meaning": "Can you stop just ahead?",
       "conversationId": "conv-jot-khaang-naa",
       "tokens": [
@@ -33960,7 +33991,7 @@
     ],
     "example": {
       "thai": "อยู่ทางซ้าย",
-      "transliteration": "yù thang sái",
+      "transliteration": "yùu thaang sái",
       "meaning": "It is on the left.",
       "conversationId": "conv-yu-thang-sai",
       "tokens": [
@@ -34000,7 +34031,7 @@
     ],
     "example": {
       "thai": "ข้ามถนน",
-      "transliteration": "khâm thà-nǒn",
+      "transliteration": "khâam thà-nǒn",
       "meaning": "Cross the road.",
       "conversationId": "conv-kham-thanon",
       "tokens": [
@@ -34035,7 +34066,7 @@
     ],
     "example": {
       "thai": "จอดที่นี่ได้ไหม",
-      "transliteration": "jòt thî nî dâi mǎi",
+      "transliteration": "jòt thîi nîi dâi mǎi",
       "meaning": "Can you stop here?",
       "conversationId": "conv-jot-thi-ni-dai-mai",
       "tokens": [
@@ -34086,7 +34117,7 @@
     ],
     "example": {
       "thai": "ฉันหลงทาง",
-      "transliteration": "chǎn lǒng thang",
+      "transliteration": "chǎn lǒng thaang",
       "meaning": "I am lost.",
       "conversationId": "conv-chan-long-thang",
       "tokens": [
@@ -34129,7 +34160,7 @@
     ],
     "example": {
       "thai": "พาไปโรงแรมได้ไหม",
-      "transliteration": "pha pai rong raem dâi mǎi",
+      "transliteration": "phaa pai rong raem dâi mǎi",
       "meaning": "Can you take me to the hotel?",
       "conversationId": "conv-pha-pai-rong-raem-dai-mai",
       "tokens": [
@@ -34159,7 +34190,7 @@
   {
     "id": "raan-kaafae",
     "thai": "ร้านกาแฟ",
-    "transliteration": "ráan kaa-fae",
+    "transliteration": "ráan gaa-fae",
     "meaning": "café; coffee shop",
     "note": "Combines ร้าน (shop) and กาแฟ (coffee).",
     "difficulty": 2,
@@ -34176,7 +34207,7 @@
       },
       {
         "thai": "กา",
-        "roman": "kaa",
+        "roman": "gaa",
         "tone": "mid",
         "consonantClass": "mid",
         "ending": "live",
@@ -34193,7 +34224,7 @@
     ],
     "example": {
       "thai": "เรานั่งคุยกันที่ร้านกาแฟ",
-      "transliteration": "rao nâng khui kan thîi ráan kaa-fae",
+      "transliteration": "rao nâng khui kan thîi ráan gaa-fae",
       "meaning": "We sat and chatted at the café.",
       "tokens": [
         {
@@ -34260,7 +34291,7 @@
     ],
     "example": {
       "thai": "ร้านขายยาอยู่ที่ไหน",
-      "transliteration": "rán khǎi ya yù thî nǎi",
+      "transliteration": "ráan khǎai yaa yùu thîi nǎi",
       "meaning": "Where is the pharmacy?",
       "conversationId": "conv-raan-khaai-yaa-yu-thi-nai",
       "tokens": [
@@ -34675,9 +34706,9 @@
       }
     ],
     "example": {
-      "thai": "ตอนเช้ารถเข้าเมืองติดมาก",
-      "transliteration": "ton cháo rót khâo mueang tìt mâak",
-      "meaning": "Morning traffic heading into the city is really jammed.",
+      "thai": "ตอนเช้ารถติดมากเวลาเข้าเมือง",
+      "transliteration": "ton cháo rót tìt mâak wee-laa khâo mueang",
+      "meaning": "Traffic is heavy going into town in the morning.",
       "tokens": [
         {
           "text": "ตอน",
@@ -34692,20 +34723,24 @@
           "wordId": "rot"
         },
         {
-          "text": "เข้า",
-          "wordId": "khao-verb"
-        },
-        {
-          "text": "เมือง",
-          "wordId": "mueang"
-        },
-        {
           "text": "ติด",
           "wordId": "tit"
         },
         {
           "text": "มาก",
           "wordId": "mak"
+        },
+        {
+          "text": "เวลา",
+          "wordId": "welaa"
+        },
+        {
+          "text": "เข้า",
+          "wordId": "khao-verb"
+        },
+        {
+          "text": "เมือง",
+          "wordId": "mueang"
         }
       ]
     }
@@ -34730,7 +34765,7 @@
     ],
     "example": {
       "thai": "รถติดมาก",
-      "transliteration": "rót tìt mâk",
+      "transliteration": "rót tìt mâak",
       "meaning": "The traffic is really bad.",
       "conversationId": "conv-rot-tit-mak",
       "tokens": [
@@ -34814,7 +34849,7 @@
     "id": "rot-fai-faa",
     "thai": "รถไฟฟ้า",
     "transliteration": "rót fai fáa",
-    "meaning": "skytrain (BTS)",
+    "meaning": "electric train, including the BTS Skytrain",
     "note": "Literally 'electric train'; how Thais refer to urban rail like the BTS.",
     "difficulty": 2,
     "tags": ["transport"],
@@ -35122,20 +35157,12 @@
       }
     ],
     "example": {
-      "thai": "รถคันสีแดงจอดอยู่หน้าบ้าน",
-      "transliteration": "rót khan sǐi daeng jòt yùu nâa bâan",
+      "thai": "รถสีแดงจอดอยู่หน้าบ้าน",
+      "transliteration": "rót sǐi daeng jòt yùu nâa bâan",
       "meaning": "The red car is parked in front of the house.",
       "tokens": [
         {
-          "text": "รถ",
-          "wordId": "rot"
-        },
-        {
-          "text": "คัน"
-        },
-        {
-          "text": "สี",
-          "wordId": "sii-color"
+          "text": "รถสี"
         },
         {
           "text": "แดง",
@@ -35838,7 +35865,7 @@
     ],
     "example": {
       "thai": "ฉันยังพูดไทยไม่เก่ง",
-      "transliteration": "chǎn yang phût thai mâi kèng",
+      "transliteration": "chǎn yang phûut thai mâi kèng",
       "meaning": "I do not speak Thai well yet.",
       "conversationId": "conv-chan-yang-phut-thai-mai-keng",
       "tokens": [
@@ -35897,7 +35924,7 @@
     ],
     "example": {
       "thai": "คุณใจดีมาก",
-      "transliteration": "khun jai di mâk",
+      "transliteration": "khun jai dii mâak",
       "meaning": "You are very kind.",
       "conversationId": "conv-khun-jai-di-mak",
       "tokens": [
@@ -35944,7 +35971,7 @@
     ],
     "example": {
       "thai": "สบายดีไหม",
-      "transliteration": "sà-bai di mǎi",
+      "transliteration": "sà-baai dii mǎi",
       "meaning": "How are you?",
       "conversationId": "conv-sabai-di-mai",
       "tokens": [
@@ -36612,7 +36639,7 @@
     ],
     "example": {
       "thai": "เดินทางปลอดภัยนะ",
-      "transliteration": "doen thang plòt phai ná",
+      "transliteration": "doen thaang plòt phai ná",
       "meaning": "Have a safe trip.",
       "conversationId": "conv-doen-thang-plot-phai",
       "tokens": [
@@ -36787,7 +36814,7 @@
     ],
     "example": {
       "thai": "ปิดกี่โมง",
-      "transliteration": "pìt kì mong",
+      "transliteration": "pìt kìi mong",
       "meaning": "What time do you close?",
       "conversationId": "conv-pit-ki-mong",
       "tokens": [
@@ -36977,7 +37004,7 @@
     ],
     "example": {
       "thai": "สวัสดีตอนเช้า",
-      "transliteration": "sà-wàt-di ton cháo",
+      "transliteration": "sà-wàt-dii ton cháo",
       "meaning": "Good morning.",
       "conversationId": "conv-sawatdi-ton-chao",
       "tokens": [
@@ -37078,7 +37105,7 @@
     ],
     "example": {
       "thai": "ใช้เวลานานไหม",
-      "transliteration": "chái we-la nan mǎi",
+      "transliteration": "chái wee-laa naan mǎi",
       "meaning": "Does it take long?",
       "conversationId": "conv-chai-wela-naan-mai",
       "tokens": [
@@ -37299,7 +37326,7 @@
     ],
     "example": {
       "thai": "กลับมาใหม่ทีหลัง",
-      "transliteration": "klàp ma mài thi lǎng",
+      "transliteration": "klàp maa mài thii lǎng",
       "meaning": "Come back later.",
       "conversationId": "conv-klap-ma-mai-thi-lang",
       "tokens": [
@@ -37869,7 +37896,7 @@
     "thai": "แพ้",
     "transliteration": "pháe",
     "meaning": "allergic to; lose",
-    "note": "Crucial for food or medicine allergies, like แพ้ถั่ว (allergic to peanuts).",
+    "note": "แพ้ can describe allergies to foods or medicines, as in แพ้ถั่วลิสง (allergic to peanuts).",
     "difficulty": 2,
     "tags": ["health", "food", "verb"],
     "syllables": [
@@ -37884,8 +37911,8 @@
       }
     ],
     "example": {
-      "thai": "ฉันแพ้ถั่ว",
-      "transliteration": "chǎn pháe thùa",
+      "thai": "ฉันแพ้ถั่วลิสง",
+      "transliteration": "chǎn pháe thùa lí sǒng",
       "meaning": "I'm allergic to peanuts.",
       "conversationId": "conv-chan-phae-thua",
       "tokens": [
@@ -37900,6 +37927,9 @@
         {
           "text": "ถั่ว",
           "wordId": "thua"
+        },
+        {
+          "text": "ลิสง"
         }
       ]
     }
@@ -37972,7 +38002,7 @@
     ],
     "example": {
       "thai": "กระเป๋าฉันหาย",
-      "transliteration": "krà-pǎo chǎn hǎi",
+      "transliteration": "krà-pǎo chǎn hǎai",
       "meaning": "My bag is missing / lost.",
       "conversationId": "conv-krapao-chan-haai",
       "tokens": [
@@ -38553,8 +38583,8 @@
       }
     ],
     "example": {
-      "thai": "รหัสไวไฟอะไร",
-      "transliteration": "rá-hàt wai-fai à-rai",
+      "thai": "รหัสไวไฟคืออะไร",
+      "transliteration": "rá-hàt wai-fai khue à-rai",
       "meaning": "What is the Wi-Fi password?",
       "conversationId": "conv-rahat-wifi-arai",
       "tokens": [
@@ -38565,6 +38595,10 @@
         {
           "text": "ไวไฟ",
           "wordId": "wai-fai"
+        },
+        {
+          "text": "คือ",
+          "wordId": "khue"
         },
         {
           "text": "อะไร",
@@ -38600,8 +38634,8 @@
       }
     ],
     "example": {
-      "thai": "รหัสไวไฟอะไร",
-      "transliteration": "rá-hàt wai-fai à-rai",
+      "thai": "รหัสไวไฟคืออะไร",
+      "transliteration": "rá-hàt wai-fai khue à-rai",
       "meaning": "What is the Wi-Fi password?",
       "conversationId": "conv-rahat-wifi-arai",
       "tokens": [
@@ -38612,6 +38646,10 @@
         {
           "text": "ไวไฟ",
           "wordId": "wai-fai"
+        },
+        {
+          "text": "คือ",
+          "wordId": "khue"
         },
         {
           "text": "อะไร",
@@ -38730,7 +38768,7 @@
     "id": "chamra-ngoen",
     "thai": "ชำระเงิน",
     "transliteration": "cham-rá ngoen",
-    "meaning": "payment; pay here (cashier)",
+    "meaning": "pay, make a payment",
     "note": "Standard sign above checkout counters in shops and supermarkets.",
     "difficulty": 3,
     "tags": ["sign", "money"],

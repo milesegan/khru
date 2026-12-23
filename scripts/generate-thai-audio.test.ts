@@ -1,8 +1,10 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  buildElevenLabsPayload,
   buildGoogleSynthesizePayload,
   buildMarkedSsml,
+  getElevenLabsTimings,
   getModesForOption,
   getOutputPath,
   parseArguments,
@@ -11,6 +13,44 @@ import {
 } from "./generate-thai-audio.mjs";
 
 describe("generate-thai-audio", () => {
+  it("keeps short words literal and leaves timed sentences intact", () => {
+    expect(
+      buildElevenLabsPayload({ mode: "words", thai: "โทร" }),
+    ).toMatchObject({
+      text: "โทร",
+      apply_text_normalization: "off",
+    });
+    expect(buildElevenLabsPayload({ mode: "words", thai: "หก" }).text).toBe(
+      "“หก”",
+    );
+    expect(
+      buildElevenLabsPayload({ mode: "conversation", thai: "เจอกันหกโมงนะ" })
+        .text,
+    ).toBe("เจอกันหกโมงนะ");
+  });
+
+  it("maps ElevenLabs character times to repeated Thai words across spaces", () => {
+    const item = { id: "water", thai: "น้ำ น้ำ", tokens: ["น้ำ", "น้ำ"] };
+    const alignment = {
+      characters: [...item.thai],
+      character_start_times_seconds: [0, 0.12, 0.19, 0.33, 0.51, 0.59, 0.68],
+    };
+    expect(getElevenLabsTimings(item, alignment)).toEqual([0, 0.51]);
+    expect(() => getElevenLabsTimings(item, null)).toThrow(/alignment/);
+    expect(() =>
+      getElevenLabsTimings({ ...item, thai: "น้ำ นำ" }, alignment),
+    ).toThrow(/alignment/);
+    expect(() =>
+      getElevenLabsTimings({ ...item, tokens: ["น้ำ", "ไข่"] }, alignment),
+    ).toThrow(/timing/);
+    expect(() =>
+      getElevenLabsTimings(item, {
+        ...alignment,
+        character_start_times_seconds: [0, 0, 0, 0, 0, 0, 0],
+      }),
+    ).toThrow(/timing/);
+  });
+
   it("defaults to generating audio for all modes", () => {
     expect(parseArguments([]).mode).toBe("all");
     expect(getModesForOption("all")).toEqual([

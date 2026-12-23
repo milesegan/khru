@@ -29,11 +29,16 @@ const AUDIO_ROOT = path.join(repoRoot, "public/audio");
  * compound word in the vocabulary deck.
  */
 export function tokenizeConversation(thai, wordByThai) {
+  // Preserve names that the Thai segmenter splits across word boundaries.
   const segmenter = new Intl.Segmenter("th", { granularity: "word" });
-  const baseWords = Array.from(segmenter.segment(thai))
-    .filter((segment) => segment.isWordLike !== false)
-    .map((segment) => segment.segment.trim())
-    .filter(Boolean);
+  const baseWords = thai.split(/(บีทีเอส|แอนนา)/u).flatMap((part, index) =>
+    index % 2 === 1
+      ? [part]
+      : Array.from(segmenter.segment(part))
+          .filter((segment) => segment.isWordLike !== false)
+          .map((segment) => segment.segment.trim())
+          .filter(Boolean),
+  );
 
   if (baseWords.length === 0) {
     const wordId = wordByThai.get(thai);
@@ -77,13 +82,17 @@ export function tokenizeConversation(thai, wordByThai) {
  * of `targetThai` remains an intact token so both visual highlighting and
  * speech-synced word timings align with the target word.
  */
-export function tokenizeExample(sentence, targetThai, wordByThai) {
+export function tokenizeExample(
+  sentence,
+  targetThai,
+  wordByThai,
+  targetWordId = wordByThai.get(targetThai),
+) {
   if (!targetThai || !sentence.includes(targetThai)) {
     return tokenizeConversation(sentence, wordByThai);
   }
 
   const parts = sentence.split(targetThai);
-  const targetWordId = wordByThai.get(targetThai);
   const tokens = [];
 
   for (let i = 0; i < parts.length; i += 1) {
@@ -200,7 +209,12 @@ export async function enrichDeckJsonFiles() {
               (item.example.conversationId
                 ? conversationTokensById.get(item.example.conversationId)
                 : undefined) ??
-              tokenizeExample(item.example.thai, item.thai, wordByThai),
+              tokenizeExample(
+                item.example.thai,
+                item.thai,
+                wordByThai,
+                item.id,
+              ),
           },
         }
       : {}),
