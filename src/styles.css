@@ -396,7 +396,19 @@
       gap: 0.5rem;
     }
 
-    [data-detail="decode"] :is(.study-example, .study-note),
+    [data-decoding="true"] .example-toggle {
+      display: block;
+    }
+    @container (width < 28rem) {
+      .study-decode:has(.decode-next) .decode-label {
+        position: absolute;
+        clip-path: inset(50%);
+      }
+      .study-decode button {
+        padding-inline: 0.5rem;
+      }
+    }
+    [data-decoding="true"] > :is(.study-example, .study-note),
     .syllable-list > [data-current="false"] {
       display: none;
     }
@@ -554,33 +566,33 @@
     }
   }
 
-  /* Short cards swap the note and example instead of stacking both. */
-  @media (height < 45rem) and (width < 48rem), (height < 38rem) {
+  .example-dialog .study-example {
+    margin: 0;
+    padding: 0.75rem 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .example-dialog .study-example p:last-child {
+    flex-direction: column;
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+  .example-dialog .study-example :is(kbd, span[aria-hidden]) {
+    display: none;
+  }
+  .example-dialog .study-example button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Keep the full example available without crowding the study controls. */
+  @media (height < 45rem) and (width < 48rem), (height < 41rem) {
     .example-toggle {
       display: block;
     }
-    [data-detail="note"]:has(.example-toggle) .study-example,
-    [data-detail="example"] .study-note {
+    .study-answer > div > .study-example {
       display: none;
-    }
-    .study-example {
-      display: flow-root;
-      padding-block: 0.25rem;
-    }
-    .study-example button {
-      float: left;
-      margin-right: 0.5rem;
-    }
-    .study-example p:first-child {
-      font-size: 1.125rem;
-    }
-    .study-example p:last-child > [aria-hidden] {
-      margin-inline: 0.25rem;
-      color: var(--color-muted);
-    }
-    .study-example p:last-child {
-      display: block;
-      line-height: 1.25;
     }
     .study-decode button {
       padding-inline: 0.5rem;
@@ -591,9 +603,7 @@
     .study-actions > div span {
       letter-spacing: 0;
     }
-    .study-decode:has(.decode-next) .example-toggle {
-      display: none;
-    }
+
     .study-answer > div > p:first-child {
       font-size: 0.875rem;
     }

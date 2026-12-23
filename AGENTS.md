@@ -15,8 +15,9 @@
   before and after reveal, including long text, examples, syllable decode, and undo.
   Keep Thai marks legible and controls easy to tap. Long browser and settings dialogs
   can scroll independently.
-- Simulate browser bars at 320×480 and 568×270. Reveal พฤศจิกายน and verify its
-  example fits. Decode นิทรรศการ and advance a page. Verify only the current syllables
+- Simulate browser bars at 320×480 and 568×270. Reveal พฤศจิกายน, open
+  Example, and verify the full phrase and audio control fit. Close it and check that
+  the same card remains visible. Decode นิทรรศการ and advance a page. Verify only the current syllables
   are visible and neither the document nor the study area gains a scrollbar.
 
 ## Required Checks

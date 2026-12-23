@@ -146,7 +146,41 @@ describe("StudyCard", () => {
     expect(decode).toHaveTextContent("high class · live");
   });
 
-  it("cycles through compact syllable pages and returns to the example", async () => {
+  it("opens and replays an example with E while blocking card shortcuts", async () => {
+    const user = userEvent.setup();
+    const onRate = vi.fn();
+    const onUndo = vi.fn();
+    render(
+      <StudyCard
+        item={{
+          ...sawatdiWord,
+          example: {
+            thai: "สวัสดีครับ",
+            transliteration: "sà-wàt-dii khráp",
+            meaning: "Hello.",
+          },
+        }}
+        mode="words"
+        revealed
+        onReveal={vi.fn()}
+        onPlayRewardAudio={vi.fn()}
+        onRate={onRate}
+        onUndo={onUndo}
+      />,
+    );
+
+    await user.keyboard("e");
+    expect(
+      screen.getByRole("dialog", { name: "Example sentence" }),
+    ).toBeVisible();
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1);
+    await user.keyboard("e123z");
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(2);
+    expect(onRate).not.toHaveBeenCalled();
+    expect(onUndo).not.toHaveBeenCalled();
+  });
+
+  it("opens the example without losing the current syllable page", async () => {
     const user = userEvent.setup();
     render(
       <StudyCard
@@ -172,8 +206,6 @@ describe("StudyCard", () => {
     );
 
     const example = screen.getByRole("button", { name: "Example" });
-    await user.click(example);
-    expect(example).toHaveAccessibleName("Note");
     await user.click(screen.getByRole("button", { name: "Decode syllables" }));
     const next = screen.getByRole("button", { name: "Next syllables" });
     expect(next).toHaveTextContent("1/2");
@@ -183,12 +215,19 @@ describe("StudyCard", () => {
       "data-current",
       "true",
     );
+    await user.click(example);
+    const dialog = screen.getByRole("dialog", { name: "Example sentence" });
+    expect(dialog).toHaveTextContent("สวัสดีครับ");
+    expect(dialog).toHaveTextContent("sà-wàt-dii khráp");
+    expect(dialog).toHaveTextContent("Hello.");
+    await user.click(screen.getByRole("button", { name: "Close example" }));
+    expect(dialog).not.toBeInTheDocument();
+    expect(next).toHaveTextContent("2/2");
     await user.click(next);
     expect(next).toHaveTextContent("1/2");
     await user.click(
       screen.getByRole("button", { name: "Hide syllable decode" }),
     );
-    expect(example).toHaveAccessibleName("Note");
   });
 
   it("hides the Thai script before reveal in Listen drill mode", () => {
@@ -314,12 +353,23 @@ describe("StudyCard", () => {
     expect(example).toHaveTextContent("วันนี้หิวมากเลย");
     expect(example).toHaveTextContent("I'm really hungry today.");
 
+    // jsdom has no layout. Give the inline example a visible rectangle.
+    const rect = new DOMRect(0, 0, 480, 100);
+    vi.spyOn(example, "getClientRects").mockReturnValue(
+      Object.assign([rect], {
+        item: (index: number) => (index === 0 ? rect : null),
+      }),
+    );
+    await user.keyboard("e");
+    expect(playSpy).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
     await user.click(
       screen.getByRole("button", {
         name: "Play example sentence วันนี้หิวมากเลย",
       }),
     );
-    expect(playSpy).toHaveBeenCalled();
+    expect(playSpy).toHaveBeenCalledTimes(2);
     expect(example.querySelector('[data-spoken="true"]')).toHaveTextContent(
       "วันนี้",
     );

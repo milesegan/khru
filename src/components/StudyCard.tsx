@@ -17,7 +17,13 @@ import {
   LuStar,
   LuVolume2,
   LuVolumeX,
+  LuX,
 } from "react-icons/lu";
+import {
+  attachLightDismissFallback,
+  closeModalDialog,
+  openModalDialog,
+} from "../lib/dialog";
 import {
   audioController,
   findActiveTokenIndex,
@@ -234,10 +240,18 @@ export function StudyCard({
     tokenIndex: number;
   } | null>(null);
   const [showDecode, setShowDecode] = useState(showDecodeByDefault);
-  const [showExample, setShowExample] = useState(!item.note);
+  const [exampleOpen, setExampleOpen] = useState(false);
   const [decodePage, setDecodePage] = useState(0);
   const decodePages = Math.ceil((item.syllables?.length ?? 0) / 2);
   const exampleRef = useRef<HTMLDivElement>(null);
+  const exampleDialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = exampleDialogRef.current;
+    if (!dialog || !exampleOpen) return;
+    openModalDialog(dialog);
+    return attachLightDismissFallback(dialog, () => setExampleOpen(false));
+  }, [exampleOpen]);
+
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const prevRevealedRef = useRef(revealed);
   const playRequestIdRef = useRef(0);
@@ -420,9 +434,10 @@ export function StudyCard({
       return;
     }
 
+    const key = event.key.toLowerCase();
     if (
-      typeof document !== "undefined" &&
-      document.querySelector("dialog[open]")
+      document.querySelector("dialog[open]") &&
+      !(key === "e" && exampleDialogRef.current?.open)
     ) {
       return;
     }
@@ -432,7 +447,6 @@ export function StudyCard({
       return;
     }
 
-    const key = event.key.toLowerCase();
     const isInteractiveButton = Boolean(
       target?.closest("button, a, [role='button']"),
     );
@@ -458,8 +472,7 @@ export function StudyCard({
     if (key === "e" && revealed && mode === "words" && item.example) {
       event.preventDefault();
       if (!exampleRef.current?.getClientRects().length) {
-        setShowDecode(false);
-        setShowExample(true);
+        setExampleOpen(true);
       }
       void handlePlayExample();
       return;
@@ -592,6 +605,58 @@ export function StudyCard({
       icon={<LuStar aria-hidden="true" />}
       onClick={() => handleRate("known")}
     />
+  );
+
+  const example = mode === "words" && item.example && (
+    <div
+      ref={exampleRef}
+      data-testid="study-card-example"
+      className={`study-example studio-surface mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border bg-surface px-4 py-2.5 text-left transition-colors duration-150 ${
+        isExamplePlaying ? "border-accent/70" : "border-edge"
+      }`}
+    >
+      <button
+        type="button"
+        aria-label={`Play example sentence ${item.example.thai}`}
+        onClick={() => void handlePlayExample()}
+        className={`inline-grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+          isExamplePlaying
+            ? "border-accent bg-accent-soft text-accent"
+            : "border-edge bg-paper text-accent hover:border-accent hover:bg-surface-hover"
+        }`}
+      >
+        <LuVolume2 aria-hidden="true" className="h-5 w-5" />
+      </button>
+      <div className="min-w-0 flex-1">
+        <p
+          className={`m-0 text-xl leading-snug text-ink md:text-2xl ${thaiFontClass}`}
+        >
+          {renderExampleTokens(
+            item.example.thai,
+            exampleTokens,
+            item.thai,
+            activeHighlight?.kind === "example"
+              ? activeHighlight.tokenIndex
+              : -1,
+          )}
+        </p>
+        <p className="mt-0.5 mb-0 flex flex-wrap items-baseline gap-x-2 text-sm md:text-base">
+          <span className="font-mono text-[0.82rem] text-muted md:text-sm">
+            {item.example.transliteration}
+          </span>
+          <span aria-hidden="true" className="text-edge">
+            ·
+          </span>
+          <span className="text-ink/90">{item.example.meaning}</span>
+        </p>
+      </div>
+      <kbd
+        aria-hidden="true"
+        className="hidden shrink-0 rounded-md border border-edge bg-paper px-2 py-0.5 font-mono text-xs font-medium text-muted md:inline-block"
+      >
+        E
+      </kbd>
+    </div>
   );
 
   return (
@@ -753,9 +818,7 @@ export function StudyCard({
       >
         {revealed ? (
           <div
-            data-detail={
-              showDecode ? "decode" : showExample ? "example" : "note"
-            }
+            data-decoding={showDecode && !!item.syllables?.length}
             className="flex w-full animate-fade-in flex-col items-center gap-1.5"
           >
             <p className="m-0 font-mono text-base tracking-[0.02em] text-muted md:text-lg">
@@ -769,86 +832,75 @@ export function StudyCard({
                 {item.note}
               </p>
             )}
-            {mode === "words" && item.example && (
-              <div
-                ref={exampleRef}
-                data-testid="study-card-example"
-                className={`study-example studio-surface mt-1 flex w-full max-w-2xl items-center gap-3.5 rounded-2xl border bg-surface px-4 py-2.5 text-left transition-colors duration-150 ${
-                  isExamplePlaying ? "border-accent/70" : "border-edge"
-                }`}
+            {exampleOpen && example ? (
+              <dialog
+                ref={exampleDialogRef}
+                {...({ closedby: "any" } as Record<string, string>)}
+                aria-label="Example sentence"
+                onTouchStart={(event) => event.stopPropagation()}
+                onClose={() => setExampleOpen(false)}
+                className="example-dialog m-auto max-h-[94dvh] w-[min(30rem,calc(100%-1.5rem))] rounded-2xl p-4 shadow-xl"
               >
-                <button
-                  type="button"
-                  aria-label={`Play example sentence ${item.example.thai}`}
-                  onClick={() => void handlePlayExample()}
-                  className={`inline-grid h-10 w-10 shrink-0 place-items-center rounded-xl border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                    isExamplePlaying
-                      ? "border-accent bg-accent-soft text-accent"
-                      : "border-edge bg-paper text-accent hover:border-accent hover:bg-surface-hover"
-                  }`}
-                >
-                  <LuVolume2 aria-hidden="true" className="h-5 w-5" />
-                </button>
-                <div className="min-w-0 flex-1">
-                  <p
-                    className={`m-0 text-xl leading-snug text-ink md:text-2xl ${thaiFontClass}`}
+                <div className="flex items-center justify-between">
+                  <h2 className="font-mono text-xs uppercase tracking-widest text-muted">
+                    Example sentence
+                  </h2>
+                  <button
+                    type="button"
+                    aria-label="Close example"
+                    className="grid size-10 place-items-center rounded-xl border border-edge bg-surface text-muted hover:text-ink"
+                    onClick={() => {
+                      if (exampleDialogRef.current)
+                        closeModalDialog(exampleDialogRef.current);
+                      setExampleOpen(false);
+                    }}
                   >
-                    {renderExampleTokens(
-                      item.example.thai,
-                      exampleTokens,
-                      item.thai,
-                      activeHighlight?.kind === "example"
-                        ? activeHighlight.tokenIndex
-                        : -1,
-                    )}
-                  </p>
-                  <p className="mt-0.5 mb-0 flex flex-wrap items-baseline gap-x-2 text-sm md:text-base">
-                    <span className="font-mono text-[0.82rem] text-muted md:text-sm">
-                      {item.example.transliteration}
-                    </span>
-                    <span aria-hidden="true" className="text-edge">
-                      ·
-                    </span>
-                    <span className="text-ink/90">{item.example.meaning}</span>
-                  </p>
+                    <LuX aria-hidden="true" />
+                  </button>
                 </div>
-                <kbd
-                  aria-hidden="true"
-                  className="hidden shrink-0 rounded-md border border-edge bg-paper px-2 py-0.5 font-mono text-xs font-medium text-muted md:inline-block"
-                >
-                  E
-                </kbd>
-              </div>
+                {example}
+              </dialog>
+            ) : (
+              example
             )}
-            {item.syllables && item.syllables.length > 0 && (
+            {(example || !!item.syllables?.length) && (
               <div className="study-decode flex flex-col items-center gap-2 pt-0.5">
                 <div className="flex items-center gap-2">
-                  {mode === "words" && item.example && item.note && (
+                  {example && (
                     <button
                       type="button"
                       className="example-toggle studio-surface hidden rounded-xl border border-edge bg-surface px-3 py-1 text-sm font-medium text-muted"
-                      onClick={() => {
-                        setShowExample(showDecode || !showExample);
-                        setShowDecode(false);
-                      }}
+                      aria-haspopup="dialog"
+                      onClick={() => setExampleOpen(true)}
                     >
-                      {showExample && !showDecode ? "Note" : "Example"}
+                      Example
                     </button>
                   )}
-                  <button
-                    type="button"
-                    aria-expanded={showDecode}
-                    onClick={() => setShowDecode((prev) => !prev)}
-                    className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
-                  >
-                    <LuChevronDown
-                      aria-hidden="true"
-                      className={`h-4 w-4 transition-transform duration-150 ${showDecode ? "rotate-180" : ""}`}
-                    />
-                    <span>
-                      {showDecode ? "Hide syllable decode" : "Decode syllables"}
-                    </span>
-                  </button>
+                  {!!item.syllables?.length && (
+                    <button
+                      type="button"
+                      aria-expanded={showDecode}
+                      onClick={() => setShowDecode((prev) => !prev)}
+                      className="studio-surface inline-flex items-center gap-1.5 rounded-xl border border-edge bg-surface px-3.5 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+                    >
+                      <LuChevronDown
+                        aria-hidden="true"
+                        className={`h-4 w-4 transition-transform duration-150 ${showDecode ? "rotate-180" : ""}`}
+                      />
+                      <span>
+                        {showDecode ? (
+                          <>
+                            Hide{" "}
+                            <span className="decode-label">
+                              syllable decode
+                            </span>
+                          </>
+                        ) : (
+                          "Decode syllables"
+                        )}
+                      </span>
+                    </button>
+                  )}
                   {showDecode && decodePages > 1 && (
                     <button
                       type="button"
@@ -862,7 +914,7 @@ export function StudyCard({
                     </button>
                   )}
                 </div>
-                {showDecode && (
+                {showDecode && item.syllables && (
                   <SyllableDecode
                     page={decodePage}
                     syllables={item.syllables}
